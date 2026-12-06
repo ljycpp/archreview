@@ -1,0 +1,11 @@
+--- a/src/sample/Engine.java
++++ b/src/sample/Engine.java
+@@ -7,7 +7,7 @@
+ import java.util.Map;
+ 
+ final class Engine {
+-    private static final Map<String, Integer> THRESHOLDS = Map.of("dry", 40, "mild", 30);
++    private static final Map<String, Integer> THRESHOLDS = Map.of("dry", 40, "mild", 30, "coastal", 20);
+     private final Clock clock;
+ 
+     Engine(Clock clock) {

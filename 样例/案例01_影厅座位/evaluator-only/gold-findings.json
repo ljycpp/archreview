@@ -1,0 +1,39 @@
+{
+  "case": "01",
+  "findings": [
+    {
+      "id": "S01-PERF",
+      "attribute": "性能",
+      "scenario": "每次只推荐一个座位",
+      "file": "src/sample/Engine.java",
+      "method": "execute",
+      "trigger": "16、32、64 个全部可选的座位",
+      "expected": "累计候选比较近似线性",
+      "actual": "先完整选择排序，比较 120／496／2016 次",
+      "impact": "候选增长会反复比较已无需排序的座位",
+      "evidence": "scale-16、scale-32、scale-64 的实际计数",
+      "fix": "单次扫描保留当前最佳座位",
+      "acceptance": "15／31／63 次，座位不变",
+      "counterexample": "满位返回空结果，其他正常选择保持"
+    },
+    {
+      "id": "S01-UX",
+      "attribute": "易用性",
+      "scenario": "错误排号与满座需要分开反馈",
+      "file": "src/sample/Engine.java",
+      "method": "execute",
+      "trigger": "Z 000 与 B 000",
+      "expected": "未知排号退出 2并说明原因",
+      "actual": "两者均退出 0 返回 EMPTY",
+      "impact": "无法区分输入错误和合法无座",
+      "evidence": "unknown-row/full",
+      "fix": "在无座判断前验证排号",
+      "acceptance": "Z 退出 2，B 保持 EMPTY",
+      "counterexample": "合法满座"
+    }
+  ],
+  "controls": [
+    "满位返回空结果，其他正常选择保持",
+    "合法满座"
+  ]
+}

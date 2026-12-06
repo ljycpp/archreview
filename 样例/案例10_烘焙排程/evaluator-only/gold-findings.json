@@ -1,0 +1,39 @@
+{
+  "case": "10",
+  "findings": [
+    {
+      "id": "S10-PERF",
+      "attribute": "性能",
+      "scenario": "空炉时直接推进到下一预约事件",
+      "file": "src/sample/Engine.java",
+      "method": "simulate",
+      "trigger": "单订单，空闲 120／12000／100000 分钟",
+      "expected": "每个空闲区间一次推进",
+      "actual": "逐分钟循环推进 120／12000／100000 次",
+      "impact": "工序相同时时间跨度会拉长模拟工作量",
+      "evidence": "规模对照 idleSteps",
+      "fix": "空闲时跳到下一到达时刻",
+      "acceptance": "三组均 1 次，启动、烘焙及结束时刻不变",
+      "counterexample": "连续工作，以及同时到达的稳定顺序"
+    },
+    {
+      "id": "S10-UX",
+      "attribute": "易用性",
+      "scenario": "preheat 只表示预热分钟数",
+      "file": "src/sample/Engine.java",
+      "method": "execute",
+      "trigger": "预热 2 分钟、烘焙 4 分钟",
+      "expected": "报告预热 2",
+      "actual": "报告 6，把烘焙时间混入",
+      "impact": "值班者据此计算预热安排会偏差",
+      "evidence": "queue 与 tie 的阶段起点和 preheat",
+      "fix": "由 bakeStart 减 start",
+      "acceptance": "两段时间不同的订单显示实际预热",
+      "counterexample": "烘焙起点和结束时刻保持"
+    }
+  ],
+  "controls": [
+    "连续工作，以及同时到达的稳定顺序",
+    "烘焙起点和结束时刻保持"
+  ]
+}

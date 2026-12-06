@@ -1,0 +1,227 @@
+{
+  "case": "15",
+  "variant": "reference",
+  "jdk": {
+    "java": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\java.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-ll7bcoqt\\reference",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"21.0.8\" 2025-07-15 LTS\nJava(TM) SE Runtime Environment (build 21.0.8+12-LTS-250)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.8+12-LTS-250, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\javac.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-ll7bcoqt\\reference",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "javac 21.0.8\n",
+      "stderr": ""
+    }
+  },
+  "source_sha256": {
+    "src/sample/catalog/SectionLedger.java": "5e62acb17a5999bc8570047ea994b3a93c5842cba084ef51e05e0337f4b5a69a",
+    "src/sample/Main.java": "ee0bfdafaa32c69f7095701d13ecdc5b65d74bf36252ae36d072f5f3e41abddf",
+    "src/sample/transfer/MoveOrder.java": "43b57da6776e899bd409c209ede7287caf90f4da81eca2ed2c80b31d131144d0",
+    "src/sample/transfer/Relocator.java": "d92fee84b119010f5fc7aceede2fda3fba09ca0735ff56c8becbff159248ee65"
+  },
+  "scenarios": [
+    {
+      "id": "open-batch",
+      "input": [
+        "A1:open",
+        "B2:reserve"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-lsaahz9b\\classes",
+          "sample.Main",
+          "A1:open",
+          "B2:reserve"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-ll7bcoqt\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "A1 MOVED open\nB2 MOVED reserve\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "local-interruption",
+      "input": [
+        "A1:open",
+        "B2:cold",
+        "C3:reserve"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-lsaahz9b\\classes",
+          "sample.Main",
+          "A1:open",
+          "B2:cold",
+          "C3:reserve"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-ll7bcoqt\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "A1 MOVED open\nB2 DEFERRED cold\nC3 MOVED reserve\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "multiple-deferred",
+      "input": [
+        "B2:cold",
+        "C3:cold"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-lsaahz9b\\classes",
+          "sample.Main",
+          "B2:cold",
+          "C3:cold"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-ll7bcoqt\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "B2 DEFERRED cold\nC3 DEFERRED cold\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "single-deferred",
+      "input": [
+        "B2:cold"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-lsaahz9b\\classes",
+          "sample.Main",
+          "B2:cold"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-ll7bcoqt\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "B2 DEFERRED cold\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "bad-section",
+      "input": [
+        "A1:open",
+        "J4:unknown"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-lsaahz9b\\classes",
+          "sample.Main",
+          "A1:open",
+          "J4:unknown"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-ll7bcoqt\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "书区须为 open、reserve 或 cold\n"
+      }
+    }
+  ],
+  "compile": {
+    "command": [
+      "D:\\Java\\jdk\\bin\\javac.exe",
+      "-J-Dfile.encoding=UTF-8",
+      "-J-Dstdout.encoding=UTF-8",
+      "-J-Dstderr.encoding=UTF-8",
+      "--release",
+      "21",
+      "-encoding",
+      "UTF-8",
+      "-d",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-lsaahz9b\\classes",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-ll7bcoqt\\reference\\src\\sample\\catalog\\SectionLedger.java",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-ll7bcoqt\\reference\\src\\sample\\Main.java",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-ll7bcoqt\\reference\\src\\sample\\transfer\\MoveOrder.java",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-ll7bcoqt\\reference\\src\\sample\\transfer\\Relocator.java"
+    ],
+    "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-ll7bcoqt\\reference",
+    "timeout_seconds": 30,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "dependency_check": {
+    "expected_edges": [
+      [
+        "sample.catalog.SectionLedger",
+        "sample.transfer.MoveOrder",
+        false
+      ],
+      [
+        "sample.transfer.Relocator",
+        "sample.catalog.SectionLedger",
+        true
+      ]
+    ],
+    "observed": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\jdeps.exe",
+        "-J-Dfile.encoding=UTF-8",
+        "-J-Dstdout.encoding=UTF-8",
+        "-J-Dstderr.encoding=UTF-8",
+        "-verbose:class",
+        "-filter:none",
+        "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-lsaahz9b\\classes"
+      ],
+      "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-ll7bcoqt\\reference",
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "stdout": "classes -> java.base\n   sample.Main                                        -> java.io.PrintStream                                java.base\n   sample.Main                                        -> java.lang.IllegalArgumentException                 java.base\n   sample.Main                                        -> java.lang.Object                                   java.base\n   sample.Main                                        -> java.lang.String                                   java.base\n   sample.Main                                        -> java.lang.System                                   java.base\n   sample.Main                                        -> java.lang.invoke.CallSite                          java.base\n   sample.Main                                        -> java.lang.invoke.LambdaMetafactory                 java.base\n   sample.Main                                        -> java.lang.invoke.MethodHandle                      java.base\n   sample.Main                                        -> java.lang.invoke.MethodHandles                     java.base\n   sample.Main                                        -> java.lang.invoke.MethodHandles$Lookup              java.base\n   sample.Main                                        -> java.lang.invoke.MethodType                        java.base\n   sample.Main                                        -> java.util.ArrayList                                java.base\n   sample.Main                                        -> java.util.List                                     java.base\n   sample.Main                                        -> java.util.Objects                                  java.base\n   sample.Main                                        -> java.util.function.Consumer                        java.base\n   sample.Main                                        -> sample.catalog.SectionLedger                       classes\n   sample.Main                                        -> sample.transfer.MoveOrder                          classes\n   sample.Main                                        -> sample.transfer.Relocator                          classes\n   sample.catalog.SectionLedger                       -> java.lang.Object                                   java.base\n   sample.catalog.SectionLedger                       -> java.lang.String                                   java.base\n   sample.catalog.SectionLedger                       -> java.util.LinkedHashMap                            java.base\n   sample.catalog.SectionLedger                       -> java.util.Map                                      java.base\n   sample.catalog.SectionLedger                       -> sample.catalog.SectionLedger$SectionUnavailable    classes\n   sample.catalog.SectionLedger$SectionUnavailable    -> java.lang.Exception                                java.base\n   sample.catalog.SectionLedger$SectionUnavailable    -> java.lang.String                                   java.base\n   sample.catalog.SectionLedger$SectionUnavailable    -> sample.catalog.SectionLedger                       classes\n   sample.transfer.MoveOrder                          -> java.lang.Class                                    java.base\n   sample.transfer.MoveOrder                          -> java.lang.IllegalArgumentException                 java.base\n   sample.transfer.MoveOrder                          -> java.lang.Object                                   java.base\n   sample.transfer.MoveOrder                          -> java.lang.Record                                   java.base\n   sample.transfer.MoveOrder                          -> java.lang.String                                   java.base\n   sample.transfer.MoveOrder                          -> java.lang.invoke.MethodHandle                      java.base\n   sample.transfer.MoveOrder                          -> java.lang.invoke.MethodHandles                     java.base\n   sample.transfer.MoveOrder                          -> java.lang.invoke.MethodHandles$Lookup              java.base\n   sample.transfer.MoveOrder                          -> java.lang.invoke.TypeDescriptor                    java.base\n   sample.transfer.MoveOrder                          -> java.lang.runtime.ObjectMethods                    java.base\n   sample.transfer.MoveOrder                          -> java.util.Set                                      java.base\n   sample.transfer.Relocator                          -> java.lang.Object                                   java.base\n   sample.transfer.Relocator                          -> java.lang.String                                   java.base\n   sample.transfer.Relocator                          -> java.lang.invoke.CallSite                          java.base\n   sample.transfer.Relocator                          -> java.lang.invoke.MethodHandles                     java.base\n   sample.transfer.Relocator                          -> java.lang.invoke.MethodHandles$Lookup              java.base\n   sample.transfer.Relocator                          -> java.lang.invoke.MethodType                        java.base\n   sample.transfer.Relocator                          -> java.lang.invoke.StringConcatFactory               java.base\n   sample.transfer.Relocator                          -> java.util.ArrayList                                java.base\n   sample.transfer.Relocator                          -> java.util.Collection                               java.base\n   sample.transfer.Relocator                          -> java.util.Iterator                                 java.base\n   sample.transfer.Relocator                          -> java.util.List                                     java.base\n   sample.transfer.Relocator                          -> sample.catalog.SectionLedger                       classes\n   sample.transfer.Relocator                          -> sample.catalog.SectionLedger$SectionUnavailable    classes\n   sample.transfer.Relocator                          -> sample.transfer.MoveOrder                          classes\n",
+      "stderr": ""
+    }
+  },
+  "reference_patch": {
+    "command": [
+      "git",
+      "apply",
+      "--whitespace=error",
+      "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例15_图书移库\\evaluator-only\\reference.patch"
+    ],
+    "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-ll7bcoqt\\reference",
+    "timeout_seconds": 15,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

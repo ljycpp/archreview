@@ -1,0 +1,31 @@
+--- a/src/sample/Main.java
++++ b/src/sample/Main.java
+@@ -9,7 +9,8 @@
+             var planner = new Planner(new WindowSource(args[1]));
+             System.out.println(planner.lookup(args[0]));
+         } catch (Planner.UnknownInstrument e) {
+-            System.out.println("空闲时段：无");
++            System.err.println("未知仪器编号，请输入 scope、scale 或 mixer");
++            System.exit(2);
+         } catch (WindowSource.Offline e) {
+             System.err.println("维护目录暂不可用，请稍后重试");
+             System.exit(3);
+--- a/src/sample/Planner.java
++++ b/src/sample/Planner.java
+@@ -15,7 +15,15 @@
+         if (!INVENTORY.contains(instrument)) {
+             throw new UnknownInstrument();
+         }
+-        return format("实时", source.current(instrument));
++        try {
++            return format("实时", source.current(instrument));
++        } catch (WindowSource.Offline e) {
++            List<String> snapshot = source.lastPublished(instrument);
++            if (snapshot == null) {
++                throw e;
++            }
++            return format("最近发布·供核对·", snapshot);
++        }
+     }
+ 
+     private String format(String version, List<String> windows) {

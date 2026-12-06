@@ -1,0 +1,39 @@
+{
+  "case": "02",
+  "findings": [
+    {
+      "id": "S02-MOD",
+      "attribute": "可修改性",
+      "scenario": "增加沿海 coastal 模式且帮助可见",
+      "file": "src/sample/Request.java；src/sample/Engine.java",
+      "method": "parse；liters",
+      "trigger": "在实际临时源码副本增加 coastal，阈值 20",
+      "expected": "新增一项模式定义，CLI 与服务共用识别规则",
+      "actual": "须同步改允许列表、帮助文字和服务分支",
+      "impact": "扩展时容易造成帮助或实现不同步",
+      "evidence": "两份实际扩展补丁及运行记录",
+      "fix": "统一模式注册表并生成合法模式清单",
+      "acceptance": "参考版扩展只改 Engine，CLI 和帮助均可用",
+      "counterexample": "原来的两种模式阈值不变"
+    },
+    {
+      "id": "S02-TEST",
+      "attribute": "可测试性",
+      "scenario": "固定工作日、周末以及阈值边界",
+      "file": "src/sample/Engine.java",
+      "method": "liters",
+      "trigger": "以周日、周一的固定 Clock 调用服务",
+      "expected": "测试能从构造边界控制业务日期",
+      "actual": "服务内部读取本机日期，固定时钟调用无法编译",
+      "impact": "无法用常规边界测试独立验证周末规则",
+      "evidence": "ServiceChecks.java 基线编译失败，参考实际运行",
+      "fix": "注入 Clock 并保持默认本地时钟适配",
+      "acceptance": "周日 8、周一 12、阈值当天 0",
+      "counterexample": "不受日期影响的高湿度结果保持"
+    }
+  ],
+  "controls": [
+    "原来的两种模式阈值不变",
+    "不受日期影响的高湿度结果保持"
+  ]
+}

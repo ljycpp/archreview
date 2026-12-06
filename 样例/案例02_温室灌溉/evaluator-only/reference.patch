@@ -1,0 +1,62 @@
+--- a/src/sample/Engine.java
++++ b/src/sample/Engine.java
+@@ -1,23 +1,34 @@
+ package sample;
+ 
++import java.time.Clock;
+ import java.time.DayOfWeek;
+ import java.time.LocalDate;
++import java.util.List;
++import java.util.Map;
+ 
+ final class Engine {
++    private static final Map<String, Integer> THRESHOLDS = Map.of("dry", 40, "mild", 30);
++    private final Clock clock;
++
++    Engine(Clock clock) {
++        this.clock = clock;
++    }
++
++    static List<String> modes() {
++        return THRESHOLDS.keySet().stream().sorted().toList();
++    }
++
+     static String execute(String[] args) {
+         Request request = Request.parse(args);
+-        int liters = new Engine().liters(request);
++        int liters = new Engine(Clock.systemDefaultZone()).liters(request);
+         return "PLAN mode=" + request.mode() + " liters=" + liters;
+     }
+ 
+     int liters(Request request) {
+-        int threshold = switch (request.mode()) {
+-            case "dry" -> 40;
+-            case "mild" -> 30;
+-            default -> throw new IllegalArgumentException("未知温室模式");
+-        };
++        Integer threshold = THRESHOLDS.get(request.mode());
++        if (threshold == null) throw new IllegalArgumentException("未知温室模式");
+         if (request.humidity() >= threshold) return 0;
+-        DayOfWeek day = LocalDate.now().getDayOfWeek();
++        DayOfWeek day = LocalDate.now(clock).getDayOfWeek();
+         return day == DayOfWeek.SATURDAY || day == DayOfWeek.SUNDAY ? 8 : 12;
+     }
+ }
+--- a/src/sample/Request.java
++++ b/src/sample/Request.java
+@@ -1,13 +1,9 @@
+ package sample;
+ 
+-import java.util.Set;
+-
+ record Request(String mode, int humidity) {
+-    private static final Set<String> MODES = Set.of("dry", "mild");
+-
+     static Request parse(String[] args) {
+-        if (args.length != 2) throw new IllegalArgumentException("需要模式 dry|mild 和湿度");
+-        if (!MODES.contains(args[0])) throw new IllegalArgumentException("未知温室模式");
++        if (args.length != 2) throw new IllegalArgumentException("需要模式 " + String.join("|", Engine.modes()) + " 和湿度");
++        if (!Engine.modes().contains(args[0])) throw new IllegalArgumentException("未知温室模式");
+         int humidity;
+         try {
+             humidity = Integer.parseInt(args[1]);

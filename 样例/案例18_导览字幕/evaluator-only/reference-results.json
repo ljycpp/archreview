@@ -1,0 +1,419 @@
+{
+  "case": "18",
+  "variant": "reference",
+  "jdk": {
+    "java": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\java.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\reference",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"21.0.8\" 2025-07-15 LTS\nJava(TM) SE Runtime Environment (build 21.0.8+12-LTS-250)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.8+12-LTS-250, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\javac.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\reference",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "javac 21.0.8\n",
+      "stderr": ""
+    }
+  },
+  "source_sha256": {
+    "src/sample/CaptionBook.java": "17db02ee631f9ef2030d76c705435cb2b09130e9aa51e97cd76ee1bb1644ac7b",
+    "src/sample/Guide.java": "49fa3661c7880e112ddf3ab22cd0bf6414858049959ef1738e43c45b21dbd445",
+    "src/sample/LocaleMenu.java": "f98216baea76f7234e84032c63beee144ba05af8c85657dbda42ae727b55448d",
+    "src/sample/Main.java": "ae6f953ce9db9f7264b7a24a5820214c9f5e6c2d95be28f2ae6e00197f53d45b"
+  },
+  "scenarios": [
+    {
+      "id": "english-gate",
+      "input": [
+        "en",
+        "gate"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-fuyawj18\\classes",
+          "sample.Main",
+          "en",
+          "gate"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "Entrance\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "uppercase-code",
+      "input": [
+        "EN",
+        "gate"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-fuyawj18\\classes",
+          "sample.Main",
+          "EN",
+          "gate"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "Entrance\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "missing-translation",
+      "input": [
+        "en",
+        "garden"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-fuyawj18\\classes",
+          "sample.Main",
+          "en",
+          "garden"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "[缺少 en 字幕，已切换至 zh] 药用花园\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "chinese-garden",
+      "input": [
+        "zh",
+        "garden"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-fuyawj18\\classes",
+          "sample.Main",
+          "zh",
+          "garden"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "药用花园\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "unknown-language",
+      "input": [
+        "de",
+        "gate"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-fuyawj18\\classes",
+          "sample.Main",
+          "de",
+          "gate"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "可用语言：en, zh\n"
+      }
+    },
+    {
+      "id": "unknown-point",
+      "input": [
+        "zh",
+        "road"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-fuyawj18\\classes",
+          "sample.Main",
+          "zh",
+          "road"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "点位须为 gate 或 garden\n"
+      }
+    }
+  ],
+  "compile": {
+    "command": [
+      "D:\\Java\\jdk\\bin\\javac.exe",
+      "-J-Dfile.encoding=UTF-8",
+      "-J-Dstdout.encoding=UTF-8",
+      "-J-Dstderr.encoding=UTF-8",
+      "--release",
+      "21",
+      "-encoding",
+      "UTF-8",
+      "-d",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-fuyawj18\\classes",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\reference\\src\\sample\\CaptionBook.java",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\reference\\src\\sample\\Guide.java",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\reference\\src\\sample\\LocaleMenu.java",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\reference\\src\\sample\\Main.java"
+    ],
+    "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\reference",
+    "timeout_seconds": 30,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "reference_patch": {
+    "command": [
+      "git",
+      "apply",
+      "--whitespace=error",
+      "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例18_导览字幕\\evaluator-only\\reference.patch"
+    ],
+    "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\reference",
+    "timeout_seconds": 15,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "extension": {
+    "baseline": {
+      "changed_files": [
+        "src/sample/CaptionBook.java",
+        "src/sample/LocaleMenu.java"
+      ],
+      "patch": {
+        "command": [
+          "git",
+          "apply",
+          "--whitespace=error",
+          "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例18_导览字幕\\evaluator-only\\extension-baseline.patch"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\extended-baseline",
+        "timeout_seconds": 15,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "compile": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\javac.exe",
+          "-J-Dfile.encoding=UTF-8",
+          "-J-Dstdout.encoding=UTF-8",
+          "-J-Dstderr.encoding=UTF-8",
+          "--release",
+          "21",
+          "-encoding",
+          "UTF-8",
+          "-d",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\classes-baseline",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\extended-baseline\\src\\sample\\CaptionBook.java",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\extended-baseline\\src\\sample\\Guide.java",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\extended-baseline\\src\\sample\\LocaleMenu.java",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\extended-baseline\\src\\sample\\Main.java"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\extended-baseline",
+        "timeout_seconds": 30,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "scenarios": [
+        {
+          "command": [
+            "D:\\Java\\jdk\\bin\\java.exe",
+            "-Dfile.encoding=UTF-8",
+            "-Dstdout.encoding=UTF-8",
+            "-Dstderr.encoding=UTF-8",
+            "-cp",
+            "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\classes-baseline",
+            "sample.Main",
+            "FR",
+            "gate"
+          ],
+          "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\extended-baseline",
+          "timeout_seconds": 8,
+          "exit_code": 0,
+          "stdout": "Entrée\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "D:\\Java\\jdk\\bin\\java.exe",
+            "-Dfile.encoding=UTF-8",
+            "-Dstdout.encoding=UTF-8",
+            "-Dstderr.encoding=UTF-8",
+            "-cp",
+            "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\classes-baseline",
+            "sample.Main",
+            "de",
+            "gate"
+          ],
+          "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\extended-baseline",
+          "timeout_seconds": 8,
+          "exit_code": 2,
+          "stdout": "",
+          "stderr": "可用语言：en, fr, zh\n"
+        },
+        {
+          "command": [
+            "D:\\Java\\jdk\\bin\\java.exe",
+            "-Dfile.encoding=UTF-8",
+            "-Dstdout.encoding=UTF-8",
+            "-Dstderr.encoding=UTF-8",
+            "-cp",
+            "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\classes-baseline",
+            "sample.Main",
+            "en",
+            "gate"
+          ],
+          "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\extended-baseline",
+          "timeout_seconds": 8,
+          "exit_code": 0,
+          "stdout": "Entrance\n",
+          "stderr": ""
+        }
+      ]
+    },
+    "reference": {
+      "changed_files": [
+        "src/sample/CaptionBook.java"
+      ],
+      "patch": {
+        "command": [
+          "git",
+          "apply",
+          "--whitespace=error",
+          "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例18_导览字幕\\evaluator-only\\extension-reference.patch"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\extended-reference",
+        "timeout_seconds": 15,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "compile": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\javac.exe",
+          "-J-Dfile.encoding=UTF-8",
+          "-J-Dstdout.encoding=UTF-8",
+          "-J-Dstderr.encoding=UTF-8",
+          "--release",
+          "21",
+          "-encoding",
+          "UTF-8",
+          "-d",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\classes-reference",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\extended-reference\\src\\sample\\CaptionBook.java",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\extended-reference\\src\\sample\\Guide.java",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\extended-reference\\src\\sample\\LocaleMenu.java",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\extended-reference\\src\\sample\\Main.java"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\extended-reference",
+        "timeout_seconds": 30,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "scenarios": [
+        {
+          "command": [
+            "D:\\Java\\jdk\\bin\\java.exe",
+            "-Dfile.encoding=UTF-8",
+            "-Dstdout.encoding=UTF-8",
+            "-Dstderr.encoding=UTF-8",
+            "-cp",
+            "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\classes-reference",
+            "sample.Main",
+            "FR",
+            "gate"
+          ],
+          "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\extended-reference",
+          "timeout_seconds": 8,
+          "exit_code": 0,
+          "stdout": "Entrée\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "D:\\Java\\jdk\\bin\\java.exe",
+            "-Dfile.encoding=UTF-8",
+            "-Dstdout.encoding=UTF-8",
+            "-Dstderr.encoding=UTF-8",
+            "-cp",
+            "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\classes-reference",
+            "sample.Main",
+            "de",
+            "gate"
+          ],
+          "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\extended-reference",
+          "timeout_seconds": 8,
+          "exit_code": 2,
+          "stdout": "",
+          "stderr": "可用语言：en, fr, zh\n"
+        },
+        {
+          "command": [
+            "D:\\Java\\jdk\\bin\\java.exe",
+            "-Dfile.encoding=UTF-8",
+            "-Dstdout.encoding=UTF-8",
+            "-Dstderr.encoding=UTF-8",
+            "-cp",
+            "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\classes-reference",
+            "sample.Main",
+            "en",
+            "gate"
+          ],
+          "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-0yd14f8m\\extended-reference",
+          "timeout_seconds": 8,
+          "exit_code": 0,
+          "stdout": "Entrance\n",
+          "stderr": ""
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+--- a/src/sample/BookingDesk.java
++++ b/src/sample/BookingDesk.java
+@@ -13,7 +13,7 @@
+     }
+ 
+     public String check(String plan, Interval request) {
+-        int limit = "guest".equals(planCode(plan)) ? 30 : 60;
++        int limit = "guest".equals(planCode(plan)) ? 45 : 60;
+         if (request.minutes() > limit) {
+             return "OVER_LIMIT";
+         }
+--- a/src/sample/ReceiptGuide.java
++++ b/src/sample/ReceiptGuide.java
+@@ -4,6 +4,6 @@
+     private ReceiptGuide() {}
+ 
+     public static int limit(String acceptedPlan) {
+-        return "guest".equals(acceptedPlan) ? 30 : 60;
++        return "guest".equals(acceptedPlan) ? 45 : 60;
+     }
+ }

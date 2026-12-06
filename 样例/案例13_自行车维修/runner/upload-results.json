@@ -1,0 +1,213 @@
+{
+  "case": "13",
+  "variant": "upload-zip",
+  "jdk": {
+    "java": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\java.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-upload-qfwjy8vq",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"21.0.8\" 2025-07-15 LTS\nJava(TM) SE Runtime Environment (build 21.0.8+12-LTS-250)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.8+12-LTS-250, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\javac.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-upload-qfwjy8vq",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "javac 21.0.8\n",
+      "stderr": ""
+    }
+  },
+  "source_sha256": {
+    "src/sample/Main.java": "af3fa8dc457b5b21bfc2247a49b231babc2702d4145b2312fb9269cc1bbc4382",
+    "src/sample/Ticket.java": "7a31272078974aa80d89d7d75fb4ba8573cb6e6abf9f04a64baf461a2776a40c",
+    "src/sample/Workshop.java": "47c0925773f8e38a0ab7a481887965a824e69ba8f4ce0b58afbcf4421ffb1527"
+  },
+  "scenarios": [
+    {
+      "id": "exact-budget",
+      "input": [
+        "40",
+        "A:tire",
+        "B:brake"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-v2crvqtw\\classes",
+          "sample.Main",
+          "40",
+          "A:tire",
+          "B:brake"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-upload-qfwjy8vq",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "A SCHEDULED remaining=25\nB SCHEDULED remaining=0\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "skip-and-continue",
+      "input": [
+        "15",
+        "A:brake",
+        "B:tire"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-v2crvqtw\\classes",
+          "sample.Main",
+          "15",
+          "A:brake",
+          "B:tire"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-upload-qfwjy8vq",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "A WAIT remaining=15\nB SCHEDULED remaining=0\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "wait-first-dedups",
+      "input": [
+        "15",
+        "A:brake",
+        "A:tire"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-v2crvqtw\\classes",
+          "sample.Main",
+          "15",
+          "A:brake",
+          "A:tire"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-upload-qfwjy8vq",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "A WAIT remaining=15\nA DUPLICATE remaining=15\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "zero-budget",
+      "input": [
+        "0",
+        "A:tire"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-v2crvqtw\\classes",
+          "sample.Main",
+          "0",
+          "A:tire"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-upload-qfwjy8vq",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "A WAIT remaining=0\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "invalid-kind",
+      "input": [
+        "40",
+        "A:motor"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-v2crvqtw\\classes",
+          "sample.Main",
+          "40",
+          "A:motor"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-upload-qfwjy8vq",
+        "timeout_seconds": 8,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "工单类型须为 tire 或 brake\n"
+      }
+    },
+    {
+      "id": "bad-budget",
+      "input": [
+        "241",
+        "A:tire"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-v2crvqtw\\classes",
+          "sample.Main",
+          "241",
+          "A:tire"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-upload-qfwjy8vq",
+        "timeout_seconds": 8,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "预约批次或工时预算超出范围\n"
+      }
+    }
+  ],
+  "compile": {
+    "command": [
+      "D:\\Java\\jdk\\bin\\javac.exe",
+      "-J-Dfile.encoding=UTF-8",
+      "-J-Dstdout.encoding=UTF-8",
+      "-J-Dstderr.encoding=UTF-8",
+      "--release",
+      "21",
+      "-encoding",
+      "UTF-8",
+      "-d",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-v2crvqtw\\classes",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-upload-qfwjy8vq\\src\\sample\\Main.java",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-upload-qfwjy8vq\\src\\sample\\Ticket.java",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-upload-qfwjy8vq\\src\\sample\\Workshop.java"
+    ],
+    "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-upload-qfwjy8vq",
+    "timeout_seconds": 30,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

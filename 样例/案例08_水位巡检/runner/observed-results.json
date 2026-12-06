@@ -1,0 +1,131 @@
+{
+  "case": "案例08_水位巡检",
+  "variant": "baseline",
+  "jdk": {
+    "java": {
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例08_水位巡检\\submitted-project",
+      "timeout_seconds": 5,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"21.0.11\" 2026-04-21 LTS\nJava(TM) SE Runtime Environment (build 21.0.11+9-LTS-211)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.11+9-LTS-211, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\javac.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例08_水位巡检\\submitted-project",
+      "timeout_seconds": 5,
+      "exit_code": 0,
+      "stdout": "javac 21.0.11\n",
+      "stderr": ""
+    }
+  },
+  "source_sha256": {
+    "src/sample/Engine.java": "ed4163404fbc23ea6c0185fc54fff986dc4f4279d5a741e5b091359091844de7",
+    "src/sample/Main.java": "d64a2cffa31f715e99c552bba62f644721fa8d69602270d49e68f2efb7b2faa1",
+    "src/sample/Request.java": "563f912e23381c8c34a7dfe973d7854eca0d9b6a6ba3a4857888ac2b6dd8e4e3"
+  },
+  "scenarios": [
+    {
+      "id": "boundary",
+      "input": [
+        "A:0,B:100"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-mloq8rta\\classes",
+          "sample.Main",
+          "A:0,B:100"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例08_水位巡检\\submitted-project",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "OK tank=A percent=0\nWATCH tank=B percent=100\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "unrealistic-percent",
+      "input": [
+        "A:101"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-mloq8rta\\classes",
+          "sample.Main",
+          "A:101"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例08_水位巡检\\submitted-project",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "WATCH tank=A percent=101\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "bad-row-isolation",
+      "input": [
+        "A:60,INVALID,B:90"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-mloq8rta\\classes",
+          "sample.Main",
+          "A:60,INVALID,B:90"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例08_水位巡检\\submitted-project",
+        "timeout_seconds": 4,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "第 2 条记录格式无效\n"
+      }
+    },
+    {
+      "id": "missing",
+      "input": [],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-mloq8rta\\classes",
+          "sample.Main"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例08_水位巡检\\submitted-project",
+        "timeout_seconds": 4,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "需要水位清单\n"
+      }
+    }
+  ],
+  "compile": {
+    "command": [
+      "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\javac.exe",
+      "--release",
+      "21",
+      "-encoding",
+      "UTF-8",
+      "-d",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-mloq8rta\\classes",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例08_水位巡检\\submitted-project\\src\\sample\\Engine.java",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例08_水位巡检\\submitted-project\\src\\sample\\Main.java",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例08_水位巡检\\submitted-project\\src\\sample\\Request.java"
+    ],
+    "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例08_水位巡检\\submitted-project",
+    "timeout_seconds": 25,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

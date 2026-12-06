@@ -1,0 +1,18 @@
+{
+  "source_sha256": {
+    "src/sample/ElevationInput.java": "1dfd34f863773dfdc5471a7ba546c894f852832ddd8691498c50b558b2867eba",
+    "src/sample/Main.java": "1e7892cd31722f4e3fe9c9dc707953958bbe814d14c90b070cde6e4fc2552611",
+    "src/sample/RollingPeak.java": "3edcc9d766e9f8af37217e88b454d0ff0371ae00bbf757af1520ab061c29e92b"
+  },
+  "upload_source_sha256": {
+    "src/sample/ElevationInput.java": "1dfd34f863773dfdc5471a7ba546c894f852832ddd8691498c50b558b2867eba",
+    "src/sample/Main.java": "1e7892cd31722f4e3fe9c9dc707953958bbe814d14c90b070cde6e4fc2552611",
+    "src/sample/RollingPeak.java": "3edcc9d766e9f8af37217e88b454d0ff0371ae00bbf757af1520ab061c29e92b"
+  },
+  "reference_source_sha256": {
+    "src/sample/ElevationInput.java": "1dfd34f863773dfdc5471a7ba546c894f852832ddd8691498c50b558b2867eba",
+    "src/sample/Main.java": "1e7892cd31722f4e3fe9c9dc707953958bbe814d14c90b070cde6e4fc2552611",
+    "src/sample/RollingPeak.java": "d56337be2c932b9f6f490c9ea897071f4a95ff70e755c1cef83b79186528ed36"
+  },
+  "upload_zip_sha256": "8d489c7a64906a453ea589796f6a3e7f8a0d73e38673fd67da75dedef4f9053d"
+}

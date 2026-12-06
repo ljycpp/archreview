@@ -1,0 +1,73 @@
+{
+  "scenarios": [
+    {
+      "name": "dry-threshold",
+      "args": [
+        "dry",
+        "40"
+      ],
+      "baseline": {
+        "stdout": "PLAN mode=dry liters=0",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "PLAN mode=dry liters=0",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "mild-threshold",
+      "args": [
+        "mild",
+        "30"
+      ],
+      "baseline": {
+        "stdout": "PLAN mode=mild liters=0",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "PLAN mode=mild liters=0",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "unknown-mode",
+      "args": [
+        "absent",
+        "40"
+      ],
+      "baseline": {
+        "stdout": "",
+        "code": 2,
+        "stderr": "未知温室模式"
+      },
+      "fixed": {
+        "stdout": "",
+        "code": 2,
+        "stderr": "未知温室模式"
+      }
+    },
+    {
+      "name": "bad-humidity",
+      "args": [
+        "dry",
+        "101"
+      ],
+      "baseline": {
+        "stdout": "",
+        "code": 2,
+        "stderr": "湿度须为 0 到 100 的整数"
+      },
+      "fixed": {
+        "stdout": "",
+        "code": 2,
+        "stderr": "湿度须为 0 到 100 的整数"
+      }
+    }
+  ],
+  "service_harness": true
+}

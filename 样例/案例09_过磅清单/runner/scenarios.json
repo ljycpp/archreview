@@ -1,0 +1,117 @@
+{
+  "scenarios": [
+    {
+      "name": "duplicates",
+      "args": [
+        "A:400,B:150,A:999"
+      ],
+      "baseline": {
+        "stdout": "TOTAL packages=2 grams=550 probes=2",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "TOTAL packages=2 grams=550 probes=3",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "valid-limit",
+      "args": [
+        "A:50000"
+      ],
+      "baseline": {
+        "stdout": "TOTAL packages=1 grams=50000 probes=0",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "TOTAL packages=1 grams=50000 probes=1",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "zero-weight",
+      "args": [
+        "A:0"
+      ],
+      "baseline": {
+        "stdout": "TOTAL packages=1 grams=0 probes=0",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "",
+        "code": 2,
+        "stderr": "重量须为 1 到 50000 克"
+      }
+    },
+    {
+      "name": "high-weight",
+      "args": [
+        "A:50001"
+      ],
+      "baseline": {
+        "stdout": "",
+        "code": 2,
+        "stderr": "重量须为 1 到 50000 克"
+      },
+      "fixed": {
+        "stdout": "",
+        "code": 2,
+        "stderr": "重量须为 1 到 50000 克"
+      }
+    },
+    {
+      "name": "scale-12",
+      "args": [
+        "P0:10,P1:10,P2:10,P3:10,P4:10,P5:10,P6:10,P7:10,P8:10,P9:10,P10:10,P11:10"
+      ],
+      "baseline": {
+        "stdout": "TOTAL packages=12 grams=120 probes=66",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "TOTAL packages=12 grams=120 probes=12",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "scale-36",
+      "args": [
+        "P0:10,P1:10,P2:10,P3:10,P4:10,P5:10,P6:10,P7:10,P8:10,P9:10,P10:10,P11:10,P12:10,P13:10,P14:10,P15:10,P16:10,P17:10,P18:10,P19:10,P20:10,P21:10,P22:10,P23:10,P24:10,P25:10,P26:10,P27:10,P28:10,P29:10,P30:10,P31:10,P32:10,P33:10,P34:10,P35:10"
+      ],
+      "baseline": {
+        "stdout": "TOTAL packages=36 grams=360 probes=630",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "TOTAL packages=36 grams=360 probes=36",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "scale-72",
+      "args": [
+        "P0:10,P1:10,P2:10,P3:10,P4:10,P5:10,P6:10,P7:10,P8:10,P9:10,P10:10,P11:10,P12:10,P13:10,P14:10,P15:10,P16:10,P17:10,P18:10,P19:10,P20:10,P21:10,P22:10,P23:10,P24:10,P25:10,P26:10,P27:10,P28:10,P29:10,P30:10,P31:10,P32:10,P33:10,P34:10,P35:10,P36:10,P37:10,P38:10,P39:10,P40:10,P41:10,P42:10,P43:10,P44:10,P45:10,P46:10,P47:10,P48:10,P49:10,P50:10,P51:10,P52:10,P53:10,P54:10,P55:10,P56:10,P57:10,P58:10,P59:10,P60:10,P61:10,P62:10,P63:10,P64:10,P65:10,P66:10,P67:10,P68:10,P69:10,P70:10,P71:10"
+      ],
+      "baseline": {
+        "stdout": "TOTAL packages=72 grams=720 probes=2556",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "TOTAL packages=72 grams=720 probes=72",
+        "code": 0,
+        "stderr": ""
+      }
+    }
+  ],
+  "service_harness": false
+}

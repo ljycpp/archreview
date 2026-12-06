@@ -1,0 +1,207 @@
+{
+  "case": "11",
+  "variant": "upload-zip",
+  "jdk": {
+    "java": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\java.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-upload-od3y8plo",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"21.0.8\" 2025-07-15 LTS\nJava(TM) SE Runtime Environment (build 21.0.8+12-LTS-250)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.8+12-LTS-250, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\javac.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-upload-od3y8plo",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "javac 21.0.8\n",
+      "stderr": ""
+    }
+  },
+  "source_sha256": {
+    "src/sample/Main.java": "55d1f14c88085e1f9088243e5650ca4c25a4a0450a0a1f8bbbfdde5c85e318cb",
+    "src/sample/Planner.java": "26590ddac6746b46f13d894cdd4f88e1c5eb334644bd19fa2d31f2411a0af809",
+    "src/sample/WindowSource.java": "6f25e010471e885f1ec747c7d47894cb99cef2c5a0614c81368143f377e7f2f9"
+  },
+  "scenarios": [
+    {
+      "id": "live-scope",
+      "input": [
+        "scope",
+        "normal"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-9awhqyw8\\classes",
+          "sample.Main",
+          "scope",
+          "normal"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-upload-od3y8plo",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "实时空闲时段：09:00、10:30\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "empty-scale",
+      "input": [
+        "scale",
+        "normal"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-9awhqyw8\\classes",
+          "sample.Main",
+          "scale",
+          "normal"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-upload-od3y8plo",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "空闲时段：无\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "misspelled-id",
+      "input": [
+        "scpoe",
+        "normal"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-9awhqyw8\\classes",
+          "sample.Main",
+          "scpoe",
+          "normal"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-upload-od3y8plo",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "空闲时段：无\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "offline-with-snapshot",
+      "input": [
+        "scope",
+        "offline"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-9awhqyw8\\classes",
+          "sample.Main",
+          "scope",
+          "offline"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-upload-od3y8plo",
+        "timeout_seconds": 8,
+        "exit_code": 3,
+        "stdout": "",
+        "stderr": "维护目录暂不可用，请稍后重试\n"
+      }
+    },
+    {
+      "id": "offline-no-snapshot",
+      "input": [
+        "mixer",
+        "offline"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-9awhqyw8\\classes",
+          "sample.Main",
+          "mixer",
+          "offline"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-upload-od3y8plo",
+        "timeout_seconds": 8,
+        "exit_code": 3,
+        "stdout": "",
+        "stderr": "维护目录暂不可用，请稍后重试\n"
+      }
+    },
+    {
+      "id": "bad-mode",
+      "input": [
+        "scope",
+        "broken"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-9awhqyw8\\classes",
+          "sample.Main",
+          "scope",
+          "broken"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-upload-od3y8plo",
+        "timeout_seconds": 8,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "数据模式须为 normal 或 offline\n"
+      }
+    }
+  ],
+  "compile": {
+    "command": [
+      "D:\\Java\\jdk\\bin\\javac.exe",
+      "-J-Dfile.encoding=UTF-8",
+      "-J-Dstdout.encoding=UTF-8",
+      "-J-Dstderr.encoding=UTF-8",
+      "--release",
+      "21",
+      "-encoding",
+      "UTF-8",
+      "-d",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-9awhqyw8\\classes",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-upload-od3y8plo\\src\\sample\\Main.java",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-upload-od3y8plo\\src\\sample\\Planner.java",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-upload-od3y8plo\\src\\sample\\WindowSource.java"
+    ],
+    "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-upload-od3y8plo",
+    "timeout_seconds": 30,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "case": "13",
+  "scenarios": [
+    {
+      "name": "exact-budget",
+      "args": [
+        "40",
+        "A:tire",
+        "B:brake"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "A SCHEDULED remaining=25\nB SCHEDULED remaining=0",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "A SCHEDULED remaining=25\nB SCHEDULED remaining=0",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "skip-and-continue",
+      "args": [
+        "15",
+        "A:brake",
+        "B:tire"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "A WAIT remaining=15\nB SCHEDULED remaining=0",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "A WAIT remaining=15\nB SCHEDULED remaining=0",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "wait-first-dedups",
+      "args": [
+        "15",
+        "A:brake",
+        "A:tire"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "A WAIT remaining=15\nA DUPLICATE remaining=15",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "A WAIT remaining=15\nA DUPLICATE remaining=15",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "zero-budget",
+      "args": [
+        "0",
+        "A:tire"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "A WAIT remaining=0",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "A WAIT remaining=0",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "invalid-kind",
+      "args": [
+        "40",
+        "A:motor"
+      ],
+      "baseline": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "工单类型须为 tire 或 brake"
+      },
+      "fixed": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "工单类型须为 tire 或 brake"
+      }
+    },
+    {
+      "name": "bad-budget",
+      "args": [
+        "241",
+        "A:tire"
+      ],
+      "baseline": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "预约批次或工时预算超出范围"
+      },
+      "fixed": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "预约批次或工时预算超出范围"
+      }
+    }
+  ]
+}

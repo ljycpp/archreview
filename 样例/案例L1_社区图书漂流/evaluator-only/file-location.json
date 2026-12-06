@@ -1,0 +1,31 @@
+{
+  "scope_mode": "all",
+  "scenarios": [
+    {
+      "attribute": "性能",
+      "must_include": [
+        "src/intake/Main.java",
+        "src/report/LoanReport.java"
+      ],
+      "distractors": [
+        "src/report/ReportLayout.java",
+        "src/loan/LoanArchive.java",
+        "src/intake/OpeningHours.java",
+        "src/catalog/ShelfLabels.java"
+      ]
+    },
+    {
+      "attribute": "易用性",
+      "must_include": [
+        "src/intake/Main.java",
+        "src/hold/HoldDesk.java"
+      ],
+      "distractors": [
+        "src/hold/PickupWindow.java",
+        "src/hold/HoldPolicy.java",
+        "src/catalog/ShelfLabels.java",
+        "src/notice/NoticeTemplate.java"
+      ]
+    }
+  ]
+}

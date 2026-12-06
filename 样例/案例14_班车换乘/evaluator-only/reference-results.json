@@ -1,0 +1,287 @@
+{
+  "case": "14",
+  "variant": "reference",
+  "jdk": {
+    "java": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\java.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-s4jukvkh\\reference",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"21.0.8\" 2025-07-15 LTS\nJava(TM) SE Runtime Environment (build 21.0.8+12-LTS-250)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.8+12-LTS-250, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\javac.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-s4jukvkh\\reference",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "javac 21.0.8\n",
+      "stderr": ""
+    }
+  },
+  "source_sha256": {
+    "src/sample/Main.java": "10cdae4abc308e9fb1a440f93c2fed46f64ffc4f4c22b711ebcfaf05957a2439",
+    "src/sample/ShuttleNetwork.java": "fdc470efc24fce98bc6fb8b653be0b211cdb086bef41ff11964c950ad7d3166d",
+    "src/sample/TripPlanner.java": "1b7507251e473ca23e25d8cc6708040720a26bd343d0223d4026dec472572a7c"
+  },
+  "scenarios": [
+    {
+      "id": "connected",
+      "input": [
+        "8",
+        "0",
+        "6"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-x7odzr1b\\classes",
+          "sample.Main",
+          "8",
+          "0",
+          "6"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-s4jukvkh\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "hops=6\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "valid-isolated-station",
+      "input": [
+        "8",
+        "0",
+        "7"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-x7odzr1b\\classes",
+          "sample.Main",
+          "8",
+          "0",
+          "7"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-s4jukvkh\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "NO_ROUTE\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "invalid-target",
+      "input": [
+        "8",
+        "0",
+        "8"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-x7odzr1b\\classes",
+          "sample.Main",
+          "8",
+          "0",
+          "8"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-s4jukvkh\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "站点编号超出线路站表，请核对 0 到 7\n"
+      }
+    },
+    {
+      "id": "invalid-source",
+      "input": [
+        "8",
+        "-1"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-x7odzr1b\\classes",
+          "sample.Main",
+          "8",
+          "-1"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-s4jukvkh\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "站点编号超出线路站表，请核对 0 到 7\n"
+      }
+    },
+    {
+      "id": "same-station",
+      "input": [
+        "2",
+        "0",
+        "0"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-x7odzr1b\\classes",
+          "sample.Main",
+          "2",
+          "0",
+          "0"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-s4jukvkh\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "hops=0\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "scale-16",
+      "input": [
+        "16",
+        "0"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-x7odzr1b\\classes",
+          "sample.Main",
+          "16",
+          "0"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-s4jukvkh\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "reachable=15 hopsTotal=105 edgeVisits=14\n",
+        "stderr": ""
+      },
+      "input_scale": 16,
+      "metric_unit": "有向邻接边访问次数",
+      "metric_kind": "runtime operation counter"
+    },
+    {
+      "id": "scale-32",
+      "input": [
+        "32",
+        "0"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-x7odzr1b\\classes",
+          "sample.Main",
+          "32",
+          "0"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-s4jukvkh\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "reachable=31 hopsTotal=465 edgeVisits=30\n",
+        "stderr": ""
+      },
+      "input_scale": 32,
+      "metric_unit": "有向邻接边访问次数",
+      "metric_kind": "runtime operation counter"
+    },
+    {
+      "id": "scale-64",
+      "input": [
+        "64",
+        "0"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-x7odzr1b\\classes",
+          "sample.Main",
+          "64",
+          "0"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-s4jukvkh\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "reachable=63 hopsTotal=1953 edgeVisits=62\n",
+        "stderr": ""
+      },
+      "input_scale": 64,
+      "metric_unit": "有向邻接边访问次数",
+      "metric_kind": "runtime operation counter"
+    }
+  ],
+  "compile": {
+    "command": [
+      "D:\\Java\\jdk\\bin\\javac.exe",
+      "-J-Dfile.encoding=UTF-8",
+      "-J-Dstdout.encoding=UTF-8",
+      "-J-Dstderr.encoding=UTF-8",
+      "--release",
+      "21",
+      "-encoding",
+      "UTF-8",
+      "-d",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-x7odzr1b\\classes",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-s4jukvkh\\reference\\src\\sample\\Main.java",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-s4jukvkh\\reference\\src\\sample\\ShuttleNetwork.java",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-s4jukvkh\\reference\\src\\sample\\TripPlanner.java"
+    ],
+    "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-s4jukvkh\\reference",
+    "timeout_seconds": 30,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "reference_patch": {
+    "command": [
+      "git",
+      "apply",
+      "--whitespace=error",
+      "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例14_班车换乘\\evaluator-only\\reference.patch"
+    ],
+    "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-s4jukvkh\\reference",
+    "timeout_seconds": 15,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "case": "16",
+  "scenarios": [
+    {
+      "name": "ready-preview",
+      "args": [
+        "preview",
+        "D1"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "status=READY audit=PREVIEW:D1:READY",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "status=READY audit=PREVIEW:D1:READY",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "blocked-preview",
+      "args": [
+        "preview",
+        "P1"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "status=BLOCKED audit=",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "status=BLOCKED audit=PREVIEW:P1:BLOCKED",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "unknown-preview",
+      "args": [
+        "preview",
+        "Q3"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "status=NOT_FOUND audit=",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "status=NOT_FOUND audit=",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "bad-id",
+      "args": [
+        "preview",
+        "x?"
+      ],
+      "baseline": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "编号须为大写字母加 1 到 3 位数字"
+      },
+      "fixed": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "编号须为大写字母加 1 到 3 位数字"
+      }
+    },
+    {
+      "name": "zero-summary",
+      "args": [
+        "summary",
+        "0"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "digital=0 paper=0 recordReads=0",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "digital=0 paper=0 recordReads=0",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "scale-15",
+      "args": [
+        "summary",
+        "15"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "digital=8 paper=7 recordReads=30",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "digital=8 paper=7 recordReads=15",
+        "stderr": ""
+      },
+      "input_scale": 15,
+      "metric_unit": "业务记录访问次数"
+    },
+    {
+      "name": "scale-40",
+      "args": [
+        "summary",
+        "40"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "digital=20 paper=20 recordReads=80",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "digital=20 paper=20 recordReads=40",
+        "stderr": ""
+      },
+      "input_scale": 40,
+      "metric_unit": "业务记录访问次数"
+    },
+    {
+      "name": "scale-81",
+      "args": [
+        "summary",
+        "81"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "digital=41 paper=40 recordReads=162",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "digital=41 paper=40 recordReads=81",
+        "stderr": ""
+      },
+      "input_scale": 81,
+      "metric_unit": "业务记录访问次数"
+    }
+  ]
+}

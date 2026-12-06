@@ -1,0 +1,39 @@
+{
+  "case": "09",
+  "findings": [
+    {
+      "id": "S09-PERF",
+      "attribute": "性能",
+      "scenario": "批次新增编号查重应避免遍历全部历史候选",
+      "file": "src/sample/Engine.java",
+      "method": "execute",
+      "trigger": "12、36、72 个不同编号",
+      "expected": "每条通过索引执行一次键探测",
+      "actual": "遍历历史列表，累计 66／630／2556 次访问",
+      "impact": "唯一编号越多，累计访问越重",
+      "evidence": "三个规模 probes 记录；HashSet 探测为逻辑调用，不代表底层比较",
+      "fix": "以集合索引保留第一次编号",
+      "acceptance": "逻辑探测数 12／36／72，汇总不变",
+      "counterexample": "重复编号计第一次的重量"
+    },
+    {
+      "id": "S09-INPUT",
+      "attribute": "防护性",
+      "scenario": "重量输入禁止零读数",
+      "file": "src/sample/Request.java",
+      "method": "parse",
+      "trigger": "A:0",
+      "expected": "拒绝重量 0",
+      "actual": "重量为零的包裹成为有效记录",
+      "impact": "汇总里包裹数量被无效读数污染",
+      "evidence": "zero-weight、valid-limit 和 high-weight",
+      "fix": "修正解析器下界",
+      "acceptance": "0 被拒绝，50000 仍有效",
+      "counterexample": "50100 之类超上限仍拒绝"
+    }
+  ],
+  "controls": [
+    "重复编号计第一次的重量",
+    "50100 之类超上限仍拒绝"
+  ]
+}

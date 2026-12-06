@@ -1,0 +1,40 @@
+{
+  "case": "11",
+  "findings": [
+    {
+      "id": "S11-AVL",
+      "attribute": "可用性",
+      "scenario": "实时目录离线时核对最近发布的窗口",
+      "file": "src/sample/Planner.java:18",
+      "method": "lookup",
+      "trigger": "scope offline",
+      "expected": "标记最近发布的 08:30",
+      "actual": "退出 3，现有快照未参与结果",
+      "impact": "离线时无法核对已发布信息",
+      "evidence": "offline-with-snapshot 和 offline-no-snapshot",
+      "fix": "在离线异常边界选择已有快照并标明时效",
+      "acceptance": "有快照可降级，无快照保留失败",
+      "counterexample": "实时 scope 的两个窗口保持"
+    },
+    {
+      "id": "S11-USE",
+      "attribute": "易用性",
+      "scenario": "值班员纠正错误仪器编号",
+      "file": "src/sample/Main.java:12",
+      "method": "main",
+      "trigger": "scpoe normal 与 scale normal",
+      "expected": "前者退出 2 并列出有效编号，后者返回合法空结果",
+      "actual": "两类输入均退出 0，输出一致",
+      "impact": "用户难以发现拼写问题",
+      "evidence": "misspelled-id 和 empty-scale",
+      "fix": "分开映射未知编号和空时段",
+      "acceptance": "两类响应可区分",
+      "counterexample": "已知 scale 正常返回空时段"
+    }
+  ],
+  "controls": [
+    "实时目录显示正确窗口",
+    "无快照时明确失败",
+    "合法空时段退出 0"
+  ]
+}

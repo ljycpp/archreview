@@ -1,0 +1,37 @@
+--- a/src/sample/catalog/SectionLedger.java
++++ b/src/sample/catalog/SectionLedger.java
+@@ -2,17 +2,15 @@
+ 
+ import java.util.LinkedHashMap;
+ import java.util.Map;
+-import sample.transfer.MoveOrder;
+ 
+ public final class SectionLedger {
+     private final Map<String, String> destinationByBook = new LinkedHashMap<>();
+ 
+-    public void place(MoveOrder order) throws SectionUnavailable {
+-        String section = order.section();
++    public void place(String bookId, String section) throws SectionUnavailable {
+         if (section.equals("cold")) {
+             throw new SectionUnavailable(section);
+         }
+-        destinationByBook.put(order.bookId(), section);
++        destinationByBook.put(bookId, section);
+     }
+ 
+     public String currentSection(String bookId) {
+--- a/src/sample/transfer/Relocator.java
++++ b/src/sample/transfer/Relocator.java
+@@ -15,11 +15,10 @@
+         List<String> results = new ArrayList<>();
+         for (MoveOrder order : orders) {
+             try {
+-                ledger.place(order);
++                ledger.place(order.bookId(), order.section());
+                 results.add(order.bookId() + " MOVED " + ledger.currentSection(order.bookId()));
+             } catch (SectionLedger.SectionUnavailable e) {
+                 results.add(order.bookId() + " DEFERRED " + e.getMessage());
+-                break;
+             }
+         }
+         return List.copyOf(results);

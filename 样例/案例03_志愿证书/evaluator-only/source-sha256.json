@@ -1,0 +1,8 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    "src/sample/Engine.java": "ba9a505d887b78deea5d9a923b0e7b87e40e4eb416c478844b62a891bfc95f98",
+    "src/sample/Main.java": "d64a2cffa31f715e99c552bba62f644721fa8d69602270d49e68f2efb7b2faa1",
+    "src/sample/Request.java": "caee5b9d70b7bc61313a9c235331338024b75b8968eb11409464494157caceeb"
+  }
+}

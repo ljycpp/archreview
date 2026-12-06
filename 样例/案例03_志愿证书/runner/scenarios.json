@@ -1,0 +1,95 @@
+{
+  "scenarios": [
+    {
+      "name": "normal",
+      "args": [
+        "V-1",
+        "new",
+        "normal"
+      ],
+      "baseline": {
+        "stdout": "ISSUED number=V-1 calls=1",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "ISSUED number=V-1 calls=1",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "duplicate",
+      "args": [
+        "V-1",
+        "existing",
+        "normal"
+      ],
+      "baseline": {
+        "stdout": "ISSUED number=V-1 calls=0",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "ALREADY_ISSUED number=V-1 calls=0",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "transient",
+      "args": [
+        "V-1",
+        "new",
+        "temporary"
+      ],
+      "baseline": {
+        "stdout": "UNAVAILABLE number=V-1 calls=1",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "ISSUED number=V-1 calls=2",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "persistent",
+      "args": [
+        "V-1",
+        "new",
+        "offline"
+      ],
+      "baseline": {
+        "stdout": "UNAVAILABLE number=V-1 calls=1",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "UNAVAILABLE number=V-1 calls=2",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "mode",
+      "args": [
+        "V-1",
+        "new",
+        "x"
+      ],
+      "baseline": {
+        "stdout": "",
+        "code": 2,
+        "stderr": "签章模式无效"
+      },
+      "fixed": {
+        "stdout": "",
+        "code": 2,
+        "stderr": "签章模式无效"
+      }
+    }
+  ],
+  "service_harness": false
+}

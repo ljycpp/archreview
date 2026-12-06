@@ -1,0 +1,11 @@
+--- a/src/sample/CaptionBook.java
++++ b/src/sample/CaptionBook.java
+@@ -6,7 +6,7 @@
+ record CaptionBook(Map<String, Map<String, String>> translated, Set<String> points) {
+     static CaptionBook demo() {
+         return new CaptionBook(Map.of("zh", Map.of("gate", "入口", "garden", "药用花园"),
+-                "en", Map.of("gate", "Entrance")), Set.of("gate", "garden"));
++                "en", Map.of("gate", "Entrance"), "fr", Map.of("gate", "Entrée")), Set.of("gate", "garden"));
+     }
+ 
+     String text(String locale, String point) {

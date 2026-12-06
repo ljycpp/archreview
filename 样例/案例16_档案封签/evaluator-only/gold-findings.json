@@ -1,0 +1,40 @@
+{
+  "case": "16",
+  "findings": [
+    {
+      "id": "S16-SEC",
+      "attribute": "防护性",
+      "scenario": "管理员按回执核对已登记封签的预览决策",
+      "file": "src/sample/PreviewDesk.java:23",
+      "method": "preview",
+      "trigger": "预览已登记但未备妥的 P1",
+      "expected": "BLOCKED 且产生一条最小审计事件",
+      "actual": "正确阻止预览，回执无该事件",
+      "impact": "交接审计漏记一类已登记对象的决策",
+      "evidence": "blocked-preview 对照 ready-preview 和 unknown-preview",
+      "fix": "在该终态生成所需结构化事件",
+      "acceptance": "审计事件只包含操作、合成编号和状态",
+      "counterexample": "未知编号不产生封签事件"
+    },
+    {
+      "id": "S16-PERF",
+      "attribute": "性能",
+      "scenario": "批次汇总在一次记录访问中同时累计两个类别",
+      "file": "src/sample/SealSummary.java:11",
+      "method": "count",
+      "trigger": "汇总 15、40、81 条合成记录",
+      "expected": "每笔只访问一次",
+      "actual": "分别扫描两次，2n 次访问",
+      "impact": "恒定的重复数据访问，两个版本均是线性",
+      "evidence": "scale-15/40/81 计数和对照汇总",
+      "fix": "合并两次统计遍历，分别维护计数",
+      "acceptance": "30/80/162 降到 15/40/81，计数值保持",
+      "counterexample": "零条汇总两个类别均为 0"
+    }
+  ],
+  "controls": [
+    "已备妥封签产生 READY 事件",
+    "未知编号返回 NOT_FOUND 且无事件",
+    "空批次输出零计数"
+  ]
+}

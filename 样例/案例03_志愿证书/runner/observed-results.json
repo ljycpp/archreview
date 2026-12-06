@@ -1,0 +1,174 @@
+{
+  "case": "案例03_志愿证书",
+  "variant": "baseline",
+  "jdk": {
+    "java": {
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例03_志愿证书\\submitted-project",
+      "timeout_seconds": 5,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"21.0.11\" 2026-04-21 LTS\nJava(TM) SE Runtime Environment (build 21.0.11+9-LTS-211)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.11+9-LTS-211, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\javac.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例03_志愿证书\\submitted-project",
+      "timeout_seconds": 5,
+      "exit_code": 0,
+      "stdout": "javac 21.0.11\n",
+      "stderr": ""
+    }
+  },
+  "source_sha256": {
+    "src/sample/Engine.java": "ba9a505d887b78deea5d9a923b0e7b87e40e4eb416c478844b62a891bfc95f98",
+    "src/sample/Main.java": "d64a2cffa31f715e99c552bba62f644721fa8d69602270d49e68f2efb7b2faa1",
+    "src/sample/Request.java": "caee5b9d70b7bc61313a9c235331338024b75b8968eb11409464494157caceeb"
+  },
+  "scenarios": [
+    {
+      "id": "normal",
+      "input": [
+        "V-1",
+        "new",
+        "normal"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-30knhavd\\classes",
+          "sample.Main",
+          "V-1",
+          "new",
+          "normal"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例03_志愿证书\\submitted-project",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "ISSUED number=V-1 calls=1\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "duplicate",
+      "input": [
+        "V-1",
+        "existing",
+        "normal"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-30knhavd\\classes",
+          "sample.Main",
+          "V-1",
+          "existing",
+          "normal"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例03_志愿证书\\submitted-project",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "ISSUED number=V-1 calls=0\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "transient",
+      "input": [
+        "V-1",
+        "new",
+        "temporary"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-30knhavd\\classes",
+          "sample.Main",
+          "V-1",
+          "new",
+          "temporary"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例03_志愿证书\\submitted-project",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "UNAVAILABLE number=V-1 calls=1\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "persistent",
+      "input": [
+        "V-1",
+        "new",
+        "offline"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-30knhavd\\classes",
+          "sample.Main",
+          "V-1",
+          "new",
+          "offline"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例03_志愿证书\\submitted-project",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "UNAVAILABLE number=V-1 calls=1\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "mode",
+      "input": [
+        "V-1",
+        "new",
+        "x"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-30knhavd\\classes",
+          "sample.Main",
+          "V-1",
+          "new",
+          "x"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例03_志愿证书\\submitted-project",
+        "timeout_seconds": 4,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "签章模式无效\n"
+      }
+    }
+  ],
+  "compile": {
+    "command": [
+      "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\javac.exe",
+      "--release",
+      "21",
+      "-encoding",
+      "UTF-8",
+      "-d",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-30knhavd\\classes",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例03_志愿证书\\submitted-project\\src\\sample\\Engine.java",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例03_志愿证书\\submitted-project\\src\\sample\\Main.java",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例03_志愿证书\\submitted-project\\src\\sample\\Request.java"
+    ],
+    "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例03_志愿证书\\submitted-project",
+    "timeout_seconds": 25,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

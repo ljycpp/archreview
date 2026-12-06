@@ -1,0 +1,21 @@
+{
+  "source_sha256": {
+    "src/sample/BookingDesk.java": "e1fe27295e4e6d35964d64e83a8729b2a68fa210ef7aafc1bedcfc30cecab88b",
+    "src/sample/Interval.java": "8661f4e4049bc43773015d7d4832ce0871e6c4c33a8595647f2ddfb281ed31c2",
+    "src/sample/Main.java": "03519ac4b3fe58b9b417e6bc9d14cbd468738bbe4d98f8b836d4c27f82b1a58f",
+    "src/sample/ReceiptGuide.java": "90e301dbb895035d5659cd4ceee85620017a65218508a223e8e1f27a182f7b5a"
+  },
+  "upload_source_sha256": {
+    "src/sample/BookingDesk.java": "e1fe27295e4e6d35964d64e83a8729b2a68fa210ef7aafc1bedcfc30cecab88b",
+    "src/sample/Interval.java": "8661f4e4049bc43773015d7d4832ce0871e6c4c33a8595647f2ddfb281ed31c2",
+    "src/sample/Main.java": "03519ac4b3fe58b9b417e6bc9d14cbd468738bbe4d98f8b836d4c27f82b1a58f",
+    "src/sample/ReceiptGuide.java": "90e301dbb895035d5659cd4ceee85620017a65218508a223e8e1f27a182f7b5a"
+  },
+  "reference_source_sha256": {
+    "src/sample/BookingDesk.java": "6c0ff883d9c692c238787257469640977597e68d5dc066e60bdb2498146e7705",
+    "src/sample/Interval.java": "8661f4e4049bc43773015d7d4832ce0871e6c4c33a8595647f2ddfb281ed31c2",
+    "src/sample/Main.java": "03519ac4b3fe58b9b417e6bc9d14cbd468738bbe4d98f8b836d4c27f82b1a58f",
+    "src/sample/ReceiptGuide.java": "90e301dbb895035d5659cd4ceee85620017a65218508a223e8e1f27a182f7b5a"
+  },
+  "upload_zip_sha256": "330fa51c834564c30ec968d41404ae34f7ff1e0989d834301ce9d28aca830788"
+}

@@ -1,0 +1,105 @@
+{
+  "scenarios": [
+    {
+      "name": "normal",
+      "args": [
+        "M1",
+        "M1",
+        "member",
+        "12",
+        "3,5,9"
+      ],
+      "baseline": {
+        "stdout": "GRANTED requested=3 stock=9\nGRANTED requested=5 stock=4\nINSUFFICIENT requested=9 stock=4",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "GRANTED requested=3 stock=9\nGRANTED requested=5 stock=4\nINSUFFICIENT requested=9 stock=4",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "steward",
+      "args": [
+        "S",
+        "M1",
+        "steward",
+        "3",
+        "3"
+      ],
+      "baseline": {
+        "stdout": "GRANTED requested=3 stock=0",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "GRANTED requested=3 stock=0",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "peer-denial",
+      "args": [
+        "M2",
+        "M1",
+        "member",
+        "4",
+        "1"
+      ],
+      "baseline": {
+        "stdout": "FORBIDDEN stock=4",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "FORBIDDEN stock=4",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "recover-after-rejection",
+      "args": [
+        "M1",
+        "M1",
+        "member",
+        "4",
+        "5,4"
+      ],
+      "baseline": {
+        "stdout": "INSUFFICIENT requested=5 stock=4\nGRANTED requested=4 stock=0",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "INSUFFICIENT requested=5 stock=4\nGRANTED requested=4 stock=0",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "invalid-quantity",
+      "args": [
+        "M1",
+        "M1",
+        "member",
+        "4",
+        "1,0"
+      ],
+      "baseline": {
+        "stdout": "",
+        "code": 2,
+        "stderr": "物资数量不在允许范围"
+      },
+      "fixed": {
+        "stdout": "",
+        "code": 2,
+        "stderr": "物资数量不在允许范围"
+      }
+    }
+  ],
+  "service_harness": false
+}

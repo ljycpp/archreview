@@ -1,0 +1,321 @@
+{
+  "case": "案例02_温室灌溉",
+  "variant": "reference",
+  "jdk": {
+    "java": {
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\reference",
+      "timeout_seconds": 5,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"21.0.11\" 2026-04-21 LTS\nJava(TM) SE Runtime Environment (build 21.0.11+9-LTS-211)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.11+9-LTS-211, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\javac.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\reference",
+      "timeout_seconds": 5,
+      "exit_code": 0,
+      "stdout": "javac 21.0.11\n",
+      "stderr": ""
+    }
+  },
+  "source_sha256": {
+    "src/sample/Engine.java": "9b5b2a429d7a109d100fa11e651caf1cd2d6303dc0c0eaed29997b0debc07580",
+    "src/sample/Main.java": "d64a2cffa31f715e99c552bba62f644721fa8d69602270d49e68f2efb7b2faa1",
+    "src/sample/Request.java": "31f2048a294b4b9e3467aef52c7e6b97769bb0d20c4118bd0645f27078782016"
+  },
+  "scenarios": [
+    {
+      "id": "dry-threshold",
+      "input": [
+        "dry",
+        "40"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-sklp2091\\classes",
+          "sample.Main",
+          "dry",
+          "40"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "PLAN mode=dry liters=0\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "mild-threshold",
+      "input": [
+        "mild",
+        "30"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-sklp2091\\classes",
+          "sample.Main",
+          "mild",
+          "30"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "PLAN mode=mild liters=0\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "unknown-mode",
+      "input": [
+        "absent",
+        "40"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-sklp2091\\classes",
+          "sample.Main",
+          "absent",
+          "40"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "未知温室模式\n"
+      }
+    },
+    {
+      "id": "bad-humidity",
+      "input": [
+        "dry",
+        "101"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-sklp2091\\classes",
+          "sample.Main",
+          "dry",
+          "101"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "湿度须为 0 到 100 的整数\n"
+      }
+    }
+  ],
+  "compile": {
+    "command": [
+      "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\javac.exe",
+      "--release",
+      "21",
+      "-encoding",
+      "UTF-8",
+      "-d",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-sklp2091\\classes",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\reference\\src\\sample\\Engine.java",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\reference\\src\\sample\\Main.java",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\reference\\src\\sample\\Request.java"
+    ],
+    "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\reference",
+    "timeout_seconds": 25,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "service_harness": {
+    "compile": {
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\javac.exe",
+        "-J-Duser.language=en",
+        "-J-Duser.country=US",
+        "--release",
+        "21",
+        "-encoding",
+        "UTF-8",
+        "-cp",
+        "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-sklp2091\\classes",
+        "-d",
+        "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-sklp2091\\classes",
+        "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例02_温室灌溉\\runner\\ServiceChecks.java"
+      ],
+      "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\reference",
+      "timeout_seconds": 15,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "execution": {
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+        "-cp",
+        "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-sklp2091\\classes",
+        "sample.ServiceChecks"
+      ],
+      "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\reference",
+      "timeout_seconds": 4,
+      "exit_code": 0,
+      "stdout": "fixed-date-boundaries: 8 12 0\n",
+      "stderr": ""
+    }
+  },
+  "reference_patch": {
+    "command": [
+      "git",
+      "apply",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例02_温室灌溉\\evaluator-only\\reference.patch"
+    ],
+    "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\reference",
+    "timeout_seconds": 8,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "extension": {
+    "baseline": {
+      "changed_files": [
+        "src/sample/Engine.java",
+        "src/sample/Request.java"
+      ],
+      "patch": {
+        "command": [
+          "git",
+          "apply",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例02_温室灌溉\\evaluator-only\\extension-baseline.patch"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\baseline-extension",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "compile": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\javac.exe",
+          "--release",
+          "21",
+          "-encoding",
+          "UTF-8",
+          "-d",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\extension-classes-baseline",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\baseline-extension\\src\\sample\\Engine.java",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\baseline-extension\\src\\sample\\Main.java",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\baseline-extension\\src\\sample\\Request.java"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\baseline-extension",
+        "timeout_seconds": 25,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "response": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\extension-classes-baseline",
+          "sample.Main",
+          "coastal",
+          "20"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\baseline-extension",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "PLAN mode=coastal liters=0\n",
+        "stderr": ""
+      },
+      "help": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\extension-classes-baseline",
+          "sample.Main"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\baseline-extension",
+        "timeout_seconds": 4,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "需要模式 dry|mild|coastal 和湿度\n"
+      }
+    },
+    "fixed": {
+      "changed_files": [
+        "src/sample/Engine.java"
+      ],
+      "patch": {
+        "command": [
+          "git",
+          "apply",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例02_温室灌溉\\evaluator-only\\extension-fixed.patch"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "compile": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\javac.exe",
+          "--release",
+          "21",
+          "-encoding",
+          "UTF-8",
+          "-d",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\extension-classes-fixed",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\reference\\src\\sample\\Engine.java",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\reference\\src\\sample\\Main.java",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\reference\\src\\sample\\Request.java"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\reference",
+        "timeout_seconds": 25,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "response": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\extension-classes-fixed",
+          "sample.Main",
+          "coastal",
+          "20"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "PLAN mode=coastal liters=0\n",
+        "stderr": ""
+      },
+      "help": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\extension-classes-fixed",
+          "sample.Main"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-ziakgbul\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "需要模式 coastal|dry|mild 和湿度\n"
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+--- a/src/sample/PreviewDesk.java
++++ b/src/sample/PreviewDesk.java
+@@ -21,6 +21,7 @@
+             return new Receipt("NOT_FOUND", List.copyOf(events));
+         }
+         if (!entry.ready()) {
++            events.add("PREVIEW:" + entry.id() + ":BLOCKED");
+             return new Receipt("BLOCKED", List.copyOf(events));
+         }
+         events.add("PREVIEW:" + entry.id() + ":READY");
+--- a/src/sample/SealSummary.java
++++ b/src/sample/SealSummary.java
+@@ -4,23 +4,18 @@
+ 
+ final class SealSummary {
+     record Summary(int digital, int paper, int recordReads) {}
+-    private record Count(int matches, int reads) {}
+ 
+     Summary count(List<SealBook.Entry> records) {
+-        Count digital = countKind(records, SealBook.Kind.DIGITAL);
+-        Count paper = countKind(records, SealBook.Kind.PAPER);
+-        return new Summary(digital.matches(), paper.matches(), digital.reads() + paper.reads());
+-    }
+-
+-    private Count countKind(List<SealBook.Entry> records, SealBook.Kind kind) {
+-        int matches = 0;
++        int digital = 0;
++        int paper = 0;
+         int reads = 0;
+         for (var entry : records) {
+             reads++;
+-            if (entry.kind() == kind) {
+-                matches++;
++            switch (entry.kind()) {
++                case DIGITAL -> digital++;
++                case PAPER -> paper++;
+             }
+         }
+-        return new Count(matches, reads);
++        return new Summary(digital, paper, reads);
+     }
+ }

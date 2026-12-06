@@ -1,0 +1,40 @@
+--- a/src/sample/MeterAudit.java
++++ b/src/sample/MeterAudit.java
+@@ -3,24 +3,32 @@
+ import java.util.List;
+ 
+ public final class MeterAudit {
+-    public record Report(int accepted, int rejected, int watts, String source) {}
++    public record Report(int accepted, int rejected, int watts, String source,
++                         int staleRejected, int checkRejected) {}
+ 
+     public Report report(MeterSource source) {
+-        return summarize(source.primary(), "primary");
++        try {
++            return summarize(source.primary(), "primary");
++        } catch (MeterSource.Unavailable e) {
++            return summarize(source.mirror(), "mirror");
++        }
+     }
+ 
+     private Report summarize(List<PowerReading> rows, String source) {
+         int accepted = 0;
+-        int rejected = 0;
++        int stale = 0;
++        int check = 0;
+         int watts = 0;
+         for (PowerReading reading : rows) {
+             if (reading.state() == PowerReading.State.OK) {
+                 accepted++;
+                 watts += reading.watts();
++            } else if (reading.state() == PowerReading.State.STALE) {
++                stale++;
+             } else {
+-                rejected++;
++                check++;
+             }
+         }
+-        return new Report(accepted, rejected, watts, source);
++        return new Report(accepted, stale + check, watts, source, stale, check);
+     }
+ }

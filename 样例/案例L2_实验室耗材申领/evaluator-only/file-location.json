@@ -1,0 +1,31 @@
+{
+  "scope_mode": "all",
+  "scenarios": [
+    {
+      "attribute": "防护性",
+      "must_include": [
+        "src/request/Main.java",
+        "src/stock/QuantityParser.java"
+      ],
+      "distractors": [
+        "src/stock/SupplierDirectory.java",
+        "src/stock/StorageMap.java",
+        "src/reconcile/StockMonthReport.java",
+        "src/request/UnitDirectory.java"
+      ]
+    },
+    {
+      "attribute": "可用性",
+      "must_include": [
+        "src/request/Main.java",
+        "src/approval/RequestDecider.java"
+      ],
+      "distractors": [
+        "src/approval/QueueGuide.java",
+        "src/notice/NoticeTemplate.java",
+        "src/audit/AuditRetention.java",
+        "src/reconcile/StockMonthReport.java"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "case": "11",
+  "variant": "reference",
+  "jdk": {
+    "java": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\java.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-xaj08zg6\\reference",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"21.0.8\" 2025-07-15 LTS\nJava(TM) SE Runtime Environment (build 21.0.8+12-LTS-250)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.8+12-LTS-250, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\javac.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-xaj08zg6\\reference",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "javac 21.0.8\n",
+      "stderr": ""
+    }
+  },
+  "source_sha256": {
+    "src/sample/Main.java": "2533e679f7febc987554876fe6979c90c2e95f4b2a81fd7de7c1e5785acbfb36",
+    "src/sample/Planner.java": "021db3b705522d240d1f096102b1458928cd0ea5ddcf753ad3ad0bdf506a9650",
+    "src/sample/WindowSource.java": "6f25e010471e885f1ec747c7d47894cb99cef2c5a0614c81368143f377e7f2f9"
+  },
+  "scenarios": [
+    {
+      "id": "live-scope",
+      "input": [
+        "scope",
+        "normal"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-cufy8cpp\\classes",
+          "sample.Main",
+          "scope",
+          "normal"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-xaj08zg6\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "实时空闲时段：09:00、10:30\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "empty-scale",
+      "input": [
+        "scale",
+        "normal"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-cufy8cpp\\classes",
+          "sample.Main",
+          "scale",
+          "normal"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-xaj08zg6\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "空闲时段：无\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "misspelled-id",
+      "input": [
+        "scpoe",
+        "normal"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-cufy8cpp\\classes",
+          "sample.Main",
+          "scpoe",
+          "normal"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-xaj08zg6\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "未知仪器编号，请输入 scope、scale 或 mixer\n"
+      }
+    },
+    {
+      "id": "offline-with-snapshot",
+      "input": [
+        "scope",
+        "offline"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-cufy8cpp\\classes",
+          "sample.Main",
+          "scope",
+          "offline"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-xaj08zg6\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "最近发布·供核对·空闲时段：08:30\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "offline-no-snapshot",
+      "input": [
+        "mixer",
+        "offline"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-cufy8cpp\\classes",
+          "sample.Main",
+          "mixer",
+          "offline"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-xaj08zg6\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 3,
+        "stdout": "",
+        "stderr": "维护目录暂不可用，请稍后重试\n"
+      }
+    },
+    {
+      "id": "bad-mode",
+      "input": [
+        "scope",
+        "broken"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-cufy8cpp\\classes",
+          "sample.Main",
+          "scope",
+          "broken"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-xaj08zg6\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "数据模式须为 normal 或 offline\n"
+      }
+    }
+  ],
+  "compile": {
+    "command": [
+      "D:\\Java\\jdk\\bin\\javac.exe",
+      "-J-Dfile.encoding=UTF-8",
+      "-J-Dstdout.encoding=UTF-8",
+      "-J-Dstderr.encoding=UTF-8",
+      "--release",
+      "21",
+      "-encoding",
+      "UTF-8",
+      "-d",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-cufy8cpp\\classes",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-xaj08zg6\\reference\\src\\sample\\Main.java",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-xaj08zg6\\reference\\src\\sample\\Planner.java",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-xaj08zg6\\reference\\src\\sample\\WindowSource.java"
+    ],
+    "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-xaj08zg6\\reference",
+    "timeout_seconds": 30,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "reference_patch": {
+    "command": [
+      "git",
+      "apply",
+      "--whitespace=error",
+      "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例11_仪器维护窗口\\evaluator-only\\reference.patch"
+    ],
+    "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-xaj08zg6\\reference",
+    "timeout_seconds": 15,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

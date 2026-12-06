@@ -1,0 +1,107 @@
+{
+  "case": "18",
+  "scenarios": [
+    {
+      "name": "english-gate",
+      "args": [
+        "en",
+        "gate"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "Entrance",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "Entrance",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "uppercase-code",
+      "args": [
+        "EN",
+        "gate"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "Entrance",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "Entrance",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "missing-translation",
+      "args": [
+        "en",
+        "garden"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "药用花园",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "[缺少 en 字幕，已切换至 zh] 药用花园",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "chinese-garden",
+      "args": [
+        "zh",
+        "garden"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "药用花园",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "药用花园",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "unknown-language",
+      "args": [
+        "de",
+        "gate"
+      ],
+      "baseline": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "语言须为 zh 或 en"
+      },
+      "fixed": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "可用语言：en, zh"
+      }
+    },
+    {
+      "name": "unknown-point",
+      "args": [
+        "zh",
+        "road"
+      ],
+      "baseline": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "点位须为 gate 或 garden"
+      },
+      "fixed": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "点位须为 gate 或 garden"
+      }
+    }
+  ]
+}

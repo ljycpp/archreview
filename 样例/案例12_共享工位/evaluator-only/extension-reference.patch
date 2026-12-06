@@ -1,0 +1,10 @@
+--- a/src/sample/ReceiptGuide.java
++++ b/src/sample/ReceiptGuide.java
+@@ -4,6 +4,6 @@
+     private ReceiptGuide() {}
+ 
+     public static int limit(String acceptedPlan) {
+-        return "guest".equals(acceptedPlan) ? 30 : 60;
++        return "guest".equals(acceptedPlan) ? 45 : 60;
+     }
+ }

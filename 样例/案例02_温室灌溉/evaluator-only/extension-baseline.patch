@@ -1,0 +1,25 @@
+--- a/src/sample/Engine.java
++++ b/src/sample/Engine.java
+@@ -14,6 +14,7 @@
+         int threshold = switch (request.mode()) {
+             case "dry" -> 40;
+             case "mild" -> 30;
++            case "coastal" -> 20;
+             default -> throw new IllegalArgumentException("未知温室模式");
+         };
+         if (request.humidity() >= threshold) return 0;
+--- a/src/sample/Request.java
++++ b/src/sample/Request.java
+@@ -3,10 +3,10 @@
+ import java.util.Set;
+ 
+ record Request(String mode, int humidity) {
+-    private static final Set<String> MODES = Set.of("dry", "mild");
++    private static final Set<String> MODES = Set.of("dry", "mild", "coastal");
+ 
+     static Request parse(String[] args) {
+-        if (args.length != 2) throw new IllegalArgumentException("需要模式 dry|mild 和湿度");
++        if (args.length != 2) throw new IllegalArgumentException("需要模式 dry|mild|coastal 和湿度");
+         if (!MODES.contains(args[0])) throw new IllegalArgumentException("未知温室模式");
+         int humidity;
+         try {

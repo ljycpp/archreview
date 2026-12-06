@@ -1,0 +1,28 @@
+{
+  "findings": [
+    {
+      "attribute": "防护性",
+      "file": "src/stock/QuantityParser.java",
+      "method": "parseQuantity",
+      "line": 17,
+      "contract_file": "API.md",
+      "contract_quote": "耗材申领数量最小为 1，数量 0 无效，收到数量为 0 的申领时必须拒绝整次申领。",
+      "trigger": "request REQ-1001 ITEM-001 0",
+      "observed": "退出 0，决定为 APPROVED，通知已发送，审核记录写入，库存剩余 36。",
+      "expected": "拒绝整次申领，退出 2，无决定、库存变化、通知或审核记录。",
+      "root_cause": "数值下界判断只拒绝小于零的数，解析器把零作为可审批数量交给入口。"
+    },
+    {
+      "attribute": "可用性",
+      "file": "src/approval/RequestDecider.java",
+      "method": "decide",
+      "line": 32,
+      "contract_file": "API.md",
+      "contract_quote": "审批通知首次发送失败时可以放弃这一次发送，但同一张申领的审核记录仍必须留下。",
+      "trigger": "request REQ-1001 ITEM-001 4 --notice-failure",
+      "observed": "决定为 APPROVED，通知失败，库存扣减为 32，但 auditRecords=0。",
+      "expected": "通知只尝试一次。库存和决定按常规处理，留下这一张申领的审核记录。",
+      "root_cause": "通知发送返回失败时直接返回审批结果，跳过后续的日志追加。"
+    }
+  ]
+}

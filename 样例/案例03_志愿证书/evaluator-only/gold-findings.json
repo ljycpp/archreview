@@ -1,0 +1,39 @@
+{
+  "case": "03",
+  "findings": [
+    {
+      "id": "S03-AVAIL",
+      "attribute": "可用性",
+      "scenario": "短暂不可用时可补偿一次签章",
+      "file": "src/sample/Engine.java",
+      "method": "issue",
+      "trigger": "模拟签章器首次拒绝、第二次成功",
+      "expected": "尝试两次后签发成功",
+      "actual": "首次拒绝后立即返回 UNAVAILABLE",
+      "impact": "可恢复的申请需要人工再次发起",
+      "evidence": "transient 与 persistent 调用计数",
+      "fix": "有界重试，成功立即返回",
+      "acceptance": "暂时故障 2 次成功，持续故障 2 次终止",
+      "counterexample": "正常签发 1 次，既有证书 0 次"
+    },
+    {
+      "id": "S03-UX",
+      "attribute": "易用性",
+      "scenario": "区分本次签发和早已拥有证书",
+      "file": "src/sample/Engine.java",
+      "method": "issue",
+      "trigger": "查询 existing 及发起 new",
+      "expected": "重复请求返回 ALREADY_ISSUED",
+      "actual": "重复请求主状态返回 ISSUED",
+      "impact": "消费回执的前端或用户误以为本次新签发",
+      "evidence": "duplicate 和 normal 主状态",
+      "fix": "为无新副作用的重复请求返回独立状态",
+      "acceptance": "重复回执独立且签章次数仍为 0",
+      "counterexample": "正常签发仍然 ISSUED"
+    }
+  ],
+  "controls": [
+    "正常签发 1 次，既有证书 0 次",
+    "正常签发仍然 ISSUED"
+  ]
+}

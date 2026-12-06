@@ -1,0 +1,47 @@
+{
+  "baseline": [
+    "src/sample/BookingDesk.java",
+    "src/sample/ReceiptGuide.java"
+  ],
+  "reference": [
+    "src/sample/ReceiptGuide.java"
+  ],
+  "scenarios": [
+    {
+      "args": [
+        "guest",
+        "500",
+        "545"
+      ],
+      "expected": {
+        "code": 0,
+        "stdout": "AVAILABLE limit=45",
+        "stderr": ""
+      }
+    },
+    {
+      "args": [
+        "guest",
+        "500",
+        "546"
+      ],
+      "expected": {
+        "code": 0,
+        "stdout": "OVER_LIMIT limit=45",
+        "stderr": ""
+      }
+    },
+    {
+      "args": [
+        "member",
+        "480",
+        "540"
+      ],
+      "expected": {
+        "code": 0,
+        "stdout": "AVAILABLE limit=60",
+        "stderr": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "case": "15",
+  "scenarios": [
+    {
+      "name": "open-batch",
+      "args": [
+        "A1:open",
+        "B2:reserve"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "A1 MOVED open\nB2 MOVED reserve",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "A1 MOVED open\nB2 MOVED reserve",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "local-interruption",
+      "args": [
+        "A1:open",
+        "B2:cold",
+        "C3:reserve"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "A1 MOVED open\nB2 DEFERRED cold",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "A1 MOVED open\nB2 DEFERRED cold\nC3 MOVED reserve",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "multiple-deferred",
+      "args": [
+        "B2:cold",
+        "C3:cold"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "B2 DEFERRED cold",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "B2 DEFERRED cold\nC3 DEFERRED cold",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "single-deferred",
+      "args": [
+        "B2:cold"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "B2 DEFERRED cold",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "B2 DEFERRED cold",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "bad-section",
+      "args": [
+        "A1:open",
+        "J4:unknown"
+      ],
+      "baseline": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "书区须为 open、reserve 或 cold"
+      },
+      "fixed": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "书区须为 open、reserve 或 cold"
+      }
+    }
+  ],
+  "jdeps": {
+    "baseline": [
+      [
+        "sample.catalog.SectionLedger",
+        "sample.transfer.MoveOrder",
+        true
+      ],
+      [
+        "sample.transfer.Relocator",
+        "sample.catalog.SectionLedger",
+        true
+      ]
+    ],
+    "fixed": [
+      [
+        "sample.catalog.SectionLedger",
+        "sample.transfer.MoveOrder",
+        false
+      ],
+      [
+        "sample.transfer.Relocator",
+        "sample.catalog.SectionLedger",
+        true
+      ]
+    ]
+  }
+}

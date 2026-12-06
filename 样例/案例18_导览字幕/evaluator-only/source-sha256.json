@@ -1,0 +1,21 @@
+{
+  "source_sha256": {
+    "src/sample/CaptionBook.java": "17db02ee631f9ef2030d76c705435cb2b09130e9aa51e97cd76ee1bb1644ac7b",
+    "src/sample/Guide.java": "74499ded047cace59cc259d0d58730080d1b91a1e79d9ffb3f4eb79274d02773",
+    "src/sample/LocaleMenu.java": "24d11c97d62690332bc22b895bd7458c17d210f555d0aea9385781896802b16d",
+    "src/sample/Main.java": "fbbee38268676fb7ab75dc4d0dd789738d72c1f6744994a6d68f8123b46139cb"
+  },
+  "upload_source_sha256": {
+    "src/sample/CaptionBook.java": "17db02ee631f9ef2030d76c705435cb2b09130e9aa51e97cd76ee1bb1644ac7b",
+    "src/sample/Guide.java": "74499ded047cace59cc259d0d58730080d1b91a1e79d9ffb3f4eb79274d02773",
+    "src/sample/LocaleMenu.java": "24d11c97d62690332bc22b895bd7458c17d210f555d0aea9385781896802b16d",
+    "src/sample/Main.java": "fbbee38268676fb7ab75dc4d0dd789738d72c1f6744994a6d68f8123b46139cb"
+  },
+  "reference_source_sha256": {
+    "src/sample/CaptionBook.java": "17db02ee631f9ef2030d76c705435cb2b09130e9aa51e97cd76ee1bb1644ac7b",
+    "src/sample/Guide.java": "49fa3661c7880e112ddf3ab22cd0bf6414858049959ef1738e43c45b21dbd445",
+    "src/sample/LocaleMenu.java": "f98216baea76f7234e84032c63beee144ba05af8c85657dbda42ae727b55448d",
+    "src/sample/Main.java": "ae6f953ce9db9f7264b7a24a5820214c9f5e6c2d95be28f2ae6e00197f53d45b"
+  },
+  "upload_zip_sha256": "099907c7ab0f80f1c0172053946e1b9e2bc98998dc96ef6ff41851adac3ef64b"
+}

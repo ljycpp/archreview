@@ -1,0 +1,194 @@
+{
+  "case": "案例04_仓库发放",
+  "variant": "baseline",
+  "jdk": {
+    "java": {
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例04_仓库发放\\submitted-project",
+      "timeout_seconds": 5,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"21.0.11\" 2026-04-21 LTS\nJava(TM) SE Runtime Environment (build 21.0.11+9-LTS-211)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.11+9-LTS-211, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\javac.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例04_仓库发放\\submitted-project",
+      "timeout_seconds": 5,
+      "exit_code": 0,
+      "stdout": "javac 21.0.11\n",
+      "stderr": ""
+    }
+  },
+  "source_sha256": {
+    "src/sample/Engine.java": "ec4a35c2e8c7006971130b5f7213b6dfa670a7087c810dafcb4e587bb010bc71",
+    "src/sample/Main.java": "d64a2cffa31f715e99c552bba62f644721fa8d69602270d49e68f2efb7b2faa1",
+    "src/sample/Request.java": "cda9f089876a92e461a0edfef39d3880e00e8a7508a148ebc9c2dde767c325c8"
+  },
+  "scenarios": [
+    {
+      "id": "normal",
+      "input": [
+        "M1",
+        "M1",
+        "member",
+        "12",
+        "3,5,9"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-p6qlh4gy\\classes",
+          "sample.Main",
+          "M1",
+          "M1",
+          "member",
+          "12",
+          "3,5,9"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例04_仓库发放\\submitted-project",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "GRANTED requested=3 stock=9\nGRANTED requested=5 stock=4\nINSUFFICIENT requested=9 stock=4\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "steward",
+      "input": [
+        "S",
+        "M1",
+        "steward",
+        "3",
+        "3"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-p6qlh4gy\\classes",
+          "sample.Main",
+          "S",
+          "M1",
+          "steward",
+          "3",
+          "3"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例04_仓库发放\\submitted-project",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "GRANTED requested=3 stock=0\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "peer-denial",
+      "input": [
+        "M2",
+        "M1",
+        "member",
+        "4",
+        "1"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-p6qlh4gy\\classes",
+          "sample.Main",
+          "M2",
+          "M1",
+          "member",
+          "4",
+          "1"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例04_仓库发放\\submitted-project",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "FORBIDDEN stock=4\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "recover-after-rejection",
+      "input": [
+        "M1",
+        "M1",
+        "member",
+        "4",
+        "5,4"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-p6qlh4gy\\classes",
+          "sample.Main",
+          "M1",
+          "M1",
+          "member",
+          "4",
+          "5,4"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例04_仓库发放\\submitted-project",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "INSUFFICIENT requested=5 stock=4\nGRANTED requested=4 stock=0\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "invalid-quantity",
+      "input": [
+        "M1",
+        "M1",
+        "member",
+        "4",
+        "1,0"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-p6qlh4gy\\classes",
+          "sample.Main",
+          "M1",
+          "M1",
+          "member",
+          "4",
+          "1,0"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例04_仓库发放\\submitted-project",
+        "timeout_seconds": 4,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "物资数量不在允许范围\n"
+      }
+    }
+  ],
+  "compile": {
+    "command": [
+      "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\javac.exe",
+      "--release",
+      "21",
+      "-encoding",
+      "UTF-8",
+      "-d",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-p6qlh4gy\\classes",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例04_仓库发放\\submitted-project\\src\\sample\\Engine.java",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例04_仓库发放\\submitted-project\\src\\sample\\Main.java",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例04_仓库发放\\submitted-project\\src\\sample\\Request.java"
+    ],
+    "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例04_仓库发放\\submitted-project",
+    "timeout_seconds": 25,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,47 @@
+--- a/src/sample/Main.java
++++ b/src/sample/Main.java
+@@ -6,8 +6,9 @@
+             if (args.length != 2) {
+                 throw new IllegalArgumentException("用法：语言 点位");
+             }
+-            String locale = LocaleMenu.resolve(args[0]);
+-            System.out.println(new Guide(CaptionBook.demo()).caption(locale, args[1]));
++            CaptionBook book = CaptionBook.demo();
++            String locale = LocaleMenu.resolve(args[0], book.translated().keySet());
++            System.out.println(new Guide(book).caption(locale, args[1]));
+         } catch (IllegalArgumentException e) {
+             System.err.println(e.getMessage());
+             System.exit(2);
+--- a/src/sample/LocaleMenu.java
++++ b/src/sample/LocaleMenu.java
+@@ -1,12 +1,15 @@
+ package sample;
+ 
+ import java.util.Locale;
++import java.util.Set;
++import java.util.TreeSet;
+ 
+ final class LocaleMenu {
+-    static String resolve(String code) {
+-        return switch (code.toLowerCase(Locale.ROOT)) {
+-            case "zh", "en" -> code.toLowerCase(Locale.ROOT);
+-            default -> throw new IllegalArgumentException("语言须为 zh 或 en");
+-        };
++    static String resolve(String code, Set<String> available) {
++        String normalized = code.toLowerCase(Locale.ROOT);
++        if (!available.contains(normalized)) {
++            throw new IllegalArgumentException("可用语言：" + String.join(", ", new TreeSet<>(available)));
++        }
++        return normalized;
+     }
+ }
+--- a/src/sample/Guide.java
++++ b/src/sample/Guide.java
+@@ -15,6 +15,6 @@
+         if (text != null) {
+             return text;
+         }
+-        return book.text("zh", point);
++        return "[缺少 " + locale + " 字幕，已切换至 zh] " + book.text("zh", point);
+     }
+ }

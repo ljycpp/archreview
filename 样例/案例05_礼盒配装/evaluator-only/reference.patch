@@ -1,0 +1,28 @@
+--- a/src/sample/Engine.java
++++ b/src/sample/Engine.java
+@@ -5,15 +5,21 @@
+ 
+     static String execute(String[] args) {
+         Request request = Request.parse(args);
+-        if (request.slots() == 0) return "UNAVAILABLE ways=0 evaluations=0";
+         Engine engine = new Engine();
+         int count = engine.ways(request.slots());
+         return "COUNT ways=" + count + " evaluations=" + engine.evaluations;
+     }
+ 
+     private int ways(int remaining) {
+-        evaluations++;
+-        if (remaining < 2) return 1;
+-        return ways(remaining - 1) + ways(remaining - 2);
++        evaluations = 1;
++        int previous = 1;
++        int current = 1;
++        for (int length = 2; length <= remaining; length++) {
++            int next = current + previous;
++            previous = current;
++            current = next;
++            evaluations++;
++        }
++        return current;
+     }
+ }

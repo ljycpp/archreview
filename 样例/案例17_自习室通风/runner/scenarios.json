@@ -1,0 +1,123 @@
+{
+  "case": "17",
+  "scenarios": [
+    {
+      "name": "quiet-endpoints",
+      "args": [
+        "CLOSED",
+        "quiet",
+        "999",
+        "1000",
+        "950",
+        "801",
+        "800",
+        "999"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "CLOSED,OPEN,OPEN,OPEN,CLOSED,CLOSED",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "CLOSED,OPEN,OPEN,OPEN,CLOSED,CLOSED",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "active-endpoints",
+      "args": [
+        "OPEN",
+        "active",
+        "910",
+        "900",
+        "1199",
+        "1200"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "OPEN,CLOSED,CLOSED,OPEN",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "OPEN,CLOSED,CLOSED,OPEN",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "valid-extremes",
+      "args": [
+        "OPEN",
+        "active",
+        "0",
+        "5000"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "CLOSED,OPEN",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "CLOSED,OPEN",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "invalid-late-reading",
+      "args": [
+        "OPEN",
+        "active",
+        "800",
+        "6000"
+      ],
+      "baseline": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "二氧化碳读数须为 0 到 5000"
+      },
+      "fixed": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "二氧化碳读数须为 0 到 5000"
+      }
+    },
+    {
+      "name": "invalid-state",
+      "args": [
+        "BROKEN",
+        "active",
+        "1100"
+      ],
+      "baseline": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "初始状态须为 OPEN 或 CLOSED"
+      },
+      "fixed": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "初始状态须为 OPEN 或 CLOSED"
+      }
+    },
+    {
+      "name": "invalid-profile",
+      "args": [
+        "OPEN",
+        "eco",
+        "1100"
+      ],
+      "baseline": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "档位须为 quiet 或 active"
+      },
+      "fixed": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "档位须为 quiet 或 active"
+      }
+    }
+  ]
+}

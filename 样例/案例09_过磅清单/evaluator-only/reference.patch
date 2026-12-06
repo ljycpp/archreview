@@ -1,0 +1,42 @@
+--- a/src/sample/Engine.java
++++ b/src/sample/Engine.java
+@@ -1,24 +1,16 @@
+ package sample;
+ 
+-import java.util.ArrayList;
++import java.util.HashSet;
+ 
+ final class Engine {
+     static String execute(String[] args) {
+         Request request = Request.parse(args);
+-        var seen = new ArrayList<String>();
++        var seen = new HashSet<String>();
+         int probes = 0;
+         long total = 0;
+         for (var parcel : request.parcels()) {
+-            boolean duplicate = false;
+-            for (String id : seen) {
+-                probes++;
+-                if (id.equals(parcel.id())) {
+-                    duplicate = true;
+-                    break;
+-                }
+-            }
+-            if (duplicate) continue;
+-            seen.add(parcel.id());
++            probes++;
++            if (!seen.add(parcel.id())) continue;
+             total += parcel.grams();
+         }
+         return "TOTAL packages=" + seen.size() + " grams=" + total + " probes=" + probes;
+--- a/src/sample/Request.java
++++ b/src/sample/Request.java
+@@ -18,7 +18,7 @@
+             }
+             try {
+                 int weight = Integer.parseInt(parts[1]);
+-                if (weight < 0 || weight > 50000) throw new NumberFormatException();
++                if (weight < 1 || weight > 50000) throw new NumberFormatException();
+                 parcels.add(new Parcel(parts[0], weight));
+             } catch (NumberFormatException malformed) {
+                 throw new IllegalArgumentException("重量须为 1 到 50000 克");

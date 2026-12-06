@@ -1,0 +1,40 @@
+{
+  "case": "18",
+  "findings": [
+    {
+      "id": "S18-MOD",
+      "attribute": "可修改性",
+      "scenario": "增加法语入口字幕时使查询和语言清单同步",
+      "file": "src/sample/LocaleMenu.java:8；src/sample/CaptionBook.java:9",
+      "method": "resolve；demo",
+      "trigger": "在临时副本中新增 fr 和 Entrée",
+      "expected": "通过新增一份语言字幕材料更新可用范围",
+      "actual": "还须更新命令行允许列表和提示",
+      "impact": "新增材料不能独立生效，容易多处遗漏",
+      "evidence": "extension 两种补丁的文件计数及查询、错误、兼容回归",
+      "fix": "根据已有字幕材料判定允许语言",
+      "acceptance": "同一扩展从两个文件减到一个",
+      "counterexample": "zh、en 的已译内容保持"
+    },
+    {
+      "id": "S18-USE",
+      "attribute": "易用性",
+      "scenario": "员工核对已经切换到中文的缺译文页面",
+      "file": "src/sample/Guide.java:18",
+      "method": "caption",
+      "trigger": "查询 en garden 和 zh garden",
+      "expected": "前者应说明缺译语言和中文回退，后者直接输出中文",
+      "actual": "两者输出一致",
+      "impact": "无法从交付回执判断请求语言是否有译文",
+      "evidence": "missing-translation 和 chinese-garden",
+      "fix": "在缺译分支带上语言与回退来源",
+      "acceptance": "调用结果可以区分缺译和正常翻译",
+      "counterexample": "已翻译入口保持英文"
+    }
+  ],
+  "controls": [
+    "大写语言代码可用",
+    "点位错误单独提示",
+    "已翻译内容原样返回"
+  ]
+}

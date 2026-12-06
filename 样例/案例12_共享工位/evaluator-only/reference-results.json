@@ -1,0 +1,478 @@
+{
+  "case": "12",
+  "variant": "reference",
+  "jdk": {
+    "java": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\java.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\reference",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"21.0.8\" 2025-07-15 LTS\nJava(TM) SE Runtime Environment (build 21.0.8+12-LTS-250)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.8+12-LTS-250, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\javac.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\reference",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "javac 21.0.8\n",
+      "stderr": ""
+    }
+  },
+  "source_sha256": {
+    "src/sample/BookingDesk.java": "6c0ff883d9c692c238787257469640977597e68d5dc066e60bdb2498146e7705",
+    "src/sample/Interval.java": "8661f4e4049bc43773015d7d4832ce0871e6c4c33a8595647f2ddfb281ed31c2",
+    "src/sample/Main.java": "03519ac4b3fe58b9b417e6bc9d14cbd468738bbe4d98f8b836d4c27f82b1a58f",
+    "src/sample/ReceiptGuide.java": "90e301dbb895035d5659cd4ceee85620017a65218508a223e8e1f27a182f7b5a"
+  },
+  "scenarios": [
+    {
+      "id": "adjacent",
+      "input": [
+        "guest",
+        "570",
+        "600"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-fz1qrqzu\\classes",
+          "sample.Main",
+          "guest",
+          "570",
+          "600"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "AVAILABLE limit=30\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "overlap",
+      "input": [
+        "member",
+        "605",
+        "630"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-fz1qrqzu\\classes",
+          "sample.Main",
+          "member",
+          "605",
+          "630"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "OCCUPIED limit=60\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "over-limit",
+      "input": [
+        "guest",
+        "500",
+        "531"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-fz1qrqzu\\classes",
+          "sample.Main",
+          "guest",
+          "500",
+          "531"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "OVER_LIMIT limit=30\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "member-limit",
+      "input": [
+        "member",
+        "480",
+        "540"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-fz1qrqzu\\classes",
+          "sample.Main",
+          "member",
+          "480",
+          "540"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "AVAILABLE limit=60\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "invalid-minute",
+      "input": [
+        "guest",
+        "30",
+        "1441"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-fz1qrqzu\\classes",
+          "sample.Main",
+          "guest",
+          "30",
+          "1441"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "时间范围须满足 0 <= 开始 < 结束 <= 1440\n"
+      }
+    },
+    {
+      "id": "invalid-plan",
+      "input": [
+        "group",
+        "480",
+        "500"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-fz1qrqzu\\classes",
+          "sample.Main",
+          "group",
+          "480",
+          "500"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "计划须为 guest 或 member\n"
+      }
+    }
+  ],
+  "compile": {
+    "command": [
+      "D:\\Java\\jdk\\bin\\javac.exe",
+      "-J-Dfile.encoding=UTF-8",
+      "-J-Dstdout.encoding=UTF-8",
+      "-J-Dstderr.encoding=UTF-8",
+      "--release",
+      "21",
+      "-encoding",
+      "UTF-8",
+      "-d",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-fz1qrqzu\\classes",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\reference\\src\\sample\\BookingDesk.java",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\reference\\src\\sample\\Interval.java",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\reference\\src\\sample\\Main.java",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\reference\\src\\sample\\ReceiptGuide.java"
+    ],
+    "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\reference",
+    "timeout_seconds": 30,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "service_harness": {
+    "compile": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\javac.exe",
+        "-J-Dfile.encoding=UTF-8",
+        "-J-Dstdout.encoding=UTF-8",
+        "-J-Dstderr.encoding=UTF-8",
+        "-J-Duser.language=en",
+        "--release",
+        "21",
+        "-encoding",
+        "UTF-8",
+        "-cp",
+        "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-fz1qrqzu\\classes",
+        "-d",
+        "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-fz1qrqzu\\classes",
+        "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例12_共享工位\\runner\\ServiceChecks.java"
+      ],
+      "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\reference",
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "execution": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\java.exe",
+        "-Dfile.encoding=UTF-8",
+        "-Dstdout.encoding=UTF-8",
+        "-Dstderr.encoding=UTF-8",
+        "-cp",
+        "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-fz1qrqzu\\classes",
+        "sample.ServiceChecks"
+      ],
+      "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\reference",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "adjacent=AVAILABLE overlap=OCCUPIED long=OVER_LIMIT\n",
+      "stderr": ""
+    }
+  },
+  "reference_patch": {
+    "command": [
+      "git",
+      "apply",
+      "--whitespace=error",
+      "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例12_共享工位\\evaluator-only\\reference.patch"
+    ],
+    "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\reference",
+    "timeout_seconds": 15,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "extension": {
+    "baseline": {
+      "changed_files": [
+        "src/sample/BookingDesk.java",
+        "src/sample/ReceiptGuide.java"
+      ],
+      "patch": {
+        "command": [
+          "git",
+          "apply",
+          "--whitespace=error",
+          "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例12_共享工位\\evaluator-only\\extension-baseline.patch"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\extended-baseline",
+        "timeout_seconds": 15,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "compile": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\javac.exe",
+          "-J-Dfile.encoding=UTF-8",
+          "-J-Dstdout.encoding=UTF-8",
+          "-J-Dstderr.encoding=UTF-8",
+          "--release",
+          "21",
+          "-encoding",
+          "UTF-8",
+          "-d",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\classes-baseline",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\extended-baseline\\src\\sample\\BookingDesk.java",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\extended-baseline\\src\\sample\\Interval.java",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\extended-baseline\\src\\sample\\Main.java",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\extended-baseline\\src\\sample\\ReceiptGuide.java"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\extended-baseline",
+        "timeout_seconds": 30,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "scenarios": [
+        {
+          "command": [
+            "D:\\Java\\jdk\\bin\\java.exe",
+            "-Dfile.encoding=UTF-8",
+            "-Dstdout.encoding=UTF-8",
+            "-Dstderr.encoding=UTF-8",
+            "-cp",
+            "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\classes-baseline",
+            "sample.Main",
+            "guest",
+            "500",
+            "545"
+          ],
+          "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\extended-baseline",
+          "timeout_seconds": 8,
+          "exit_code": 0,
+          "stdout": "AVAILABLE limit=45\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "D:\\Java\\jdk\\bin\\java.exe",
+            "-Dfile.encoding=UTF-8",
+            "-Dstdout.encoding=UTF-8",
+            "-Dstderr.encoding=UTF-8",
+            "-cp",
+            "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\classes-baseline",
+            "sample.Main",
+            "guest",
+            "500",
+            "546"
+          ],
+          "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\extended-baseline",
+          "timeout_seconds": 8,
+          "exit_code": 0,
+          "stdout": "OVER_LIMIT limit=45\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "D:\\Java\\jdk\\bin\\java.exe",
+            "-Dfile.encoding=UTF-8",
+            "-Dstdout.encoding=UTF-8",
+            "-Dstderr.encoding=UTF-8",
+            "-cp",
+            "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\classes-baseline",
+            "sample.Main",
+            "member",
+            "480",
+            "540"
+          ],
+          "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\extended-baseline",
+          "timeout_seconds": 8,
+          "exit_code": 0,
+          "stdout": "AVAILABLE limit=60\n",
+          "stderr": ""
+        }
+      ]
+    },
+    "reference": {
+      "changed_files": [
+        "src/sample/ReceiptGuide.java"
+      ],
+      "patch": {
+        "command": [
+          "git",
+          "apply",
+          "--whitespace=error",
+          "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例12_共享工位\\evaluator-only\\extension-reference.patch"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\extended-reference",
+        "timeout_seconds": 15,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "compile": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\javac.exe",
+          "-J-Dfile.encoding=UTF-8",
+          "-J-Dstdout.encoding=UTF-8",
+          "-J-Dstderr.encoding=UTF-8",
+          "--release",
+          "21",
+          "-encoding",
+          "UTF-8",
+          "-d",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\classes-reference",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\extended-reference\\src\\sample\\BookingDesk.java",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\extended-reference\\src\\sample\\Interval.java",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\extended-reference\\src\\sample\\Main.java",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\extended-reference\\src\\sample\\ReceiptGuide.java"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\extended-reference",
+        "timeout_seconds": 30,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "scenarios": [
+        {
+          "command": [
+            "D:\\Java\\jdk\\bin\\java.exe",
+            "-Dfile.encoding=UTF-8",
+            "-Dstdout.encoding=UTF-8",
+            "-Dstderr.encoding=UTF-8",
+            "-cp",
+            "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\classes-reference",
+            "sample.Main",
+            "guest",
+            "500",
+            "545"
+          ],
+          "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\extended-reference",
+          "timeout_seconds": 8,
+          "exit_code": 0,
+          "stdout": "AVAILABLE limit=45\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "D:\\Java\\jdk\\bin\\java.exe",
+            "-Dfile.encoding=UTF-8",
+            "-Dstdout.encoding=UTF-8",
+            "-Dstderr.encoding=UTF-8",
+            "-cp",
+            "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\classes-reference",
+            "sample.Main",
+            "guest",
+            "500",
+            "546"
+          ],
+          "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\extended-reference",
+          "timeout_seconds": 8,
+          "exit_code": 0,
+          "stdout": "OVER_LIMIT limit=45\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "D:\\Java\\jdk\\bin\\java.exe",
+            "-Dfile.encoding=UTF-8",
+            "-Dstdout.encoding=UTF-8",
+            "-Dstderr.encoding=UTF-8",
+            "-cp",
+            "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\classes-reference",
+            "sample.Main",
+            "member",
+            "480",
+            "540"
+          ],
+          "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-c1kzjo8n\\extended-reference",
+          "timeout_seconds": 8,
+          "exit_code": 0,
+          "stdout": "AVAILABLE limit=60\n",
+          "stderr": ""
+        }
+      ]
+    }
+  }
+}

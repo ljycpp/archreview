@@ -1,0 +1,40 @@
+{
+  "case": "14",
+  "findings": [
+    {
+      "id": "S14-PERF",
+      "attribute": "性能",
+      "scenario": "汇总扩大后的单源可达性",
+      "file": "src/sample/TripPlanner.java:29",
+      "method": "summary",
+      "trigger": "从站 0 汇总 16、32、64 站走廊",
+      "expected": "线性边访问量",
+      "actual": "每个候选终点遍历同一子图，边访问 n(n−2) 次",
+      "impact": "工作量平方增长",
+      "evidence": "scale-16/32/64；单次遍历访问 n−2 条边",
+      "fix": "共用一次单源遍历的距离",
+      "acceptance": "224/960/3968 降为 14/30/62",
+      "counterexample": "可达站点数量和段数之和保持"
+    },
+    {
+      "id": "S14-USE",
+      "attribute": "易用性",
+      "scenario": "区分错填站号与实际未连通",
+      "file": "src/sample/TripPlanner.java:17",
+      "method": "distance",
+      "trigger": "8 0 8 与 8 0 7",
+      "expected": "前者退出 2 并指示范围，后者退出 0 并标记无路线",
+      "actual": "均输出 NO_ROUTE 并退出 0",
+      "impact": "可能把输入错误当成线路断开",
+      "evidence": "invalid-target 与 valid-isolated-station",
+      "fix": "对起点和终点都验证站表",
+      "acceptance": "错误终点可纠正，合法孤立站仍返回 NO_ROUTE",
+      "counterexample": "合法站点间段数正确"
+    }
+  ],
+  "controls": [
+    "合法孤立站返回 NO_ROUTE",
+    "同站距离为 0",
+    "合法点对点查询保持"
+  ]
+}

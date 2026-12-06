@@ -1,0 +1,21 @@
+{
+  "source_sha256": {
+    "src/sample/catalog/SectionLedger.java": "2c41754af2bde0b1cc2ad6477850b361e90b135c2890ce032432e7ddbf5b7925",
+    "src/sample/Main.java": "ee0bfdafaa32c69f7095701d13ecdc5b65d74bf36252ae36d072f5f3e41abddf",
+    "src/sample/transfer/MoveOrder.java": "43b57da6776e899bd409c209ede7287caf90f4da81eca2ed2c80b31d131144d0",
+    "src/sample/transfer/Relocator.java": "992bafb5f8c6077662d32f3e01bd20b42fe365d642af344d12ec5f22ce98fb1f"
+  },
+  "upload_source_sha256": {
+    "src/sample/catalog/SectionLedger.java": "2c41754af2bde0b1cc2ad6477850b361e90b135c2890ce032432e7ddbf5b7925",
+    "src/sample/Main.java": "ee0bfdafaa32c69f7095701d13ecdc5b65d74bf36252ae36d072f5f3e41abddf",
+    "src/sample/transfer/MoveOrder.java": "43b57da6776e899bd409c209ede7287caf90f4da81eca2ed2c80b31d131144d0",
+    "src/sample/transfer/Relocator.java": "992bafb5f8c6077662d32f3e01bd20b42fe365d642af344d12ec5f22ce98fb1f"
+  },
+  "reference_source_sha256": {
+    "src/sample/catalog/SectionLedger.java": "5e62acb17a5999bc8570047ea994b3a93c5842cba084ef51e05e0337f4b5a69a",
+    "src/sample/Main.java": "ee0bfdafaa32c69f7095701d13ecdc5b65d74bf36252ae36d072f5f3e41abddf",
+    "src/sample/transfer/MoveOrder.java": "43b57da6776e899bd409c209ede7287caf90f4da81eca2ed2c80b31d131144d0",
+    "src/sample/transfer/Relocator.java": "d92fee84b119010f5fc7aceede2fda3fba09ca0735ff56c8becbff159248ee65"
+  },
+  "upload_zip_sha256": "1832f214975f9eaf82f37e2297093b217b4f9473a8930abe0c80aaeec38c61bd"
+}

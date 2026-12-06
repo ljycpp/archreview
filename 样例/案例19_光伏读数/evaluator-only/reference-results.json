@@ -1,0 +1,269 @@
+{
+  "case": "19",
+  "variant": "reference",
+  "jdk": {
+    "java": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\java.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-qiiovuer\\reference",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"21.0.8\" 2025-07-15 LTS\nJava(TM) SE Runtime Environment (build 21.0.8+12-LTS-250)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.8+12-LTS-250, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\javac.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-qiiovuer\\reference",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "javac 21.0.8\n",
+      "stderr": ""
+    }
+  },
+  "source_sha256": {
+    "src/sample/Main.java": "877b17f801ee8d4bdf5d37d9d153ca9f40ed92fd52a06a95146f249dc562a15f",
+    "src/sample/MeterAudit.java": "d47acd4f77c35e3bea8da002eb71d6047a9007d925e0361277c37d1ba30edf4d",
+    "src/sample/MeterSource.java": "7937f8a52fc8048408cc7037b887ea26f5eac8ca5d1424f6ca922ee95c0121cc",
+    "src/sample/PowerReading.java": "61d17796135d431663018fc20c50557078a579827afee44adaa6e428f8328a20"
+  },
+  "scenarios": [
+    {
+      "id": "mixed-primary",
+      "input": [
+        "live",
+        "120:ok",
+        "100:stale",
+        "80:check"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-4v9t4ugx\\classes",
+          "sample.Main",
+          "live",
+          "120:ok",
+          "100:stale",
+          "80:check"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-qiiovuer\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "accepted=1 rejected=2 watts=120 source=primary\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "mirror-available",
+      "input": [
+        "mirror",
+        "120:ok",
+        "80:check"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-4v9t4ugx\\classes",
+          "sample.Main",
+          "mirror",
+          "120:ok",
+          "80:check"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-qiiovuer\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "accepted=1 rejected=1 watts=120 source=mirror\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "dual-failure",
+      "input": [
+        "unavailable",
+        "120:ok"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-4v9t4ugx\\classes",
+          "sample.Main",
+          "unavailable",
+          "120:ok"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-qiiovuer\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 3,
+        "stdout": "",
+        "stderr": "读数源暂不可用\n"
+      }
+    },
+    {
+      "id": "zero-watts",
+      "input": [
+        "live",
+        "0:ok"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-4v9t4ugx\\classes",
+          "sample.Main",
+          "live",
+          "0:ok"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-qiiovuer\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "accepted=1 rejected=0 watts=0 source=primary\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "invalid-state",
+      "input": [
+        "live",
+        "120:noise"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-4v9t4ugx\\classes",
+          "sample.Main",
+          "live",
+          "120:noise"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-qiiovuer\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "状态须为 ok、stale 或 check\n"
+      }
+    },
+    {
+      "id": "power-range",
+      "input": [
+        "live",
+        "12001:ok"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-4v9t4ugx\\classes",
+          "sample.Main",
+          "live",
+          "12001:ok"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-qiiovuer\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "功率须为 0 到 12000 瓦\n"
+      }
+    }
+  ],
+  "compile": {
+    "command": [
+      "D:\\Java\\jdk\\bin\\javac.exe",
+      "-J-Dfile.encoding=UTF-8",
+      "-J-Dstdout.encoding=UTF-8",
+      "-J-Dstderr.encoding=UTF-8",
+      "--release",
+      "21",
+      "-encoding",
+      "UTF-8",
+      "-d",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-4v9t4ugx\\classes",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-qiiovuer\\reference\\src\\sample\\Main.java",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-qiiovuer\\reference\\src\\sample\\MeterAudit.java",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-qiiovuer\\reference\\src\\sample\\MeterSource.java",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-qiiovuer\\reference\\src\\sample\\PowerReading.java"
+    ],
+    "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-qiiovuer\\reference",
+    "timeout_seconds": 30,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "service_harness": {
+    "compile": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\javac.exe",
+        "-J-Dfile.encoding=UTF-8",
+        "-J-Dstdout.encoding=UTF-8",
+        "-J-Dstderr.encoding=UTF-8",
+        "-J-Duser.language=en",
+        "--release",
+        "21",
+        "-encoding",
+        "UTF-8",
+        "-cp",
+        "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-4v9t4ugx\\classes",
+        "-d",
+        "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-4v9t4ugx\\classes",
+        "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例19_光伏读数\\runner\\ServiceChecks.java"
+      ],
+      "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-qiiovuer\\reference",
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "execution": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\java.exe",
+        "-Dfile.encoding=UTF-8",
+        "-Dstdout.encoding=UTF-8",
+        "-Dstderr.encoding=UTF-8",
+        "-cp",
+        "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-4v9t4ugx\\classes",
+        "sample.ServiceChecks"
+      ],
+      "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-qiiovuer\\reference",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "stale=2 check=1 rejected=3\n",
+      "stderr": ""
+    }
+  },
+  "reference_patch": {
+    "command": [
+      "git",
+      "apply",
+      "--whitespace=error",
+      "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例19_光伏读数\\evaluator-only\\reference.patch"
+    ],
+    "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-qiiovuer\\reference",
+    "timeout_seconds": 15,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

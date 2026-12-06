@@ -1,0 +1,9 @@
+{
+  "scope_mode": "all",
+  "scenarios": [],
+  "control_metrics": {
+    "status": "pending",
+    "java_file_count": 21,
+    "results_by_attribute": []
+  }
+}

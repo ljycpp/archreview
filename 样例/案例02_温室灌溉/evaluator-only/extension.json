@@ -1,0 +1,8 @@
+{
+  "args": [
+    "coastal",
+    "20"
+  ],
+  "out": "PLAN mode=coastal liters=0",
+  "help": "coastal"
+}

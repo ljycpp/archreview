@@ -1,0 +1,192 @@
+{
+  "case": "案例10_烘焙排程",
+  "variant": "reference",
+  "jdk": {
+    "java": {
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-3sr2q591\\reference",
+      "timeout_seconds": 5,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"21.0.11\" 2026-04-21 LTS\nJava(TM) SE Runtime Environment (build 21.0.11+9-LTS-211)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.11+9-LTS-211, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\javac.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-3sr2q591\\reference",
+      "timeout_seconds": 5,
+      "exit_code": 0,
+      "stdout": "javac 21.0.11\n",
+      "stderr": ""
+    }
+  },
+  "source_sha256": {
+    "src/sample/Engine.java": "71c94d51b3810f2982535ad6e609b0d2b86f058013f4b66394402a5f02789131",
+    "src/sample/Main.java": "d64a2cffa31f715e99c552bba62f644721fa8d69602270d49e68f2efb7b2faa1",
+    "src/sample/Request.java": "74536ed90dc2ce12a6c634c2db7eceaae31a4454d979f74d5a4bcab23033f2d1"
+  },
+  "scenarios": [
+    {
+      "id": "queue",
+      "input": [
+        "C1:3:2:4,C2:4:1:2,C3:30:4:4"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-nn1mqsqp\\classes",
+          "sample.Main",
+          "C1:3:2:4,C2:4:1:2,C3:30:4:4"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-3sr2q591\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "JOB C1 start=3 bakeStart=5 end=9 preheat=2\nJOB C2 start=9 bakeStart=10 end=12 preheat=1\nJOB C3 start=30 bakeStart=34 end=38 preheat=4\nidleSteps=2\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "tie",
+      "input": [
+        "Z:0:1:1,A:0:2:1"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-nn1mqsqp\\classes",
+          "sample.Main",
+          "Z:0:1:1,A:0:2:1"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-3sr2q591\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "JOB Z start=0 bakeStart=1 end=2 preheat=1\nJOB A start=2 bakeStart=4 end=5 preheat=2\nidleSteps=0\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "zero-cook",
+      "input": [
+        "A:0:1:0"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-nn1mqsqp\\classes",
+          "sample.Main",
+          "A:0:1:0"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-3sr2q591\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "时间超出允许范围\n"
+      }
+    },
+    {
+      "id": "scale-120",
+      "input": [
+        "A:120:2:3"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-nn1mqsqp\\classes",
+          "sample.Main",
+          "A:120:2:3"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-3sr2q591\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "JOB A start=120 bakeStart=122 end=125 preheat=2\nidleSteps=1\n",
+        "stderr": ""
+      },
+      "input_scale": 120,
+      "metric_kind": "operation counter emitted by the executed program"
+    },
+    {
+      "id": "scale-12000",
+      "input": [
+        "A:12000:2:3"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-nn1mqsqp\\classes",
+          "sample.Main",
+          "A:12000:2:3"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-3sr2q591\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "JOB A start=12000 bakeStart=12002 end=12005 preheat=2\nidleSteps=1\n",
+        "stderr": ""
+      },
+      "input_scale": 12000,
+      "metric_kind": "operation counter emitted by the executed program"
+    },
+    {
+      "id": "scale-100000",
+      "input": [
+        "A:100000:2:3"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-nn1mqsqp\\classes",
+          "sample.Main",
+          "A:100000:2:3"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-3sr2q591\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "JOB A start=100000 bakeStart=100002 end=100005 preheat=2\nidleSteps=1\n",
+        "stderr": ""
+      },
+      "input_scale": 100000,
+      "metric_kind": "operation counter emitted by the executed program"
+    }
+  ],
+  "compile": {
+    "command": [
+      "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\javac.exe",
+      "--release",
+      "21",
+      "-encoding",
+      "UTF-8",
+      "-d",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-nn1mqsqp\\classes",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-3sr2q591\\reference\\src\\sample\\Engine.java",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-3sr2q591\\reference\\src\\sample\\Main.java",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-3sr2q591\\reference\\src\\sample\\Request.java"
+    ],
+    "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-3sr2q591\\reference",
+    "timeout_seconds": 25,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "reference_patch": {
+    "command": [
+      "git",
+      "apply",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例10_烘焙排程\\evaluator-only\\reference.patch"
+    ],
+    "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-3sr2q591\\reference",
+    "timeout_seconds": 8,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

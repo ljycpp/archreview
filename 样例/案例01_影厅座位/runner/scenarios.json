@@ -1,0 +1,124 @@
+{
+  "scenarios": [
+    {
+      "name": "normal",
+      "args": [
+        "A",
+        "11101"
+      ],
+      "baseline": {
+        "stdout": "FOUND seat=3 comparisons=6",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "FOUND seat=3 comparisons=3",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "full",
+      "args": [
+        "B",
+        "000"
+      ],
+      "baseline": {
+        "stdout": "EMPTY comparisons=0",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "EMPTY comparisons=0",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "bad-bitmap",
+      "args": [
+        "A",
+        "2"
+      ],
+      "baseline": {
+        "stdout": "",
+        "code": 2,
+        "stderr": "座位位图须含 1 到 512 个 0 或 1"
+      },
+      "fixed": {
+        "stdout": "",
+        "code": 2,
+        "stderr": "座位位图须含 1 到 512 个 0 或 1"
+      }
+    },
+    {
+      "name": "unknown-row",
+      "args": [
+        "Z",
+        "000"
+      ],
+      "baseline": {
+        "stdout": "EMPTY comparisons=0",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "",
+        "code": 2,
+        "stderr": "未知排号 Z"
+      }
+    },
+    {
+      "name": "scale-16",
+      "args": [
+        "A",
+        "1111111111111111"
+      ],
+      "baseline": {
+        "stdout": "FOUND seat=8 comparisons=120",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "FOUND seat=8 comparisons=15",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "scale-32",
+      "args": [
+        "A",
+        "11111111111111111111111111111111"
+      ],
+      "baseline": {
+        "stdout": "FOUND seat=16 comparisons=496",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "FOUND seat=16 comparisons=31",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "scale-64",
+      "args": [
+        "A",
+        "1111111111111111111111111111111111111111111111111111111111111111"
+      ],
+      "baseline": {
+        "stdout": "FOUND seat=32 comparisons=2016",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "FOUND seat=32 comparisons=63",
+        "code": 0,
+        "stderr": ""
+      }
+    }
+  ],
+  "service_harness": false
+}

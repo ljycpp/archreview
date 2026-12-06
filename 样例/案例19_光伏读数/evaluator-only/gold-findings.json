@@ -1,0 +1,40 @@
+{
+  "case": "19",
+  "findings": [
+    {
+      "id": "S19-AVL",
+      "attribute": "可用性",
+      "scenario": "主源不可用但镜像可用时核对同批次功率",
+      "file": "src/sample/MeterAudit.java:9",
+      "method": "report",
+      "trigger": "mirror 120:ok 80:check",
+      "expected": "返回镜像的有效功率和来源",
+      "actual": "退出 3，镜像未参与",
+      "impact": "可恢复读取中断",
+      "evidence": "mirror-available 和 dual-failure",
+      "fix": "捕获主源不可用并查询同批次镜像",
+      "acceptance": "镜像路径成功，双源失败仍明确失败",
+      "counterexample": "主源可用时保持 primary"
+    },
+    {
+      "id": "S19-TEST",
+      "attribute": "可测试性",
+      "scenario": "调用方核对两种状态的独立过滤路径",
+      "file": "src/sample/MeterAudit.java:6",
+      "method": "Report；summarize",
+      "trigger": "固定一个 ok、两个 stale、一个 check",
+      "expected": "调用方分别断言 stale=2、check=1",
+      "actual": "只有汇总拒收数，调用方分不出两个分支",
+      "impact": "可能遗漏单个分类的回归",
+      "evidence": "ServiceChecks.java 的编译和运行记录",
+      "fix": "公开两个分类计数并保留聚合",
+      "acceptance": "相同输入可断言两类及总数",
+      "counterexample": "已有 CLI 汇总值保持"
+    }
+  ],
+  "controls": [
+    "正常读数来自主源",
+    "零瓦为合法读数",
+    "双源失败退出 3"
+  ]
+}

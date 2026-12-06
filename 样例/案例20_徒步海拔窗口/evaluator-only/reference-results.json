@@ -1,0 +1,346 @@
+{
+  "case": "20",
+  "variant": "reference",
+  "jdk": {
+    "java": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\java.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-cltdvm65\\reference",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"21.0.8\" 2025-07-15 LTS\nJava(TM) SE Runtime Environment (build 21.0.8+12-LTS-250)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.8+12-LTS-250, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\javac.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-cltdvm65\\reference",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "javac 21.0.8\n",
+      "stderr": ""
+    }
+  },
+  "source_sha256": {
+    "src/sample/ElevationInput.java": "1dfd34f863773dfdc5471a7ba546c894f852832ddd8691498c50b558b2867eba",
+    "src/sample/Main.java": "1e7892cd31722f4e3fe9c9dc707953958bbe814d14c90b070cde6e4fc2552611",
+    "src/sample/RollingPeak.java": "d56337be2c932b9f6f490c9ea897071f4a95ff70e755c1cef83b79186528ed36"
+  },
+  "scenarios": [
+    {
+      "id": "manual-overlap",
+      "input": [
+        "manual",
+        "3",
+        "4",
+        "7",
+        "7",
+        "2",
+        "1"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-kapw8sgo\\classes",
+          "sample.Main",
+          "manual",
+          "3",
+          "4",
+          "7",
+          "7",
+          "2",
+          "1"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-cltdvm65\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "maxima=[7, 7, 7] sampleReads=5\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "descending-expiry",
+      "input": [
+        "manual",
+        "2",
+        "9",
+        "7",
+        "4",
+        "-2"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-kapw8sgo\\classes",
+          "sample.Main",
+          "manual",
+          "2",
+          "9",
+          "7",
+          "4",
+          "-2"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-cltdvm65\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "maxima=[9, 7, 4] sampleReads=4\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "width-one",
+      "input": [
+        "manual",
+        "1",
+        "-10",
+        "0",
+        "5"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-kapw8sgo\\classes",
+          "sample.Main",
+          "manual",
+          "1",
+          "-10",
+          "0",
+          "5"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-cltdvm65\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "maxima=[-10, 0, 5] sampleReads=3\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "full-window",
+      "input": [
+        "manual",
+        "4",
+        "7",
+        "6",
+        "1",
+        "2"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-kapw8sgo\\classes",
+          "sample.Main",
+          "manual",
+          "4",
+          "7",
+          "6",
+          "1",
+          "2"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-cltdvm65\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "maxima=[7] sampleReads=4\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "invalid-width",
+      "input": [
+        "demo",
+        "9",
+        "8"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-kapw8sgo\\classes",
+          "sample.Main",
+          "demo",
+          "9",
+          "8"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-cltdvm65\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "窗宽须为 1 到点数\n"
+      }
+    },
+    {
+      "id": "invalid-elevation",
+      "input": [
+        "manual",
+        "1",
+        "-501"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-kapw8sgo\\classes",
+          "sample.Main",
+          "manual",
+          "1",
+          "-501"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-cltdvm65\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "海拔须为 -500 到 9000 米\n"
+      }
+    },
+    {
+      "id": "scale-12",
+      "input": [
+        "demo",
+        "6",
+        "12"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-kapw8sgo\\classes",
+          "sample.Main",
+          "demo",
+          "6",
+          "12"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-cltdvm65\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "maxima=[105, 106, 107, 108, 109, 110, 111] sampleReads=12\n",
+        "stderr": ""
+      },
+      "input_scale": 12,
+      "metric_unit": "计算阶段读取原始海拔样本的次数",
+      "metric_kind": "runtime operation counter"
+    },
+    {
+      "id": "scale-24",
+      "input": [
+        "demo",
+        "12",
+        "24"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-kapw8sgo\\classes",
+          "sample.Main",
+          "demo",
+          "12",
+          "24"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-cltdvm65\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "maxima=[111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123] sampleReads=24\n",
+        "stderr": ""
+      },
+      "input_scale": 24,
+      "metric_unit": "计算阶段读取原始海拔样本的次数",
+      "metric_kind": "runtime operation counter"
+    },
+    {
+      "id": "scale-48",
+      "input": [
+        "demo",
+        "24",
+        "48"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-kapw8sgo\\classes",
+          "sample.Main",
+          "demo",
+          "24",
+          "48"
+        ],
+        "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-cltdvm65\\reference",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "maxima=[123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147] sampleReads=48\n",
+        "stderr": ""
+      },
+      "input_scale": 48,
+      "metric_unit": "计算阶段读取原始海拔样本的次数",
+      "metric_kind": "runtime operation counter"
+    }
+  ],
+  "compile": {
+    "command": [
+      "D:\\Java\\jdk\\bin\\javac.exe",
+      "-J-Dfile.encoding=UTF-8",
+      "-J-Dstdout.encoding=UTF-8",
+      "-J-Dstderr.encoding=UTF-8",
+      "--release",
+      "21",
+      "-encoding",
+      "UTF-8",
+      "-d",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-kapw8sgo\\classes",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-cltdvm65\\reference\\src\\sample\\ElevationInput.java",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-cltdvm65\\reference\\src\\sample\\Main.java",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-cltdvm65\\reference\\src\\sample\\RollingPeak.java"
+    ],
+    "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-cltdvm65\\reference",
+    "timeout_seconds": 30,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "reference_patch": {
+    "command": [
+      "git",
+      "apply",
+      "--whitespace=error",
+      "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例20_徒步海拔窗口\\evaluator-only\\reference.patch"
+    ],
+    "cwd": "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-reference-cltdvm65\\reference",
+    "timeout_seconds": 15,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

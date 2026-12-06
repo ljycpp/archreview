@@ -1,0 +1,40 @@
+{
+  "case": "12",
+  "findings": [
+    {
+      "id": "S12-MOD",
+      "attribute": "可修改性",
+      "scenario": "将访客预约上限由 30 调整为 45 分钟",
+      "file": "src/sample/BookingDesk.java:16；src/sample/ReceiptGuide.java:7",
+      "method": "check；limit",
+      "trigger": "在临时副本中完成同一项规则变更",
+      "expected": "一处规则定义供决策和回执共用",
+      "actual": "决策与展示各持有同一常量",
+      "impact": "只改其中一处会造成判断和展示不一致",
+      "evidence": "extension 提供实际应用的补丁和验证",
+      "fix": "让决策使用同一规则",
+      "acceptance": "改动文件数从两个降到一个",
+      "counterexample": "会员上限仍为 60 分钟"
+    },
+    {
+      "id": "S12-TEST",
+      "attribute": "可测试性",
+      "scenario": "使用自定义占用区间验证边界",
+      "file": "src/sample/BookingDesk.java:6",
+      "method": "构造及 check",
+      "trigger": "指定 [100,120)，查询 [80,100)、[99,105)、[25,70)",
+      "expected": "业务服务可使用指定占用表运行",
+      "actual": "服务内绑定演示占用表，定制探针编译失败",
+      "impact": "不能用所指定的夹具验证真实业务服务",
+      "evidence": "ServiceChecks.java 基线编译和参考运行记录",
+      "fix": "从构造边界接受占用表并复制",
+      "acceptance": "三次分别为 AVAILABLE、OCCUPIED、OVER_LIMIT",
+      "counterexample": "默认 CLI 使用先前的占用区间"
+    }
+  ],
+  "controls": [
+    "首尾相接可预约",
+    "超过日界拒绝",
+    "会员上限仍为 60 分钟"
+  ]
+}

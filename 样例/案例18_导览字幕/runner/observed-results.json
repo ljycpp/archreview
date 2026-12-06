@@ -1,0 +1,209 @@
+{
+  "case": "18",
+  "variant": "baseline",
+  "jdk": {
+    "java": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\java.exe",
+        "-version"
+      ],
+      "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例18_导览字幕\\submitted-project",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"21.0.8\" 2025-07-15 LTS\nJava(TM) SE Runtime Environment (build 21.0.8+12-LTS-250)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.8+12-LTS-250, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\javac.exe",
+        "-version"
+      ],
+      "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例18_导览字幕\\submitted-project",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "javac 21.0.8\n",
+      "stderr": ""
+    }
+  },
+  "source_sha256": {
+    "src/sample/CaptionBook.java": "17db02ee631f9ef2030d76c705435cb2b09130e9aa51e97cd76ee1bb1644ac7b",
+    "src/sample/Guide.java": "74499ded047cace59cc259d0d58730080d1b91a1e79d9ffb3f4eb79274d02773",
+    "src/sample/LocaleMenu.java": "24d11c97d62690332bc22b895bd7458c17d210f555d0aea9385781896802b16d",
+    "src/sample/Main.java": "fbbee38268676fb7ab75dc4d0dd789738d72c1f6744994a6d68f8123b46139cb"
+  },
+  "scenarios": [
+    {
+      "id": "english-gate",
+      "input": [
+        "en",
+        "gate"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-lz81g0e5\\classes",
+          "sample.Main",
+          "en",
+          "gate"
+        ],
+        "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例18_导览字幕\\submitted-project",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "Entrance\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "uppercase-code",
+      "input": [
+        "EN",
+        "gate"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-lz81g0e5\\classes",
+          "sample.Main",
+          "EN",
+          "gate"
+        ],
+        "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例18_导览字幕\\submitted-project",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "Entrance\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "missing-translation",
+      "input": [
+        "en",
+        "garden"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-lz81g0e5\\classes",
+          "sample.Main",
+          "en",
+          "garden"
+        ],
+        "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例18_导览字幕\\submitted-project",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "药用花园\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "chinese-garden",
+      "input": [
+        "zh",
+        "garden"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-lz81g0e5\\classes",
+          "sample.Main",
+          "zh",
+          "garden"
+        ],
+        "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例18_导览字幕\\submitted-project",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "药用花园\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "unknown-language",
+      "input": [
+        "de",
+        "gate"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-lz81g0e5\\classes",
+          "sample.Main",
+          "de",
+          "gate"
+        ],
+        "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例18_导览字幕\\submitted-project",
+        "timeout_seconds": 8,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "语言须为 zh 或 en\n"
+      }
+    },
+    {
+      "id": "unknown-point",
+      "input": [
+        "zh",
+        "road"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-lz81g0e5\\classes",
+          "sample.Main",
+          "zh",
+          "road"
+        ],
+        "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例18_导览字幕\\submitted-project",
+        "timeout_seconds": 8,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "点位须为 gate 或 garden\n"
+      }
+    }
+  ],
+  "compile": {
+    "command": [
+      "D:\\Java\\jdk\\bin\\javac.exe",
+      "-J-Dfile.encoding=UTF-8",
+      "-J-Dstdout.encoding=UTF-8",
+      "-J-Dstderr.encoding=UTF-8",
+      "--release",
+      "21",
+      "-encoding",
+      "UTF-8",
+      "-d",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-lz81g0e5\\classes",
+      "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例18_导览字幕\\submitted-project\\src\\sample\\CaptionBook.java",
+      "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例18_导览字幕\\submitted-project\\src\\sample\\Guide.java",
+      "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例18_导览字幕\\submitted-project\\src\\sample\\LocaleMenu.java",
+      "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例18_导览字幕\\submitted-project\\src\\sample\\Main.java"
+    ],
+    "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例18_导览字幕\\submitted-project",
+    "timeout_seconds": 30,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

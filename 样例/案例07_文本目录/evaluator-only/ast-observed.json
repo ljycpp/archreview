@@ -1,0 +1,192 @@
+{
+  "available": true,
+  "facts": [
+    {
+      "file": "file:///C:/Users/Lenovo/OneDrive/����/������ϵ�ṹ/����/����07_�ı�Ŀ¼/submitted-project/src/Catalog.java",
+      "line": 3,
+      "method": "render",
+      "loop_depth": 0,
+      "kind": "METHOD",
+      "expression": "  public static String render(List<String> names) {      String text = \"\";      for (String name : names) text = text + name + \"\\n\";      return text;  }"
+    },
+    {
+      "file": "file:///C:/Users/Lenovo/OneDrive/����/������ϵ�ṹ/����/����07_�ı�Ŀ¼/submitted-project/src/Catalog.java",
+      "line": 3,
+      "method": "render",
+      "loop_depth": 0,
+      "kind": "VARIABLE",
+      "expression": "List<String> names"
+    },
+    {
+      "file": "file:///C:/Users/Lenovo/OneDrive/����/������ϵ�ṹ/����/����07_�ı�Ŀ¼/submitted-project/src/Catalog.java",
+      "line": 4,
+      "method": "render",
+      "loop_depth": 0,
+      "kind": "VARIABLE",
+      "expression": "String text = \"\""
+    },
+    {
+      "file": "file:///C:/Users/Lenovo/OneDrive/����/������ϵ�ṹ/����/����07_�ı�Ŀ¼/submitted-project/src/Catalog.java",
+      "line": 5,
+      "method": "render",
+      "loop_depth": 0,
+      "kind": "ENHANCED_FOR_LOOP",
+      "expression": "for (String name : names) text = text + name + \"\\n\";"
+    },
+    {
+      "file": "file:///C:/Users/Lenovo/OneDrive/����/������ϵ�ṹ/����/����07_�ı�Ŀ¼/submitted-project/src/Catalog.java",
+      "line": 5,
+      "method": "render",
+      "loop_depth": 1,
+      "kind": "VARIABLE",
+      "expression": "String name"
+    },
+    {
+      "file": "file:///C:/Users/Lenovo/OneDrive/����/������ϵ�ṹ/����/����07_�ı�Ŀ¼/submitted-project/src/Catalog.java",
+      "line": 5,
+      "method": "render",
+      "loop_depth": 1,
+      "kind": "ASSIGNMENT",
+      "expression": "text = text + name + \"\\n\""
+    },
+    {
+      "file": "file:///C:/Users/Lenovo/OneDrive/����/������ϵ�ṹ/����/����07_�ı�Ŀ¼/submitted-project/src/Catalog.java",
+      "line": 8,
+      "method": "main",
+      "loop_depth": 0,
+      "kind": "METHOD",
+      "expression": "  public static void main(String[] args) {      if (args.length != 1) {          System.err.println(\"\\u9700\\u8981\\u6761\\u76ee\\u6570\\u91cf\");          System.exit(2);      }      try {          int n = Integer.parseInt(args[0]);          if (n < 0 || n > 20000) throw new IllegalArgumentException();          /*missing*/ names = new ArrayList<String>();          for (int i = 0; i < n; i++) names.add(\"item-\" + i);          System.out.print(render(names));      } catch (IllegalArgumentException e) {          System.err.println(\"\\u6761\\u76ee\\u6570\\u91cf\\u5fc5\\u987b\\u4e3a0\\u523020000\\u7684\\u6574\\u6570\");          System.exit(2);      }  }"
+    },
+    {
+      "file": "file:///C:/Users/Lenovo/OneDrive/����/������ϵ�ṹ/����/����07_�ı�Ŀ¼/submitted-project/src/Catalog.java",
+      "line": 8,
+      "method": "main",
+      "loop_depth": 0,
+      "kind": "VARIABLE",
+      "expression": "String[] args"
+    },
+    {
+      "file": "file:///C:/Users/Lenovo/OneDrive/����/������ϵ�ṹ/����/����07_�ı�Ŀ¼/submitted-project/src/Catalog.java",
+      "line": 9,
+      "method": "main",
+      "loop_depth": 0,
+      "kind": "METHOD_INVOCATION",
+      "expression": "System.err.println(\"\\u9700\\u8981\\u6761\\u76ee\\u6570\\u91cf\")"
+    },
+    {
+      "file": "file:///C:/Users/Lenovo/OneDrive/����/������ϵ�ṹ/����/����07_�ı�Ŀ¼/submitted-project/src/Catalog.java",
+      "line": 9,
+      "method": "main",
+      "loop_depth": 0,
+      "kind": "METHOD_INVOCATION",
+      "expression": "System.exit(2)"
+    },
+    {
+      "file": "file:///C:/Users/Lenovo/OneDrive/����/������ϵ�ṹ/����/����07_�ı�Ŀ¼/submitted-project/src/Catalog.java",
+      "line": 10,
+      "method": "main",
+      "loop_depth": 0,
+      "kind": "VARIABLE",
+      "expression": "int n = Integer.parseInt(args[0])"
+    },
+    {
+      "file": "file:///C:/Users/Lenovo/OneDrive/����/������ϵ�ṹ/����/����07_�ı�Ŀ¼/submitted-project/src/Catalog.java",
+      "line": 10,
+      "method": "main",
+      "loop_depth": 0,
+      "kind": "METHOD_INVOCATION",
+      "expression": "Integer.parseInt(args[0])"
+    },
+    {
+      "file": "file:///C:/Users/Lenovo/OneDrive/����/������ϵ�ṹ/����/����07_�ı�Ŀ¼/submitted-project/src/Catalog.java",
+      "line": 10,
+      "method": "main",
+      "loop_depth": 0,
+      "kind": "NEW_CLASS",
+      "expression": "new IllegalArgumentException()"
+    },
+    {
+      "file": "file:///C:/Users/Lenovo/OneDrive/����/������ϵ�ṹ/����/����07_�ı�Ŀ¼/submitted-project/src/Catalog.java",
+      "line": 11,
+      "method": "main",
+      "loop_depth": 0,
+      "kind": "VARIABLE",
+      "expression": "/*missing*/ names = new ArrayList<String>()"
+    },
+    {
+      "file": "file:///C:/Users/Lenovo/OneDrive/����/������ϵ�ṹ/����/����07_�ı�Ŀ¼/submitted-project/src/Catalog.java",
+      "line": 11,
+      "method": "main",
+      "loop_depth": 0,
+      "kind": "NEW_CLASS",
+      "expression": "new ArrayList<String>()"
+    },
+    {
+      "file": "file:///C:/Users/Lenovo/OneDrive/����/������ϵ�ṹ/����/����07_�ı�Ŀ¼/submitted-project/src/Catalog.java",
+      "line": 11,
+      "method": "main",
+      "loop_depth": 0,
+      "kind": "FOR_LOOP",
+      "expression": "for (int i = 0; i < n; i++) names.add(\"item-\" + i);"
+    },
+    {
+      "file": "file:///C:/Users/Lenovo/OneDrive/����/������ϵ�ṹ/����/����07_�ı�Ŀ¼/submitted-project/src/Catalog.java",
+      "line": 11,
+      "method": "main",
+      "loop_depth": 1,
+      "kind": "VARIABLE",
+      "expression": "int i = 0"
+    },
+    {
+      "file": "file:///C:/Users/Lenovo/OneDrive/����/������ϵ�ṹ/����/����07_�ı�Ŀ¼/submitted-project/src/Catalog.java",
+      "line": 11,
+      "method": "main",
+      "loop_depth": 1,
+      "kind": "METHOD_INVOCATION",
+      "expression": "names.add(\"item-\" + i)"
+    },
+    {
+      "file": "file:///C:/Users/Lenovo/OneDrive/����/������ϵ�ṹ/����/����07_�ı�Ŀ¼/submitted-project/src/Catalog.java",
+      "line": 12,
+      "method": "main",
+      "loop_depth": 0,
+      "kind": "METHOD_INVOCATION",
+      "expression": "System.out.print(render(names))"
+    },
+    {
+      "file": "file:///C:/Users/Lenovo/OneDrive/����/������ϵ�ṹ/����/����07_�ı�Ŀ¼/submitted-project/src/Catalog.java",
+      "line": 12,
+      "method": "main",
+      "loop_depth": 0,
+      "kind": "METHOD_INVOCATION",
+      "expression": "render(names)"
+    },
+    {
+      "file": "file:///C:/Users/Lenovo/OneDrive/����/������ϵ�ṹ/����/����07_�ı�Ŀ¼/submitted-project/src/Catalog.java",
+      "line": 13,
+      "method": "main",
+      "loop_depth": 0,
+      "kind": "VARIABLE",
+      "expression": "IllegalArgumentException e"
+    },
+    {
+      "file": "file:///C:/Users/Lenovo/OneDrive/����/������ϵ�ṹ/����/����07_�ı�Ŀ¼/submitted-project/src/Catalog.java",
+      "line": 13,
+      "method": "main",
+      "loop_depth": 0,
+      "kind": "METHOD_INVOCATION",
+      "expression": "System.err.println(\"\\u6761\\u76ee\\u6570\\u91cf\\u5fc5\\u987b\\u4e3a0\\u523020000\\u7684\\u6574\\u6570\")"
+    },
+    {
+      "file": "file:///C:/Users/Lenovo/OneDrive/����/������ϵ�ṹ/����/����07_�ı�Ŀ¼/submitted-project/src/Catalog.java",
+      "line": 13,
+      "method": "main",
+      "loop_depth": 0,
+      "kind": "METHOD_INVOCATION",
+      "expression": "System.exit(2)"
+    }
+  ],
+  "truncated": false,
+  "diagnostics": "",
+  "limitations": "解析AST与词法调用；未解析跨方法数据流、动态分派或证明成本上界"
+}

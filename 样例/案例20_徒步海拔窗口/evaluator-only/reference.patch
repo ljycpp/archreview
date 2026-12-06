@@ -1,0 +1,37 @@
+--- a/src/sample/RollingPeak.java
++++ b/src/sample/RollingPeak.java
+@@ -1,18 +1,28 @@
+ package sample;
++
++import java.util.ArrayDeque;
+ 
+ final class RollingPeak {
+     record Result(int[] values, int sampleReads) {}
++    private record Peak(int index, int value) {}
+ 
+     Result maxima(int[] data, int width) {
+         int[] maxima = new int[data.length - width + 1];
++        var candidates = new ArrayDeque<Peak>();
+         int reads = 0;
+-        for (int start = 0; start < maxima.length; start++) {
+-            int max = Integer.MIN_VALUE;
+-            for (int i = start; i < start + width; i++) {
+-                max = Math.max(max, data[i]);
+-                reads++;
++        for (int i = 0; i < data.length; i++) {
++            while (!candidates.isEmpty() && candidates.getFirst().index() <= i - width) {
++                candidates.removeFirst();
+             }
+-            maxima[start] = max;
++            int value = data[i];
++            reads++;
++            while (!candidates.isEmpty() && candidates.getLast().value() <= value) {
++                candidates.removeLast();
++            }
++            candidates.addLast(new Peak(i, value));
++            if (i >= width - 1) {
++                maxima[i - width + 1] = candidates.getFirst().value();
++            }
+         }
+         return new Result(maxima, reads);
+     }

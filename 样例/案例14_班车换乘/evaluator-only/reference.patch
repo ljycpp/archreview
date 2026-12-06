@@ -1,0 +1,35 @@
+--- a/src/sample/TripPlanner.java
++++ b/src/sample/TripPlanner.java
+@@ -14,9 +14,7 @@
+ 
+     int distance(int from, int to) {
+         network.requireStation(from);
+-        if (!network.contains(to)) {
+-            return -1;
+-        }
++        network.requireStation(to);
+         return walk(from).hops()[to];
+     }
+ 
+@@ -24,16 +22,14 @@
+         network.requireStation(from);
+         int reachable = 0;
+         int total = 0;
+-        int edges = 0;
+-        for (int to = 0; to < network.neighbors().size(); to++) {
+-            Walk route = walk(from);
+-            if (route.hops()[to] >= 0) {
++        Walk route = walk(from);
++        for (int distance : route.hops()) {
++            if (distance >= 0) {
+                 reachable++;
+-                total += route.hops()[to];
++                total += distance;
+             }
+-            edges += route.edgeVisits();
+         }
+-        return new Summary(reachable, total, edges);
++        return new Summary(reachable, total, route.edgeVisits());
+     }
+ 
+     private Walk walk(int from) {

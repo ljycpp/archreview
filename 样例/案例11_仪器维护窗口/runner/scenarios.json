@@ -1,0 +1,107 @@
+{
+  "case": "11",
+  "scenarios": [
+    {
+      "name": "live-scope",
+      "args": [
+        "scope",
+        "normal"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "实时空闲时段：09:00、10:30",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "实时空闲时段：09:00、10:30",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "empty-scale",
+      "args": [
+        "scale",
+        "normal"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "空闲时段：无",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "空闲时段：无",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "misspelled-id",
+      "args": [
+        "scpoe",
+        "normal"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "空闲时段：无",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "未知仪器编号，请输入 scope、scale 或 mixer"
+      }
+    },
+    {
+      "name": "offline-with-snapshot",
+      "args": [
+        "scope",
+        "offline"
+      ],
+      "baseline": {
+        "code": 3,
+        "stdout": "",
+        "stderr": "维护目录暂不可用，请稍后重试"
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "最近发布·供核对·空闲时段：08:30",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "offline-no-snapshot",
+      "args": [
+        "mixer",
+        "offline"
+      ],
+      "baseline": {
+        "code": 3,
+        "stdout": "",
+        "stderr": "维护目录暂不可用，请稍后重试"
+      },
+      "fixed": {
+        "code": 3,
+        "stdout": "",
+        "stderr": "维护目录暂不可用，请稍后重试"
+      }
+    },
+    {
+      "name": "bad-mode",
+      "args": [
+        "scope",
+        "broken"
+      ],
+      "baseline": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "数据模式须为 normal 或 offline"
+      },
+      "fixed": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "数据模式须为 normal 或 offline"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "source_sha256": {
+    "src/sample/Main.java": "a1a5814352c491851f6e71fe48c314bd029e4b076d8a532bc0a6b04681ac207e",
+    "src/sample/PreviewDesk.java": "2b373ee09a88f580216fd27991fa603924f7dee8c953d1d5ddd27a8f79784080",
+    "src/sample/SealBook.java": "330e747b716f49bdc1978230c4022a51f4ef69e000230736455b82d2f934b817",
+    "src/sample/SealSummary.java": "c3451b82554e044a92f6c3bcaa7d60ac7928f6971babfbaa9bf7f28aa8d7babf"
+  },
+  "upload_source_sha256": {
+    "src/sample/Main.java": "a1a5814352c491851f6e71fe48c314bd029e4b076d8a532bc0a6b04681ac207e",
+    "src/sample/PreviewDesk.java": "2b373ee09a88f580216fd27991fa603924f7dee8c953d1d5ddd27a8f79784080",
+    "src/sample/SealBook.java": "330e747b716f49bdc1978230c4022a51f4ef69e000230736455b82d2f934b817",
+    "src/sample/SealSummary.java": "c3451b82554e044a92f6c3bcaa7d60ac7928f6971babfbaa9bf7f28aa8d7babf"
+  },
+  "reference_source_sha256": {
+    "src/sample/Main.java": "a1a5814352c491851f6e71fe48c314bd029e4b076d8a532bc0a6b04681ac207e",
+    "src/sample/PreviewDesk.java": "1b8f6a0af0c38fb8a6c855a67544d605151c84a679e1025faefc7321863d2e8d",
+    "src/sample/SealBook.java": "330e747b716f49bdc1978230c4022a51f4ef69e000230736455b82d2f934b817",
+    "src/sample/SealSummary.java": "9125b560bc5e8ad5fc5101468bc9e5ef227d98f41502cfbb9d18781ec8fd222d"
+  },
+  "upload_zip_sha256": "920fad6a742786697608a815bc08986ba8641075147dd51e6e02d9146b198b77"
+}

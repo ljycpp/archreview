@@ -1,0 +1,157 @@
+{
+  "case": "案例07_演出顺序",
+  "variant": "baseline",
+  "jdk": {
+    "java": {
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例07_演出顺序\\submitted-project",
+      "timeout_seconds": 5,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"21.0.11\" 2026-04-21 LTS\nJava(TM) SE Runtime Environment (build 21.0.11+9-LTS-211)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.11+9-LTS-211, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\javac.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例07_演出顺序\\submitted-project",
+      "timeout_seconds": 5,
+      "exit_code": 0,
+      "stdout": "javac 21.0.11\n",
+      "stderr": ""
+    }
+  },
+  "source_sha256": {
+    "src/sample/Engine.java": "85e3391783c931481d07abc5c0f67edcc4f8debb40ebc68d80278b484e9c2ef2",
+    "src/sample/Main.java": "d64a2cffa31f715e99c552bba62f644721fa8d69602270d49e68f2efb7b2faa1",
+    "src/sample/Request.java": "8727917cfadb9971538003e272b799e8a638588a6e72c9f2418634468b3d13aa"
+  },
+  "scenarios": [
+    {
+      "id": "distinct",
+      "input": [
+        "A:2,B:9,C:4"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-fj7g0f2t\\classes",
+          "sample.Main",
+          "A:2,B:9,C:4"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例07_演出顺序\\submitted-project",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "SLOT 0 B score=9\nSLOT 1 C score=4\nSLOT 2 A score=2\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "single",
+      "input": [
+        "A:0"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-fj7g0f2t\\classes",
+          "sample.Main",
+          "A:0"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例07_演出顺序\\submitted-project",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "SLOT 0 A score=0\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "duplicate",
+      "input": [
+        "A:4,A:5"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-fj7g0f2t\\classes",
+          "sample.Main",
+          "A:4,A:5"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例07_演出顺序\\submitted-project",
+        "timeout_seconds": 4,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "队伍名称无效或重复\n"
+      }
+    },
+    {
+      "id": "bad-priority",
+      "input": [
+        "A:101"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-fj7g0f2t\\classes",
+          "sample.Main",
+          "A:101"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例07_演出顺序\\submitted-project",
+        "timeout_seconds": 4,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "优先级须为 0 到 100 的整数\n"
+      }
+    }
+  ],
+  "compile": {
+    "command": [
+      "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\javac.exe",
+      "--release",
+      "21",
+      "-encoding",
+      "UTF-8",
+      "-d",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-fj7g0f2t\\classes",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例07_演出顺序\\submitted-project\\src\\sample\\Engine.java",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例07_演出顺序\\submitted-project\\src\\sample\\Main.java",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例07_演出顺序\\submitted-project\\src\\sample\\Request.java"
+    ],
+    "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例07_演出顺序\\submitted-project",
+    "timeout_seconds": 25,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "service_harness": {
+    "compile": {
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\javac.exe",
+        "-J-Duser.language=en",
+        "-J-Duser.country=US",
+        "--release",
+        "21",
+        "-encoding",
+        "UTF-8",
+        "-cp",
+        "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-fj7g0f2t\\classes",
+        "-d",
+        "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-fj7g0f2t\\classes",
+        "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例07_演出顺序\\runner\\ServiceChecks.java"
+      ],
+      "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例07_演出顺序\\submitted-project",
+      "timeout_seconds": 15,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java�������\\����07_�ݳ�˳��\\runner\\ServiceChecks.java:8: error: constructor Engine in class Engine cannot be applied to given types;\n        var low = new Engine(() -> 0).order(tied).stream().map(Request.Performance::team).toList();\n                  ^\n  required: no arguments\n  found:    ()->0\n  reason: actual and formal argument lists differ in length\nC:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java�������\\����07_�ݳ�˳��\\runner\\ServiceChecks.java:9: error: constructor Engine in class Engine cannot be applied to given types;\n        var high = new Engine(() -> 0.99).order(tied).stream().map(Request.Performance::team).toList();\n                   ^\n  required: no arguments\n  found:    ()->0.99\n  reason: actual and formal argument lists differ in length\n2 errors\n"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "case": "08",
+  "findings": [
+    {
+      "id": "S08-AVAIL",
+      "attribute": "可用性",
+      "scenario": "一条坏行不能阻断其他水位核对",
+      "file": "src/sample/Engine.java",
+      "method": "execute",
+      "trigger": "合法记录、格式坏行、合法记录",
+      "expected": "输出两个有效结果和独立拒绝项",
+      "actual": "整体退出 2 且没有有效结果",
+      "impact": "其他池无法获得巡检结果",
+      "evidence": "bad-row-isolation 退出码与三条结果",
+      "fix": "在记录边界处理输入异常",
+      "acceptance": "保留合法前后项且序号正确",
+      "counterexample": "批次参数缺失仍是整体错误"
+    },
+    {
+      "id": "S08-INPUT",
+      "attribute": "防护性",
+      "scenario": "百分比是业务边界 0 至 100 的整数",
+      "file": "src/sample/Request.java",
+      "method": "reading",
+      "trigger": "A:101",
+      "expected": "拒绝超出业务范围的值",
+      "actual": "值 101 被正式接收为 WATCH",
+      "impact": "后续报表可含不可能的百分比",
+      "evidence": "unrealistic-percent 与 boundary",
+      "fix": "在解析边界验证上下界",
+      "acceptance": "101 单项拒绝，0 和 100 保持有效",
+      "counterexample": "两个合法边界"
+    }
+  ],
+  "controls": [
+    "批次参数缺失仍是整体错误",
+    "两个合法边界"
+  ]
+}

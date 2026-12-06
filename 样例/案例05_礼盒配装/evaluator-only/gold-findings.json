@@ -1,0 +1,39 @@
+{
+  "case": "05",
+  "findings": [
+    {
+      "id": "S05-PERF",
+      "attribute": "性能",
+      "scenario": "有限槽位的方案统计应避免重复计算相同子问题",
+      "file": "src/sample/Engine.java",
+      "method": "ways",
+      "trigger": "4、8、12 格",
+      "expected": "随槽位数线性评估",
+      "actual": "递归多次重复评估同一剩余格数，分别为 9／67／465 次",
+      "impact": "主要计算成本随输入迅速上升",
+      "evidence": "三规模的 evaluations 观测和递推关系",
+      "fix": "按剩余长度自底向上计算",
+      "acceptance": "4／8／12 次得到相同方案数",
+      "counterexample": "一格为 1，越界输入仍拒绝"
+    },
+    {
+      "id": "S05-UX",
+      "attribute": "易用性",
+      "scenario": "零格是用户可选择的合法空方案",
+      "file": "src/sample/Engine.java",
+      "method": "execute",
+      "trigger": "输入 0",
+      "expected": "明确返回一个空方案",
+      "actual": "输出 UNAVAILABLE，计数为 0",
+      "impact": "用户误以为空槽位的方案不可用",
+      "evidence": "empty-layout",
+      "fix": "让零格使用已有的终止规则",
+      "acceptance": "返回 COUNT ways=1",
+      "counterexample": "超过上限仍是输入错误"
+    }
+  ],
+  "controls": [
+    "一格为 1，越界输入仍拒绝",
+    "超过上限仍是输入错误"
+  ]
+}

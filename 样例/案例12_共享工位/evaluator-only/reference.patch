@@ -1,0 +1,28 @@
+--- a/src/sample/BookingDesk.java
++++ b/src/sample/BookingDesk.java
+@@ -3,7 +3,15 @@
+ import java.util.List;
+ 
+ public final class BookingDesk {
+-    private final List<Interval> occupied = List.of(new Interval(600, 630), new Interval(720, 750));
++    private final List<Interval> occupied;
++
++    public BookingDesk() {
++        this(List.of(new Interval(600, 630), new Interval(720, 750)));
++    }
++
++    public BookingDesk(List<Interval> occupied) {
++        this.occupied = List.copyOf(occupied);
++    }
+ 
+     static String planCode(String plan) {
+         return switch (plan) {
+@@ -13,7 +21,7 @@
+     }
+ 
+     public String check(String plan, Interval request) {
+-        int limit = "guest".equals(planCode(plan)) ? 30 : 60;
++        int limit = ReceiptGuide.limit(planCode(plan));
+         if (request.minutes() > limit) {
+             return "OVER_LIMIT";
+         }

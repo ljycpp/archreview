@@ -1,0 +1,101 @@
+{
+  "scenarios": [
+    {
+      "name": "one-slot",
+      "args": [
+        "1"
+      ],
+      "baseline": {
+        "stdout": "COUNT ways=1 evaluations=1",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "COUNT ways=1 evaluations=1",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "empty-layout",
+      "args": [
+        "0"
+      ],
+      "baseline": {
+        "stdout": "UNAVAILABLE ways=0 evaluations=0",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "COUNT ways=1 evaluations=1",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "out-of-range",
+      "args": [
+        "21"
+      ],
+      "baseline": {
+        "stdout": "",
+        "code": 2,
+        "stderr": "槽位数须为 0 到 20 的整数"
+      },
+      "fixed": {
+        "stdout": "",
+        "code": 2,
+        "stderr": "槽位数须为 0 到 20 的整数"
+      }
+    },
+    {
+      "name": "scale-4",
+      "args": [
+        "4"
+      ],
+      "baseline": {
+        "stdout": "COUNT ways=5 evaluations=9",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "COUNT ways=5 evaluations=4",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "scale-8",
+      "args": [
+        "8"
+      ],
+      "baseline": {
+        "stdout": "COUNT ways=34 evaluations=67",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "COUNT ways=34 evaluations=8",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "scale-12",
+      "args": [
+        "12"
+      ],
+      "baseline": {
+        "stdout": "COUNT ways=233 evaluations=465",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "COUNT ways=233 evaluations=12",
+        "code": 0,
+        "stderr": ""
+      }
+    }
+  ],
+  "service_harness": false
+}

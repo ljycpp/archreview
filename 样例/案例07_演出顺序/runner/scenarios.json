@@ -1,0 +1,69 @@
+{
+  "scenarios": [
+    {
+      "name": "distinct",
+      "args": [
+        "A:2,B:9,C:4"
+      ],
+      "baseline": {
+        "stdout": "SLOT 0 B score=9\nSLOT 1 C score=4\nSLOT 2 A score=2",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "SLOT 1 B score=9\nSLOT 2 C score=4\nSLOT 3 A score=2",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "single",
+      "args": [
+        "A:0"
+      ],
+      "baseline": {
+        "stdout": "SLOT 0 A score=0",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "SLOT 1 A score=0",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "duplicate",
+      "args": [
+        "A:4,A:5"
+      ],
+      "baseline": {
+        "stdout": "",
+        "code": 2,
+        "stderr": "队伍名称无效或重复"
+      },
+      "fixed": {
+        "stdout": "",
+        "code": 2,
+        "stderr": "队伍名称无效或重复"
+      }
+    },
+    {
+      "name": "bad-priority",
+      "args": [
+        "A:101"
+      ],
+      "baseline": {
+        "stdout": "",
+        "code": 2,
+        "stderr": "优先级须为 0 到 100 的整数"
+      },
+      "fixed": {
+        "stdout": "",
+        "code": 2,
+        "stderr": "优先级须为 0 到 100 的整数"
+      }
+    }
+  ],
+  "service_harness": true
+}

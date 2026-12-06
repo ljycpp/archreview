@@ -1,0 +1,151 @@
+{
+  "case": "14",
+  "scenarios": [
+    {
+      "name": "connected",
+      "args": [
+        "8",
+        "0",
+        "6"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "hops=6",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "hops=6",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "valid-isolated-station",
+      "args": [
+        "8",
+        "0",
+        "7"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "NO_ROUTE",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "NO_ROUTE",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "invalid-target",
+      "args": [
+        "8",
+        "0",
+        "8"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "NO_ROUTE",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "站点编号超出线路站表，请核对 0 到 7"
+      }
+    },
+    {
+      "name": "invalid-source",
+      "args": [
+        "8",
+        "-1"
+      ],
+      "baseline": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "站点编号超出线路站表，请核对 0 到 7"
+      },
+      "fixed": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "站点编号超出线路站表，请核对 0 到 7"
+      }
+    },
+    {
+      "name": "same-station",
+      "args": [
+        "2",
+        "0",
+        "0"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "hops=0",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "hops=0",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "scale-16",
+      "args": [
+        "16",
+        "0"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "reachable=15 hopsTotal=105 edgeVisits=224",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "reachable=15 hopsTotal=105 edgeVisits=14",
+        "stderr": ""
+      },
+      "input_scale": 16,
+      "metric_unit": "有向邻接边访问次数"
+    },
+    {
+      "name": "scale-32",
+      "args": [
+        "32",
+        "0"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "reachable=31 hopsTotal=465 edgeVisits=960",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "reachable=31 hopsTotal=465 edgeVisits=30",
+        "stderr": ""
+      },
+      "input_scale": 32,
+      "metric_unit": "有向邻接边访问次数"
+    },
+    {
+      "name": "scale-64",
+      "args": [
+        "64",
+        "0"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "reachable=63 hopsTotal=1953 edgeVisits=3968",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "reachable=63 hopsTotal=1953 edgeVisits=62",
+        "stderr": ""
+      },
+      "input_scale": 64,
+      "metric_unit": "有向邻接边访问次数"
+    }
+  ]
+}

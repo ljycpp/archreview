@@ -1,0 +1,18 @@
+{
+  "source_sha256": {
+    "src/sample/Main.java": "10cdae4abc308e9fb1a440f93c2fed46f64ffc4f4c22b711ebcfaf05957a2439",
+    "src/sample/ShuttleNetwork.java": "fdc470efc24fce98bc6fb8b653be0b211cdb086bef41ff11964c950ad7d3166d",
+    "src/sample/TripPlanner.java": "79a1919d034e82f7f215c8d88c2d19899a706277ebbb21f4484ae94a0d7cbdbd"
+  },
+  "upload_source_sha256": {
+    "src/sample/Main.java": "10cdae4abc308e9fb1a440f93c2fed46f64ffc4f4c22b711ebcfaf05957a2439",
+    "src/sample/ShuttleNetwork.java": "fdc470efc24fce98bc6fb8b653be0b211cdb086bef41ff11964c950ad7d3166d",
+    "src/sample/TripPlanner.java": "79a1919d034e82f7f215c8d88c2d19899a706277ebbb21f4484ae94a0d7cbdbd"
+  },
+  "reference_source_sha256": {
+    "src/sample/Main.java": "10cdae4abc308e9fb1a440f93c2fed46f64ffc4f4c22b711ebcfaf05957a2439",
+    "src/sample/ShuttleNetwork.java": "fdc470efc24fce98bc6fb8b653be0b211cdb086bef41ff11964c950ad7d3166d",
+    "src/sample/TripPlanner.java": "1b7507251e473ca23e25d8cc6708040720a26bd343d0223d4026dec472572a7c"
+  },
+  "upload_zip_sha256": "0e277fe20d95ae22404c865b45d46537233ae38847f643febb5314683c67f41e"
+}

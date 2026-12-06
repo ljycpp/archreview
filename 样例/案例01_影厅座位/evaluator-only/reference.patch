@@ -1,0 +1,36 @@
+--- a/src/sample/Engine.java
++++ b/src/sample/Engine.java
+@@ -1,26 +1,23 @@
+ package sample;
+ 
+-import java.util.Collections;
+ import java.util.List;
+ 
+ final class Engine {
+     static String execute(String[] args) {
+         Request request = Request.parse(args);
+-        if (!request.knownRow()) return "EMPTY comparisons=0";
++        if (!request.knownRow()) throw new IllegalArgumentException("未知排号 " + request.row());
+ 
+         List<Integer> seats = request.freeSeats();
+         if (seats.isEmpty()) return "EMPTY comparisons=0";
+         int comparisons = 0;
+         int target = request.target();
+-        for (int left = 0; left < seats.size(); left++) {
+-            int best = left;
+-            for (int index = left + 1; index < seats.size(); index++) {
+-                comparisons++;
+-                if (preferred(seats.get(index), seats.get(best), target)) best = index;
+-            }
+-            Collections.swap(seats, left, best);
++        int best = seats.getFirst();
++        for (int index = 1; index < seats.size(); index++) {
++            comparisons++;
++            int candidate = seats.get(index);
++            if (preferred(candidate, best, target)) best = candidate;
+         }
+-        return "FOUND seat=" + seats.getFirst() + " comparisons=" + comparisons;
++        return "FOUND seat=" + best + " comparisons=" + comparisons;
+     }
+ 
+     private static boolean preferred(int candidate, int current, int target) {

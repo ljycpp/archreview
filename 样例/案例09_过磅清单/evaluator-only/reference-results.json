@@ -1,0 +1,212 @@
+{
+  "case": "案例09_过磅清单",
+  "variant": "reference",
+  "jdk": {
+    "java": {
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-uw5qp7pl\\reference",
+      "timeout_seconds": 5,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"21.0.11\" 2026-04-21 LTS\nJava(TM) SE Runtime Environment (build 21.0.11+9-LTS-211)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.11+9-LTS-211, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\javac.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-uw5qp7pl\\reference",
+      "timeout_seconds": 5,
+      "exit_code": 0,
+      "stdout": "javac 21.0.11\n",
+      "stderr": ""
+    }
+  },
+  "source_sha256": {
+    "src/sample/Engine.java": "d900d1f0171bd0e8bb9ae53642cee1bcf56fc6c2358070795d221d32535d1b45",
+    "src/sample/Main.java": "d64a2cffa31f715e99c552bba62f644721fa8d69602270d49e68f2efb7b2faa1",
+    "src/sample/Request.java": "3d9cb3c2b135d7586d6a6e2f82053df2b28eb2ba8ffd98c89edaf3ea1a997f27"
+  },
+  "scenarios": [
+    {
+      "id": "duplicates",
+      "input": [
+        "A:400,B:150,A:999"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-67b8s4gm\\classes",
+          "sample.Main",
+          "A:400,B:150,A:999"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-uw5qp7pl\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "TOTAL packages=2 grams=550 probes=3\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "valid-limit",
+      "input": [
+        "A:50000"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-67b8s4gm\\classes",
+          "sample.Main",
+          "A:50000"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-uw5qp7pl\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "TOTAL packages=1 grams=50000 probes=1\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "zero-weight",
+      "input": [
+        "A:0"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-67b8s4gm\\classes",
+          "sample.Main",
+          "A:0"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-uw5qp7pl\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "重量须为 1 到 50000 克\n"
+      }
+    },
+    {
+      "id": "high-weight",
+      "input": [
+        "A:50001"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-67b8s4gm\\classes",
+          "sample.Main",
+          "A:50001"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-uw5qp7pl\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "重量须为 1 到 50000 克\n"
+      }
+    },
+    {
+      "id": "scale-12",
+      "input": [
+        "P0:10,P1:10,P2:10,P3:10,P4:10,P5:10,P6:10,P7:10,P8:10,P9:10,P10:10,P11:10"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-67b8s4gm\\classes",
+          "sample.Main",
+          "P0:10,P1:10,P2:10,P3:10,P4:10,P5:10,P6:10,P7:10,P8:10,P9:10,P10:10,P11:10"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-uw5qp7pl\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "TOTAL packages=12 grams=120 probes=12\n",
+        "stderr": ""
+      },
+      "input_scale": 12,
+      "metric_kind": "operation counter emitted by the executed program"
+    },
+    {
+      "id": "scale-36",
+      "input": [
+        "P0:10,P1:10,P2:10,P3:10,P4:10,P5:10,P6:10,P7:10,P8:10,P9:10,P10:10,P11:10,P12:10,P13:10,P14:10,P15:10,P16:10,P17:10,P18:10,P19:10,P20:10,P21:10,P22:10,P23:10,P24:10,P25:10,P26:10,P27:10,P28:10,P29:10,P30:10,P31:10,P32:10,P33:10,P34:10,P35:10"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-67b8s4gm\\classes",
+          "sample.Main",
+          "P0:10,P1:10,P2:10,P3:10,P4:10,P5:10,P6:10,P7:10,P8:10,P9:10,P10:10,P11:10,P12:10,P13:10,P14:10,P15:10,P16:10,P17:10,P18:10,P19:10,P20:10,P21:10,P22:10,P23:10,P24:10,P25:10,P26:10,P27:10,P28:10,P29:10,P30:10,P31:10,P32:10,P33:10,P34:10,P35:10"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-uw5qp7pl\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "TOTAL packages=36 grams=360 probes=36\n",
+        "stderr": ""
+      },
+      "input_scale": 36,
+      "metric_kind": "operation counter emitted by the executed program"
+    },
+    {
+      "id": "scale-72",
+      "input": [
+        "P0:10,P1:10,P2:10,P3:10,P4:10,P5:10,P6:10,P7:10,P8:10,P9:10,P10:10,P11:10,P12:10,P13:10,P14:10,P15:10,P16:10,P17:10,P18:10,P19:10,P20:10,P21:10,P22:10,P23:10,P24:10,P25:10,P26:10,P27:10,P28:10,P29:10,P30:10,P31:10,P32:10,P33:10,P34:10,P35:10,P36:10,P37:10,P38:10,P39:10,P40:10,P41:10,P42:10,P43:10,P44:10,P45:10,P46:10,P47:10,P48:10,P49:10,P50:10,P51:10,P52:10,P53:10,P54:10,P55:10,P56:10,P57:10,P58:10,P59:10,P60:10,P61:10,P62:10,P63:10,P64:10,P65:10,P66:10,P67:10,P68:10,P69:10,P70:10,P71:10"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-67b8s4gm\\classes",
+          "sample.Main",
+          "P0:10,P1:10,P2:10,P3:10,P4:10,P5:10,P6:10,P7:10,P8:10,P9:10,P10:10,P11:10,P12:10,P13:10,P14:10,P15:10,P16:10,P17:10,P18:10,P19:10,P20:10,P21:10,P22:10,P23:10,P24:10,P25:10,P26:10,P27:10,P28:10,P29:10,P30:10,P31:10,P32:10,P33:10,P34:10,P35:10,P36:10,P37:10,P38:10,P39:10,P40:10,P41:10,P42:10,P43:10,P44:10,P45:10,P46:10,P47:10,P48:10,P49:10,P50:10,P51:10,P52:10,P53:10,P54:10,P55:10,P56:10,P57:10,P58:10,P59:10,P60:10,P61:10,P62:10,P63:10,P64:10,P65:10,P66:10,P67:10,P68:10,P69:10,P70:10,P71:10"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-uw5qp7pl\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "TOTAL packages=72 grams=720 probes=72\n",
+        "stderr": ""
+      },
+      "input_scale": 72,
+      "metric_kind": "operation counter emitted by the executed program"
+    }
+  ],
+  "compile": {
+    "command": [
+      "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\javac.exe",
+      "--release",
+      "21",
+      "-encoding",
+      "UTF-8",
+      "-d",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-67b8s4gm\\classes",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-uw5qp7pl\\reference\\src\\sample\\Engine.java",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-uw5qp7pl\\reference\\src\\sample\\Main.java",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-uw5qp7pl\\reference\\src\\sample\\Request.java"
+    ],
+    "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-uw5qp7pl\\reference",
+    "timeout_seconds": 25,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "reference_patch": {
+    "command": [
+      "git",
+      "apply",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例09_过磅清单\\evaluator-only\\reference.patch"
+    ],
+    "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-uw5qp7pl\\reference",
+    "timeout_seconds": 8,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

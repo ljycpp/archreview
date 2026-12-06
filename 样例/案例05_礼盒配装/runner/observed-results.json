@@ -1,0 +1,180 @@
+{
+  "case": "案例05_礼盒配装",
+  "variant": "baseline",
+  "jdk": {
+    "java": {
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例05_礼盒配装\\submitted-project",
+      "timeout_seconds": 5,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"21.0.11\" 2026-04-21 LTS\nJava(TM) SE Runtime Environment (build 21.0.11+9-LTS-211)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.11+9-LTS-211, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\javac.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例05_礼盒配装\\submitted-project",
+      "timeout_seconds": 5,
+      "exit_code": 0,
+      "stdout": "javac 21.0.11\n",
+      "stderr": ""
+    }
+  },
+  "source_sha256": {
+    "src/sample/Engine.java": "f674196c415e4f5f17e86a21890bcee4becfbc15c78ed907f3c5ff463e061760",
+    "src/sample/Main.java": "d64a2cffa31f715e99c552bba62f644721fa8d69602270d49e68f2efb7b2faa1",
+    "src/sample/Request.java": "41f5c2a15e7b5c41088133ec76d35a3af3806b934c1ad3a3aba1b0d6428cc5c9"
+  },
+  "scenarios": [
+    {
+      "id": "one-slot",
+      "input": [
+        "1"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-9zo6chme\\classes",
+          "sample.Main",
+          "1"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例05_礼盒配装\\submitted-project",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "COUNT ways=1 evaluations=1\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "empty-layout",
+      "input": [
+        "0"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-9zo6chme\\classes",
+          "sample.Main",
+          "0"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例05_礼盒配装\\submitted-project",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "UNAVAILABLE ways=0 evaluations=0\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "out-of-range",
+      "input": [
+        "21"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-9zo6chme\\classes",
+          "sample.Main",
+          "21"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例05_礼盒配装\\submitted-project",
+        "timeout_seconds": 4,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "槽位数须为 0 到 20 的整数\n"
+      }
+    },
+    {
+      "id": "scale-4",
+      "input": [
+        "4"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-9zo6chme\\classes",
+          "sample.Main",
+          "4"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例05_礼盒配装\\submitted-project",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "COUNT ways=5 evaluations=9\n",
+        "stderr": ""
+      },
+      "input_scale": 4,
+      "metric_kind": "operation counter emitted by the executed program"
+    },
+    {
+      "id": "scale-8",
+      "input": [
+        "8"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-9zo6chme\\classes",
+          "sample.Main",
+          "8"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例05_礼盒配装\\submitted-project",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "COUNT ways=34 evaluations=67\n",
+        "stderr": ""
+      },
+      "input_scale": 8,
+      "metric_kind": "operation counter emitted by the executed program"
+    },
+    {
+      "id": "scale-12",
+      "input": [
+        "12"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-9zo6chme\\classes",
+          "sample.Main",
+          "12"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例05_礼盒配装\\submitted-project",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "COUNT ways=233 evaluations=465\n",
+        "stderr": ""
+      },
+      "input_scale": 12,
+      "metric_kind": "operation counter emitted by the executed program"
+    }
+  ],
+  "compile": {
+    "command": [
+      "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\javac.exe",
+      "--release",
+      "21",
+      "-encoding",
+      "UTF-8",
+      "-d",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-9zo6chme\\classes",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例05_礼盒配装\\submitted-project\\src\\sample\\Engine.java",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例05_礼盒配装\\submitted-project\\src\\sample\\Main.java",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例05_礼盒配装\\submitted-project\\src\\sample\\Request.java"
+    ],
+    "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例05_礼盒配装\\submitted-project",
+    "timeout_seconds": 25,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

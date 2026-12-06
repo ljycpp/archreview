@@ -1,0 +1,44 @@
+{
+  "baseline": [
+    "src/sample/LocaleMenu.java",
+    "src/sample/CaptionBook.java"
+  ],
+  "reference": [
+    "src/sample/CaptionBook.java"
+  ],
+  "scenarios": [
+    {
+      "args": [
+        "FR",
+        "gate"
+      ],
+      "expected": {
+        "code": 0,
+        "stdout": "Entrée",
+        "stderr": ""
+      }
+    },
+    {
+      "args": [
+        "de",
+        "gate"
+      ],
+      "expected": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "可用语言：en, fr, zh"
+      }
+    },
+    {
+      "args": [
+        "en",
+        "gate"
+      ],
+      "expected": {
+        "code": 0,
+        "stdout": "Entrance",
+        "stderr": ""
+      }
+    }
+  ]
+}

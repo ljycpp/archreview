@@ -1,0 +1,118 @@
+{
+  "case": "19",
+  "scenarios": [
+    {
+      "name": "mixed-primary",
+      "args": [
+        "live",
+        "120:ok",
+        "100:stale",
+        "80:check"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "accepted=1 rejected=2 watts=120 source=primary",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "accepted=1 rejected=2 watts=120 source=primary",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "mirror-available",
+      "args": [
+        "mirror",
+        "120:ok",
+        "80:check"
+      ],
+      "baseline": {
+        "code": 3,
+        "stdout": "",
+        "stderr": "读数源暂不可用"
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "accepted=1 rejected=1 watts=120 source=mirror",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "dual-failure",
+      "args": [
+        "unavailable",
+        "120:ok"
+      ],
+      "baseline": {
+        "code": 3,
+        "stdout": "",
+        "stderr": "读数源暂不可用"
+      },
+      "fixed": {
+        "code": 3,
+        "stdout": "",
+        "stderr": "读数源暂不可用"
+      }
+    },
+    {
+      "name": "zero-watts",
+      "args": [
+        "live",
+        "0:ok"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "accepted=1 rejected=0 watts=0 source=primary",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "accepted=1 rejected=0 watts=0 source=primary",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "invalid-state",
+      "args": [
+        "live",
+        "120:noise"
+      ],
+      "baseline": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "状态须为 ok、stale 或 check"
+      },
+      "fixed": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "状态须为 ok、stale 或 check"
+      }
+    },
+    {
+      "name": "power-range",
+      "args": [
+        "live",
+        "12001:ok"
+      ],
+      "baseline": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "功率须为 0 到 12000 瓦"
+      },
+      "fixed": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "功率须为 0 到 12000 瓦"
+      }
+    }
+  ],
+  "service_harness": {
+    "baseline_diagnostic": "staleRejected",
+    "fixed": {
+      "code": 0,
+      "stdout": "stale=2 check=1 rejected=3",
+      "stderr": ""
+    }
+  }
+}

@@ -1,0 +1,25 @@
+--- a/src/sample/Engine.java
++++ b/src/sample/Engine.java
+@@ -10,11 +10,9 @@
+     static String execute(String[] args) {
+         Request request = Request.parse(args);
+         String digest = digest(request.raw());
+-        String preview = render(request);
+         String cachedPreview = readCache(request.cache(), digest);
+-        int rendered = request.names().size();
+-        if (cachedPreview != null) return report("REUSED", rendered, digest, cachedPreview);
+-        return report("BUILT", rendered, digest, preview);
++        if (cachedPreview != null) return report("REUSED", 0, digest, cachedPreview);
++        return report("BUILT", request.names().size(), digest, render(request));
+     }
+ 
+     private static String render(Request request) {
+@@ -28,7 +26,7 @@
+         String[] parts = raw.split(":", 2);
+         if (parts.length != 2 || !parts[0].matches("[a-f0-9]{64}")
+                 || !parts[1].matches("(\\[[\\p{L}\\p{N}-]{1,30}\\]/)*\\[[\\p{L}\\p{N}-]{1,30}\\]")) {
+-            throw new IllegalArgumentException("缓存凭据格式无效");
++            return null;
+         }
+         return parts[0].equals(digest) ? parts[1] : null;
+     }

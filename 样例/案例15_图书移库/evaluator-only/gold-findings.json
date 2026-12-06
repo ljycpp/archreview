@@ -1,0 +1,40 @@
+{
+  "case": "15",
+  "findings": [
+    {
+      "id": "S15-MOD",
+      "attribute": "可修改性",
+      "scenario": "在不带调拨编排的工具中复用台账",
+      "file": "src/sample/catalog/SectionLedger.java:5；src/sample/transfer/Relocator.java:5",
+      "method": "place；move",
+      "trigger": "核对 JDK 21 编译产物依赖",
+      "expected": "只存在 transfer → catalog",
+      "actual": "台账入口接收 MoveOrder，形成相互依赖",
+      "impact": "独立使用台账要引入调拨包",
+      "evidence": "dependency_check 的两条实际 jdeps 边",
+      "fix": "调拨层从 MoveOrder 取出台账所需字段",
+      "acceptance": "反向依赖消失，正常登记保留",
+      "counterexample": "正常批次登记结果保持"
+    },
+    {
+      "id": "S15-AVL",
+      "attribute": "可用性",
+      "scenario": "冷库暂停后的批次调拨",
+      "file": "src/sample/transfer/Relocator.java:22",
+      "method": "move",
+      "trigger": "A1:open B2:cold C3:reserve",
+      "expected": "B2 延期且 C3 完成",
+      "actual": "C3 无终态",
+      "impact": "单个书区暂停影响无关业务",
+      "evidence": "local-interruption、multiple-deferred",
+      "fix": "将停用异常限制在单条处理范围",
+      "acceptance": "每条指令都有终态",
+      "counterexample": "单条冷库调拨合法延期"
+    }
+  ],
+  "controls": [
+    "健康书区正常处理",
+    "单条冷库延期可报告",
+    "无效书区会触发输入错误"
+  ]
+}

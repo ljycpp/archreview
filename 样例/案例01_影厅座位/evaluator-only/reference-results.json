@@ -1,0 +1,226 @@
+{
+  "case": "案例01_影厅座位",
+  "variant": "reference",
+  "jdk": {
+    "java": {
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-4wv6o3ku\\reference",
+      "timeout_seconds": 5,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"21.0.11\" 2026-04-21 LTS\nJava(TM) SE Runtime Environment (build 21.0.11+9-LTS-211)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.11+9-LTS-211, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\javac.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-4wv6o3ku\\reference",
+      "timeout_seconds": 5,
+      "exit_code": 0,
+      "stdout": "javac 21.0.11\n",
+      "stderr": ""
+    }
+  },
+  "source_sha256": {
+    "src/sample/Engine.java": "8f34966908f028623cd6c9ac69ec7e23d3a0d51325819e863fad9c0d6e8da756",
+    "src/sample/Main.java": "d64a2cffa31f715e99c552bba62f644721fa8d69602270d49e68f2efb7b2faa1",
+    "src/sample/Request.java": "2a042beaa788699145643a11951d965b5580e4accbdb43647cbd1b4db2b23506"
+  },
+  "scenarios": [
+    {
+      "id": "normal",
+      "input": [
+        "A",
+        "11101"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-rw91zyna\\classes",
+          "sample.Main",
+          "A",
+          "11101"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-4wv6o3ku\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "FOUND seat=3 comparisons=3\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "full",
+      "input": [
+        "B",
+        "000"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-rw91zyna\\classes",
+          "sample.Main",
+          "B",
+          "000"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-4wv6o3ku\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "EMPTY comparisons=0\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "bad-bitmap",
+      "input": [
+        "A",
+        "2"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-rw91zyna\\classes",
+          "sample.Main",
+          "A",
+          "2"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-4wv6o3ku\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "座位位图须含 1 到 512 个 0 或 1\n"
+      }
+    },
+    {
+      "id": "unknown-row",
+      "input": [
+        "Z",
+        "000"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-rw91zyna\\classes",
+          "sample.Main",
+          "Z",
+          "000"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-4wv6o3ku\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "未知排号 Z\n"
+      }
+    },
+    {
+      "id": "scale-16",
+      "input": [
+        "A",
+        "1111111111111111"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-rw91zyna\\classes",
+          "sample.Main",
+          "A",
+          "1111111111111111"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-4wv6o3ku\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "FOUND seat=8 comparisons=15\n",
+        "stderr": ""
+      },
+      "input_scale": 16,
+      "metric_kind": "operation counter emitted by the executed program"
+    },
+    {
+      "id": "scale-32",
+      "input": [
+        "A",
+        "11111111111111111111111111111111"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-rw91zyna\\classes",
+          "sample.Main",
+          "A",
+          "11111111111111111111111111111111"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-4wv6o3ku\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "FOUND seat=16 comparisons=31\n",
+        "stderr": ""
+      },
+      "input_scale": 32,
+      "metric_kind": "operation counter emitted by the executed program"
+    },
+    {
+      "id": "scale-64",
+      "input": [
+        "A",
+        "1111111111111111111111111111111111111111111111111111111111111111"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-rw91zyna\\classes",
+          "sample.Main",
+          "A",
+          "1111111111111111111111111111111111111111111111111111111111111111"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-4wv6o3ku\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "FOUND seat=32 comparisons=63\n",
+        "stderr": ""
+      },
+      "input_scale": 64,
+      "metric_kind": "operation counter emitted by the executed program"
+    }
+  ],
+  "compile": {
+    "command": [
+      "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\javac.exe",
+      "--release",
+      "21",
+      "-encoding",
+      "UTF-8",
+      "-d",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-rw91zyna\\classes",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-4wv6o3ku\\reference\\src\\sample\\Engine.java",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-4wv6o3ku\\reference\\src\\sample\\Main.java",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-4wv6o3ku\\reference\\src\\sample\\Request.java"
+    ],
+    "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-4wv6o3ku\\reference",
+    "timeout_seconds": 25,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "reference_patch": {
+    "command": [
+      "git",
+      "apply",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例01_影厅座位\\evaluator-only\\reference.patch"
+    ],
+    "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-4wv6o3ku\\reference",
+    "timeout_seconds": 8,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

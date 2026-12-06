@@ -1,0 +1,39 @@
+{
+  "case": "06",
+  "findings": [
+    {
+      "id": "S06-AVAIL",
+      "attribute": "可用性",
+      "scenario": "可重新生成的辅助凭据损坏后继续生成展签",
+      "file": "src/sample/Engine.java",
+      "method": "readCache",
+      "trigger": "有效名称 + bad-cache",
+      "expected": "正常生成展签",
+      "actual": "退出 2，未输出展签",
+      "impact": "辅助输入阻断正常业务",
+      "evidence": "broken-cache 实际回执",
+      "fix": "无效凭据按缓存未命中处理",
+      "acceptance": "返回 BUILT 并输出新的凭据",
+      "counterexample": "非法展品名称仍会退出 2"
+    },
+    {
+      "id": "S06-PERF",
+      "attribute": "性能",
+      "scenario": "命中凭据可跳过本次的展签生成",
+      "file": "src/sample/Engine.java",
+      "method": "execute",
+      "trigger": "提供 8、32、96 项清单的正确凭据",
+      "expected": "实际生成 0 项",
+      "actual": "命中前生成整批展签",
+      "impact": "复用正常仍支付线性构造成本",
+      "evidence": "三个规模的实际 rendered 值",
+      "fix": "先核对凭据再生成",
+      "acceptance": "8／32／96 均降为 0，展签文本不变",
+      "counterexample": "首次生成仍输出完整内容"
+    }
+  ],
+  "controls": [
+    "非法展品名称仍会退出 2",
+    "首次生成仍输出完整内容"
+  ]
+}

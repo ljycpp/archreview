@@ -1,0 +1,21 @@
+{
+  "source_sha256": {
+    "src/sample/Main.java": "877b17f801ee8d4bdf5d37d9d153ca9f40ed92fd52a06a95146f249dc562a15f",
+    "src/sample/MeterAudit.java": "a15cb1c542b21781d4a51da6d8e3ef75c66f93019d848a14bb2634c7fcb4991d",
+    "src/sample/MeterSource.java": "7937f8a52fc8048408cc7037b887ea26f5eac8ca5d1424f6ca922ee95c0121cc",
+    "src/sample/PowerReading.java": "61d17796135d431663018fc20c50557078a579827afee44adaa6e428f8328a20"
+  },
+  "upload_source_sha256": {
+    "src/sample/Main.java": "877b17f801ee8d4bdf5d37d9d153ca9f40ed92fd52a06a95146f249dc562a15f",
+    "src/sample/MeterAudit.java": "a15cb1c542b21781d4a51da6d8e3ef75c66f93019d848a14bb2634c7fcb4991d",
+    "src/sample/MeterSource.java": "7937f8a52fc8048408cc7037b887ea26f5eac8ca5d1424f6ca922ee95c0121cc",
+    "src/sample/PowerReading.java": "61d17796135d431663018fc20c50557078a579827afee44adaa6e428f8328a20"
+  },
+  "reference_source_sha256": {
+    "src/sample/Main.java": "877b17f801ee8d4bdf5d37d9d153ca9f40ed92fd52a06a95146f249dc562a15f",
+    "src/sample/MeterAudit.java": "d47acd4f77c35e3bea8da002eb71d6047a9007d925e0361277c37d1ba30edf4d",
+    "src/sample/MeterSource.java": "7937f8a52fc8048408cc7037b887ea26f5eac8ca5d1424f6ca922ee95c0121cc",
+    "src/sample/PowerReading.java": "61d17796135d431663018fc20c50557078a579827afee44adaa6e428f8328a20"
+  },
+  "upload_zip_sha256": "6124e8ef97cfd549dc1e593901eeeaacbecae3a72c4e83ee67da6b23ac0222c9"
+}

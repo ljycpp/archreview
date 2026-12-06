@@ -1,0 +1,101 @@
+{
+  "scenarios": [
+    {
+      "name": "queue",
+      "args": [
+        "C1:3:2:4,C2:4:1:2,C3:30:4:4"
+      ],
+      "baseline": {
+        "stdout": "JOB C1 start=3 bakeStart=5 end=9 preheat=6\nJOB C2 start=9 bakeStart=10 end=12 preheat=3\nJOB C3 start=30 bakeStart=34 end=38 preheat=8\nidleSteps=21",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "JOB C1 start=3 bakeStart=5 end=9 preheat=2\nJOB C2 start=9 bakeStart=10 end=12 preheat=1\nJOB C3 start=30 bakeStart=34 end=38 preheat=4\nidleSteps=2",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "tie",
+      "args": [
+        "Z:0:1:1,A:0:2:1"
+      ],
+      "baseline": {
+        "stdout": "JOB Z start=0 bakeStart=1 end=2 preheat=2\nJOB A start=2 bakeStart=4 end=5 preheat=3\nidleSteps=0",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "JOB Z start=0 bakeStart=1 end=2 preheat=1\nJOB A start=2 bakeStart=4 end=5 preheat=2\nidleSteps=0",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "zero-cook",
+      "args": [
+        "A:0:1:0"
+      ],
+      "baseline": {
+        "stdout": "",
+        "code": 2,
+        "stderr": "时间超出允许范围"
+      },
+      "fixed": {
+        "stdout": "",
+        "code": 2,
+        "stderr": "时间超出允许范围"
+      }
+    },
+    {
+      "name": "scale-120",
+      "args": [
+        "A:120:2:3"
+      ],
+      "baseline": {
+        "stdout": "JOB A start=120 bakeStart=122 end=125 preheat=5\nidleSteps=120",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "JOB A start=120 bakeStart=122 end=125 preheat=2\nidleSteps=1",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "scale-12000",
+      "args": [
+        "A:12000:2:3"
+      ],
+      "baseline": {
+        "stdout": "JOB A start=12000 bakeStart=12002 end=12005 preheat=5\nidleSteps=12000",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "JOB A start=12000 bakeStart=12002 end=12005 preheat=2\nidleSteps=1",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "scale-100000",
+      "args": [
+        "A:100000:2:3"
+      ],
+      "baseline": {
+        "stdout": "JOB A start=100000 bakeStart=100002 end=100005 preheat=5\nidleSteps=100000",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "JOB A start=100000 bakeStart=100002 end=100005 preheat=2\nidleSteps=1",
+        "code": 0,
+        "stderr": ""
+      }
+    }
+  ],
+  "service_harness": false
+}

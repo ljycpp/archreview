@@ -1,0 +1,268 @@
+{
+  "case": "16",
+  "variant": "baseline",
+  "jdk": {
+    "java": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\java.exe",
+        "-version"
+      ],
+      "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例16_档案封签\\submitted-project",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"21.0.8\" 2025-07-15 LTS\nJava(TM) SE Runtime Environment (build 21.0.8+12-LTS-250)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.8+12-LTS-250, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\javac.exe",
+        "-version"
+      ],
+      "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例16_档案封签\\submitted-project",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "javac 21.0.8\n",
+      "stderr": ""
+    }
+  },
+  "source_sha256": {
+    "src/sample/Main.java": "a1a5814352c491851f6e71fe48c314bd029e4b076d8a532bc0a6b04681ac207e",
+    "src/sample/PreviewDesk.java": "2b373ee09a88f580216fd27991fa603924f7dee8c953d1d5ddd27a8f79784080",
+    "src/sample/SealBook.java": "330e747b716f49bdc1978230c4022a51f4ef69e000230736455b82d2f934b817",
+    "src/sample/SealSummary.java": "c3451b82554e044a92f6c3bcaa7d60ac7928f6971babfbaa9bf7f28aa8d7babf"
+  },
+  "scenarios": [
+    {
+      "id": "ready-preview",
+      "input": [
+        "preview",
+        "D1"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-4bp9f804\\classes",
+          "sample.Main",
+          "preview",
+          "D1"
+        ],
+        "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例16_档案封签\\submitted-project",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "status=READY audit=PREVIEW:D1:READY\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "blocked-preview",
+      "input": [
+        "preview",
+        "P1"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-4bp9f804\\classes",
+          "sample.Main",
+          "preview",
+          "P1"
+        ],
+        "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例16_档案封签\\submitted-project",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "status=BLOCKED audit=\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "unknown-preview",
+      "input": [
+        "preview",
+        "Q3"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-4bp9f804\\classes",
+          "sample.Main",
+          "preview",
+          "Q3"
+        ],
+        "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例16_档案封签\\submitted-project",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "status=NOT_FOUND audit=\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "bad-id",
+      "input": [
+        "preview",
+        "x?"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-4bp9f804\\classes",
+          "sample.Main",
+          "preview",
+          "x?"
+        ],
+        "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例16_档案封签\\submitted-project",
+        "timeout_seconds": 8,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "编号须为大写字母加 1 到 3 位数字\n"
+      }
+    },
+    {
+      "id": "zero-summary",
+      "input": [
+        "summary",
+        "0"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-4bp9f804\\classes",
+          "sample.Main",
+          "summary",
+          "0"
+        ],
+        "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例16_档案封签\\submitted-project",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "digital=0 paper=0 recordReads=0\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "scale-15",
+      "input": [
+        "summary",
+        "15"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-4bp9f804\\classes",
+          "sample.Main",
+          "summary",
+          "15"
+        ],
+        "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例16_档案封签\\submitted-project",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "digital=8 paper=7 recordReads=30\n",
+        "stderr": ""
+      },
+      "input_scale": 15,
+      "metric_unit": "业务记录访问次数",
+      "metric_kind": "runtime operation counter"
+    },
+    {
+      "id": "scale-40",
+      "input": [
+        "summary",
+        "40"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-4bp9f804\\classes",
+          "sample.Main",
+          "summary",
+          "40"
+        ],
+        "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例16_档案封签\\submitted-project",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "digital=20 paper=20 recordReads=80\n",
+        "stderr": ""
+      },
+      "input_scale": 40,
+      "metric_unit": "业务记录访问次数",
+      "metric_kind": "runtime operation counter"
+    },
+    {
+      "id": "scale-81",
+      "input": [
+        "summary",
+        "81"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-4bp9f804\\classes",
+          "sample.Main",
+          "summary",
+          "81"
+        ],
+        "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例16_档案封签\\submitted-project",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "digital=41 paper=40 recordReads=162\n",
+        "stderr": ""
+      },
+      "input_scale": 81,
+      "metric_unit": "业务记录访问次数",
+      "metric_kind": "runtime operation counter"
+    }
+  ],
+  "compile": {
+    "command": [
+      "D:\\Java\\jdk\\bin\\javac.exe",
+      "-J-Dfile.encoding=UTF-8",
+      "-J-Dstdout.encoding=UTF-8",
+      "-J-Dstderr.encoding=UTF-8",
+      "--release",
+      "21",
+      "-encoding",
+      "UTF-8",
+      "-d",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-4bp9f804\\classes",
+      "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例16_档案封签\\submitted-project\\src\\sample\\Main.java",
+      "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例16_档案封签\\submitted-project\\src\\sample\\PreviewDesk.java",
+      "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例16_档案封签\\submitted-project\\src\\sample\\SealBook.java",
+      "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例16_档案封签\\submitted-project\\src\\sample\\SealSummary.java"
+    ],
+    "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例16_档案封签\\submitted-project",
+    "timeout_seconds": 30,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

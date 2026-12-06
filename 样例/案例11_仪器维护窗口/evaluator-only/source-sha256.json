@@ -1,0 +1,18 @@
+{
+  "source_sha256": {
+    "src/sample/Main.java": "55d1f14c88085e1f9088243e5650ca4c25a4a0450a0a1f8bbbfdde5c85e318cb",
+    "src/sample/Planner.java": "26590ddac6746b46f13d894cdd4f88e1c5eb334644bd19fa2d31f2411a0af809",
+    "src/sample/WindowSource.java": "6f25e010471e885f1ec747c7d47894cb99cef2c5a0614c81368143f377e7f2f9"
+  },
+  "upload_source_sha256": {
+    "src/sample/Main.java": "55d1f14c88085e1f9088243e5650ca4c25a4a0450a0a1f8bbbfdde5c85e318cb",
+    "src/sample/Planner.java": "26590ddac6746b46f13d894cdd4f88e1c5eb334644bd19fa2d31f2411a0af809",
+    "src/sample/WindowSource.java": "6f25e010471e885f1ec747c7d47894cb99cef2c5a0614c81368143f377e7f2f9"
+  },
+  "reference_source_sha256": {
+    "src/sample/Main.java": "2533e679f7febc987554876fe6979c90c2e95f4b2a81fd7de7c1e5785acbfb36",
+    "src/sample/Planner.java": "021db3b705522d240d1f096102b1458928cd0ea5ddcf753ad3ad0bdf506a9650",
+    "src/sample/WindowSource.java": "6f25e010471e885f1ec747c7d47894cb99cef2c5a0614c81368143f377e7f2f9"
+  },
+  "upload_zip_sha256": "a23830d246bb3a1401c5beacc2b8cc416a4d20ff954f3596f7a20800cd284e15"
+}

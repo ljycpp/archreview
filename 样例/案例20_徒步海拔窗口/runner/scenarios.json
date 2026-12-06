@@ -1,0 +1,185 @@
+{
+  "case": "20",
+  "scenarios": [
+    {
+      "name": "manual-overlap",
+      "args": [
+        "manual",
+        "3",
+        "4",
+        "7",
+        "7",
+        "2",
+        "1"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "maxima=[7, 7, 7] sampleReads=9",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "maxima=[7, 7, 7] sampleReads=5",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "descending-expiry",
+      "args": [
+        "manual",
+        "2",
+        "9",
+        "7",
+        "4",
+        "-2"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "maxima=[9, 7, 4] sampleReads=6",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "maxima=[9, 7, 4] sampleReads=4",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "width-one",
+      "args": [
+        "manual",
+        "1",
+        "-10",
+        "0",
+        "5"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "maxima=[-10, 0, 5] sampleReads=3",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "maxima=[-10, 0, 5] sampleReads=3",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "full-window",
+      "args": [
+        "manual",
+        "4",
+        "7",
+        "6",
+        "1",
+        "2"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "maxima=[7] sampleReads=4",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "maxima=[7] sampleReads=4",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "invalid-width",
+      "args": [
+        "demo",
+        "9",
+        "8"
+      ],
+      "baseline": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "窗宽须为 1 到点数"
+      },
+      "fixed": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "窗宽须为 1 到点数"
+      }
+    },
+    {
+      "name": "invalid-elevation",
+      "args": [
+        "manual",
+        "1",
+        "-501"
+      ],
+      "baseline": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "海拔须为 -500 到 9000 米"
+      },
+      "fixed": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "海拔须为 -500 到 9000 米"
+      }
+    },
+    {
+      "name": "scale-12",
+      "args": [
+        "demo",
+        "6",
+        "12"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "maxima=[105, 106, 107, 108, 109, 110, 111] sampleReads=42",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "maxima=[105, 106, 107, 108, 109, 110, 111] sampleReads=12",
+        "stderr": ""
+      },
+      "input_scale": 12,
+      "metric_unit": "计算阶段读取原始海拔样本的次数"
+    },
+    {
+      "name": "scale-24",
+      "args": [
+        "demo",
+        "12",
+        "24"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "maxima=[111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123] sampleReads=156",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "maxima=[111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123] sampleReads=24",
+        "stderr": ""
+      },
+      "input_scale": 24,
+      "metric_unit": "计算阶段读取原始海拔样本的次数"
+    },
+    {
+      "name": "scale-48",
+      "args": [
+        "demo",
+        "24",
+        "48"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "maxima=[123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147] sampleReads=600",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "maxima=[123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147] sampleReads=48",
+        "stderr": ""
+      },
+      "input_scale": 48,
+      "metric_unit": "计算阶段读取原始海拔样本的次数"
+    }
+  ]
+}

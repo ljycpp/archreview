@@ -1,0 +1,67 @@
+{
+  "scenarios": [
+    {
+      "name": "boundary",
+      "args": [
+        "A:0,B:100"
+      ],
+      "baseline": {
+        "stdout": "OK tank=A percent=0\nWATCH tank=B percent=100",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "OK tank=A percent=0\nWATCH tank=B percent=100",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "unrealistic-percent",
+      "args": [
+        "A:101"
+      ],
+      "baseline": {
+        "stdout": "WATCH tank=A percent=101",
+        "code": 0,
+        "stderr": ""
+      },
+      "fixed": {
+        "stdout": "REJECTED 第 1 条水位不在 0 到 100",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "bad-row-isolation",
+      "args": [
+        "A:60,INVALID,B:90"
+      ],
+      "baseline": {
+        "stdout": "",
+        "code": 2,
+        "stderr": "第 2 条记录格式无效"
+      },
+      "fixed": {
+        "stdout": "OK tank=A percent=60\nREJECTED 第 2 条记录格式无效\nWATCH tank=B percent=90",
+        "code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "missing",
+      "args": [],
+      "baseline": {
+        "stdout": "",
+        "code": 2,
+        "stderr": "需要水位清单"
+      },
+      "fixed": {
+        "stdout": "",
+        "code": 2,
+        "stderr": "需要水位清单"
+      }
+    }
+  ],
+  "service_harness": false
+}

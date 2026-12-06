@@ -1,0 +1,17 @@
+--- a/src/sample/Engine.java
++++ b/src/sample/Engine.java
+@@ -12,9 +12,11 @@
+     }
+ 
+     String issue(Request request, Signer signer) {
+-        if (request.existing()) return receipt("ISSUED", request, 0);
+-        boolean signed = signer.trySign(request.number());
+-        return receipt(signed ? "ISSUED" : "UNAVAILABLE", request, 1);
++        if (request.existing()) return receipt("ALREADY_ISSUED", request, 0);
++        for (int attempt = 1; attempt <= 2; attempt++) {
++            if (signer.trySign(request.number())) return receipt("ISSUED", request, attempt);
++        }
++        return receipt("UNAVAILABLE", request, 2);
+     }
+ 
+     private String receipt(String state, Request request, int calls) {

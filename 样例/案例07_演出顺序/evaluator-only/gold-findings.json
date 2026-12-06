@@ -1,0 +1,39 @@
+{
+  "case": "07",
+  "findings": [
+    {
+      "id": "S07-TEST",
+      "attribute": "可测试性",
+      "scenario": "需要固定两种抽签输入来核对同分顺序",
+      "file": "src/sample/Engine.java",
+      "method": "order",
+      "trigger": "直接调用服务并传入恒定 0 和 0.99",
+      "expected": "同分抽签可注入并可重复",
+      "actual": "核心方法固定访问 Math.random",
+      "impact": "同分路径难以用普通单测精确控制",
+      "evidence": "ServiceChecks 在基线无法编译，在参考版实际执行",
+      "fix": "注入抽签数值提供者，CLI 保持默认随机",
+      "acceptance": "两个固定分支分别验证 B,C,A 和 A,B,C",
+      "counterexample": "无同分时按分数降序"
+    },
+    {
+      "id": "S07-UX",
+      "attribute": "易用性",
+      "scenario": "演出场次按观众使用的一基编号显示",
+      "file": "src/sample/Engine.java",
+      "method": "execute",
+      "trigger": "三个不同优先级的演出",
+      "expected": "场次 1、2、3",
+      "actual": "场次 0、1、2",
+      "impact": "屏幕、节目单或现场口令的编号不能对应",
+      "evidence": "distinct 与 single 输出",
+      "fix": "展示时转换为一基编号",
+      "acceptance": "首场为 1，排序不变",
+      "counterexample": "非法重复队名仍拒绝"
+    }
+  ],
+  "controls": [
+    "无同分时按分数降序",
+    "非法重复队名仍拒绝"
+  ]
+}

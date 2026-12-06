@@ -1,0 +1,121 @@
+{
+  "case": "12",
+  "scenarios": [
+    {
+      "name": "adjacent",
+      "args": [
+        "guest",
+        "570",
+        "600"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "AVAILABLE limit=30",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "AVAILABLE limit=30",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "overlap",
+      "args": [
+        "member",
+        "605",
+        "630"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "OCCUPIED limit=60",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "OCCUPIED limit=60",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "over-limit",
+      "args": [
+        "guest",
+        "500",
+        "531"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "OVER_LIMIT limit=30",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "OVER_LIMIT limit=30",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "member-limit",
+      "args": [
+        "member",
+        "480",
+        "540"
+      ],
+      "baseline": {
+        "code": 0,
+        "stdout": "AVAILABLE limit=60",
+        "stderr": ""
+      },
+      "fixed": {
+        "code": 0,
+        "stdout": "AVAILABLE limit=60",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "invalid-minute",
+      "args": [
+        "guest",
+        "30",
+        "1441"
+      ],
+      "baseline": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "时间范围须满足 0 <= 开始 < 结束 <= 1440"
+      },
+      "fixed": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "时间范围须满足 0 <= 开始 < 结束 <= 1440"
+      }
+    },
+    {
+      "name": "invalid-plan",
+      "args": [
+        "group",
+        "480",
+        "500"
+      ],
+      "baseline": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "计划须为 guest 或 member"
+      },
+      "fixed": {
+        "code": 2,
+        "stdout": "",
+        "stderr": "计划须为 guest 或 member"
+      }
+    }
+  ],
+  "service_harness": {
+    "baseline_diagnostic": "constructor BookingDesk",
+    "fixed": {
+      "code": 0,
+      "stdout": "adjacent=AVAILABLE overlap=OCCUPIED long=OVER_LIMIT",
+      "stderr": ""
+    }
+  }
+}

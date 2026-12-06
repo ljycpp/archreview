@@ -1,0 +1,22 @@
+--- a/src/sample/Engine.java
++++ b/src/sample/Engine.java
+@@ -12,7 +12,7 @@
+         Timeline timeline = simulate(Request.parse(args));
+         var output = new StringJoiner("\n");
+         for (Planned row : timeline.plans()) {
+-            int preheat = row.end() - row.start();
++            int preheat = row.baking() - row.start();
+             output.add("JOB " + row.job().id() + " start=" + row.start() + " bakeStart=" + row.baking()
+                 + " end=" + row.end() + " preheat=" + preheat);
+         }
+@@ -24,8 +24,8 @@
+         int idleSteps = 0;
+         var plans = new ArrayList<Planned>();
+         for (var job : request.jobs()) {
+-            while (clock < job.arrival()) {
+-                clock++;
++            if (clock < job.arrival()) {
++                clock = job.arrival();
+                 idleSteps++;
+             }
+             int baking = clock + job.warm();

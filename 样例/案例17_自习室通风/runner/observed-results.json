@@ -1,0 +1,239 @@
+{
+  "case": "17",
+  "variant": "baseline",
+  "jdk": {
+    "java": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\java.exe",
+        "-version"
+      ],
+      "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例17_自习室通风\\submitted-project",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"21.0.8\" 2025-07-15 LTS\nJava(TM) SE Runtime Environment (build 21.0.8+12-LTS-250)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.8+12-LTS-250, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "D:\\Java\\jdk\\bin\\javac.exe",
+        "-version"
+      ],
+      "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例17_自习室通风\\submitted-project",
+      "timeout_seconds": 8,
+      "exit_code": 0,
+      "stdout": "javac 21.0.8\n",
+      "stderr": ""
+    }
+  },
+  "source_sha256": {
+    "src/sample/Main.java": "d3253881fc11d3c2a75901a25fabf41097739264afca0d44d6262cd1b345f700",
+    "src/sample/RoomProfile.java": "bbc91475ca7dd8cbf7012e1b5f23a994823026e5530e8abf67368175b79b5bf2",
+    "src/sample/Ventilation.java": "641c46a0b5bcb4fa71484b8c101818b5652be527a7682c83255ac3afb674db53"
+  },
+  "scenarios": [
+    {
+      "id": "quiet-endpoints",
+      "input": [
+        "CLOSED",
+        "quiet",
+        "999",
+        "1000",
+        "950",
+        "801",
+        "800",
+        "999"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-aev010vg\\classes",
+          "sample.Main",
+          "CLOSED",
+          "quiet",
+          "999",
+          "1000",
+          "950",
+          "801",
+          "800",
+          "999"
+        ],
+        "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例17_自习室通风\\submitted-project",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "CLOSED,OPEN,OPEN,OPEN,CLOSED,CLOSED\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "active-endpoints",
+      "input": [
+        "OPEN",
+        "active",
+        "910",
+        "900",
+        "1199",
+        "1200"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-aev010vg\\classes",
+          "sample.Main",
+          "OPEN",
+          "active",
+          "910",
+          "900",
+          "1199",
+          "1200"
+        ],
+        "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例17_自习室通风\\submitted-project",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "OPEN,CLOSED,CLOSED,OPEN\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "valid-extremes",
+      "input": [
+        "OPEN",
+        "active",
+        "0",
+        "5000"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-aev010vg\\classes",
+          "sample.Main",
+          "OPEN",
+          "active",
+          "0",
+          "5000"
+        ],
+        "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例17_自习室通风\\submitted-project",
+        "timeout_seconds": 8,
+        "exit_code": 0,
+        "stdout": "CLOSED,OPEN\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "invalid-late-reading",
+      "input": [
+        "OPEN",
+        "active",
+        "800",
+        "6000"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-aev010vg\\classes",
+          "sample.Main",
+          "OPEN",
+          "active",
+          "800",
+          "6000"
+        ],
+        "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例17_自习室通风\\submitted-project",
+        "timeout_seconds": 8,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "二氧化碳读数须为 0 到 5000\n"
+      }
+    },
+    {
+      "id": "invalid-state",
+      "input": [
+        "BROKEN",
+        "active",
+        "1100"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-aev010vg\\classes",
+          "sample.Main",
+          "BROKEN",
+          "active",
+          "1100"
+        ],
+        "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例17_自习室通风\\submitted-project",
+        "timeout_seconds": 8,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "初始状态须为 OPEN 或 CLOSED\n"
+      }
+    },
+    {
+      "id": "invalid-profile",
+      "input": [
+        "OPEN",
+        "eco",
+        "1100"
+      ],
+      "observed": {
+        "command": [
+          "D:\\Java\\jdk\\bin\\java.exe",
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
+          "-cp",
+          "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-aev010vg\\classes",
+          "sample.Main",
+          "OPEN",
+          "eco",
+          "1100"
+        ],
+        "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例17_自习室通风\\submitted-project",
+        "timeout_seconds": 8,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "档位须为 quiet 或 active\n"
+      }
+    }
+  ],
+  "compile": {
+    "command": [
+      "D:\\Java\\jdk\\bin\\javac.exe",
+      "-J-Dfile.encoding=UTF-8",
+      "-J-Dstdout.encoding=UTF-8",
+      "-J-Dstderr.encoding=UTF-8",
+      "--release",
+      "21",
+      "-encoding",
+      "UTF-8",
+      "-d",
+      "C:\\Users\\14318\\AppData\\Local\\Temp\\architecture-jdk-aev010vg\\classes",
+      "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例17_自习室通风\\submitted-project\\src\\sample\\Main.java",
+      "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例17_自习室通风\\submitted-project\\src\\sample\\RoomProfile.java",
+      "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例17_自习室通风\\submitted-project\\src\\sample\\Ventilation.java"
+    ],
+    "cwd": "D:\\Software_architecture_program\\Java架构审查样例_第2批_10例\\Java审查样例\\案例17_自习室通风\\submitted-project",
+    "timeout_seconds": 30,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

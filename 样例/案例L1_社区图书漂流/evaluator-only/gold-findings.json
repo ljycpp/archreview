@@ -1,0 +1,28 @@
+{
+  "findings": [
+    {
+      "attribute": "性能",
+      "file": "src/report/LoanReport.java",
+      "method": "summarizeLoans",
+      "line": 27,
+      "contract_file": "API.md",
+      "contract_quote": "借阅批次汇总只为每个出现过的读者生成一条结果，汇总期间的借阅边访问量必须随批次记录数线性增长。",
+      "trigger": "比较 loan-report 8 与 loan-report 16，显示读者数分别为 8 与 16。",
+      "observed": "分别访问 72 与 272 条借阅边；输入长度 N、不同读者数 R 时共访问 N + N×R 次。",
+      "expected": "访问量 O(N)，保留每个读者一条记录以及首次出现的顺序。",
+      "root_cause": "读者集合建成后，汇总在每个读者的循环内遍历完整借阅批次。"
+    },
+    {
+      "attribute": "易用性",
+      "file": "src/hold/HoldDesk.java",
+      "method": "requestHold",
+      "line": 20,
+      "contract_file": "API.md",
+      "contract_quote": "预约请求遇到未知副本编号时须退出 2 并说明编号无效；遇到合法但已下架的副本编号时须退出 0 并说明没有可借副本。",
+      "trigger": "比较 hold BK-9999 和 hold BK-0002。",
+      "observed": "两次都退出 0 并打印“没有可借副本”。",
+      "expected": "BK-9999 退出 2 并说明编号无效，BK-0002 退出 0 并说明没有可借副本。",
+      "root_cause": "同一个条件归并了副本查询未命中和副本存在但不可借，返回相同的状态及消息。"
+    }
+  ]
+}

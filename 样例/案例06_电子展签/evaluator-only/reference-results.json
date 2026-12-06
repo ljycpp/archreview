@@ -1,0 +1,204 @@
+{
+  "case": "案例06_电子展签",
+  "variant": "reference",
+  "jdk": {
+    "java": {
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-37kbocwo\\reference",
+      "timeout_seconds": 5,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"21.0.11\" 2026-04-21 LTS\nJava(TM) SE Runtime Environment (build 21.0.11+9-LTS-211)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.11+9-LTS-211, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\javac.exe",
+        "-version"
+      ],
+      "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-37kbocwo\\reference",
+      "timeout_seconds": 5,
+      "exit_code": 0,
+      "stdout": "javac 21.0.11\n",
+      "stderr": ""
+    }
+  },
+  "source_sha256": {
+    "src/sample/Engine.java": "0eb7c506398bd92719c44554b5d3e383e605e1ac681a123631ce084f4ca44cb5",
+    "src/sample/Main.java": "d64a2cffa31f715e99c552bba62f644721fa8d69602270d49e68f2efb7b2faa1",
+    "src/sample/Request.java": "f744c7adec3e8b7a390cd9d85f0bc6ace906fc661ae5b4e5b1acb6f730bab7c7"
+  },
+  "scenarios": [
+    {
+      "id": "first-build",
+      "input": [
+        "铜钟|陶碗",
+        "-"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-tvrewbhf\\classes",
+          "sample.Main",
+          "铜钟|陶碗",
+          "-"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-37kbocwo\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "BUILT rendered=2\ncache=5c4096e6a3ad155965fea27ab57354a58f1667386a5f44c489e875b738085685:[铜钟]/[陶碗]\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "bad-name",
+      "input": [
+        "!",
+        "-"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-tvrewbhf\\classes",
+          "sample.Main",
+          "!",
+          "-"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-37kbocwo\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "展品名称无效\n"
+      }
+    },
+    {
+      "id": "broken-cache",
+      "input": [
+        "陶碗",
+        "bad-cache"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-tvrewbhf\\classes",
+          "sample.Main",
+          "陶碗",
+          "bad-cache"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-37kbocwo\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "BUILT rendered=1\ncache=be0fc119ee5dd70c98f6a0b56690f5248d9599ef64ca482fbc5d641f40908b99:[陶碗]\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "scale-8",
+      "input": [
+        "Tag0|Tag1|Tag2|Tag3|Tag4|Tag5|Tag6|Tag7",
+        "764a98273342185c9d51feab138a37da76aa7f97d9181a2e4db494f446c6677f:[Tag0]/[Tag1]/[Tag2]/[Tag3]/[Tag4]/[Tag5]/[Tag6]/[Tag7]"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-tvrewbhf\\classes",
+          "sample.Main",
+          "Tag0|Tag1|Tag2|Tag3|Tag4|Tag5|Tag6|Tag7",
+          "764a98273342185c9d51feab138a37da76aa7f97d9181a2e4db494f446c6677f:[Tag0]/[Tag1]/[Tag2]/[Tag3]/[Tag4]/[Tag5]/[Tag6]/[Tag7]"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-37kbocwo\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "REUSED rendered=0\ncache=764a98273342185c9d51feab138a37da76aa7f97d9181a2e4db494f446c6677f:[Tag0]/[Tag1]/[Tag2]/[Tag3]/[Tag4]/[Tag5]/[Tag6]/[Tag7]\n",
+        "stderr": ""
+      },
+      "input_scale": 8,
+      "metric_kind": "operation counter emitted by the executed program"
+    },
+    {
+      "id": "scale-32",
+      "input": [
+        "Tag0|Tag1|Tag2|Tag3|Tag4|Tag5|Tag6|Tag7|Tag8|Tag9|Tag10|Tag11|Tag12|Tag13|Tag14|Tag15|Tag16|Tag17|Tag18|Tag19|Tag20|Tag21|Tag22|Tag23|Tag24|Tag25|Tag26|Tag27|Tag28|Tag29|Tag30|Tag31",
+        "48478854a8251902362da4bf7e116e0f4c6689a25e243fe542dabb029d3e2d1a:[Tag0]/[Tag1]/[Tag2]/[Tag3]/[Tag4]/[Tag5]/[Tag6]/[Tag7]/[Tag8]/[Tag9]/[Tag10]/[Tag11]/[Tag12]/[Tag13]/[Tag14]/[Tag15]/[Tag16]/[Tag17]/[Tag18]/[Tag19]/[Tag20]/[Tag21]/[Tag22]/[Tag23]/[Tag24]/[Tag25]/[Tag26]/[Tag27]/[Tag28]/[Tag29]/[Tag30]/[Tag31]"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-tvrewbhf\\classes",
+          "sample.Main",
+          "Tag0|Tag1|Tag2|Tag3|Tag4|Tag5|Tag6|Tag7|Tag8|Tag9|Tag10|Tag11|Tag12|Tag13|Tag14|Tag15|Tag16|Tag17|Tag18|Tag19|Tag20|Tag21|Tag22|Tag23|Tag24|Tag25|Tag26|Tag27|Tag28|Tag29|Tag30|Tag31",
+          "48478854a8251902362da4bf7e116e0f4c6689a25e243fe542dabb029d3e2d1a:[Tag0]/[Tag1]/[Tag2]/[Tag3]/[Tag4]/[Tag5]/[Tag6]/[Tag7]/[Tag8]/[Tag9]/[Tag10]/[Tag11]/[Tag12]/[Tag13]/[Tag14]/[Tag15]/[Tag16]/[Tag17]/[Tag18]/[Tag19]/[Tag20]/[Tag21]/[Tag22]/[Tag23]/[Tag24]/[Tag25]/[Tag26]/[Tag27]/[Tag28]/[Tag29]/[Tag30]/[Tag31]"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-37kbocwo\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "REUSED rendered=0\ncache=48478854a8251902362da4bf7e116e0f4c6689a25e243fe542dabb029d3e2d1a:[Tag0]/[Tag1]/[Tag2]/[Tag3]/[Tag4]/[Tag5]/[Tag6]/[Tag7]/[Tag8]/[Tag9]/[Tag10]/[Tag11]/[Tag12]/[Tag13]/[Tag14]/[Tag15]/[Tag16]/[Tag17]/[Tag18]/[Tag19]/[Tag20]/[Tag21]/[Tag22]/[Tag23]/[Tag24]/[Tag25]/[Tag26]/[Tag27]/[Tag28]/[Tag29]/[Tag30]/[Tag31]\n",
+        "stderr": ""
+      },
+      "input_scale": 32,
+      "metric_kind": "operation counter emitted by the executed program"
+    },
+    {
+      "id": "scale-96",
+      "input": [
+        "Tag0|Tag1|Tag2|Tag3|Tag4|Tag5|Tag6|Tag7|Tag8|Tag9|Tag10|Tag11|Tag12|Tag13|Tag14|Tag15|Tag16|Tag17|Tag18|Tag19|Tag20|Tag21|Tag22|Tag23|Tag24|Tag25|Tag26|Tag27|Tag28|Tag29|Tag30|Tag31|Tag32|Tag33|Tag34|Tag35|Tag36|Tag37|Tag38|Tag39|Tag40|Tag41|Tag42|Tag43|Tag44|Tag45|Tag46|Tag47|Tag48|Tag49|Tag50|Tag51|Tag52|Tag53|Tag54|Tag55|Tag56|Tag57|Tag58|Tag59|Tag60|Tag61|Tag62|Tag63|Tag64|Tag65|Tag66|Tag67|Tag68|Tag69|Tag70|Tag71|Tag72|Tag73|Tag74|Tag75|Tag76|Tag77|Tag78|Tag79|Tag80|Tag81|Tag82|Tag83|Tag84|Tag85|Tag86|Tag87|Tag88|Tag89|Tag90|Tag91|Tag92|Tag93|Tag94|Tag95",
+        "3af67ec31e2211820d876eb9b728cdfd61da9f64bcfd0be501daa4f6088a5567:[Tag0]/[Tag1]/[Tag2]/[Tag3]/[Tag4]/[Tag5]/[Tag6]/[Tag7]/[Tag8]/[Tag9]/[Tag10]/[Tag11]/[Tag12]/[Tag13]/[Tag14]/[Tag15]/[Tag16]/[Tag17]/[Tag18]/[Tag19]/[Tag20]/[Tag21]/[Tag22]/[Tag23]/[Tag24]/[Tag25]/[Tag26]/[Tag27]/[Tag28]/[Tag29]/[Tag30]/[Tag31]/[Tag32]/[Tag33]/[Tag34]/[Tag35]/[Tag36]/[Tag37]/[Tag38]/[Tag39]/[Tag40]/[Tag41]/[Tag42]/[Tag43]/[Tag44]/[Tag45]/[Tag46]/[Tag47]/[Tag48]/[Tag49]/[Tag50]/[Tag51]/[Tag52]/[Tag53]/[Tag54]/[Tag55]/[Tag56]/[Tag57]/[Tag58]/[Tag59]/[Tag60]/[Tag61]/[Tag62]/[Tag63]/[Tag64]/[Tag65]/[Tag66]/[Tag67]/[Tag68]/[Tag69]/[Tag70]/[Tag71]/[Tag72]/[Tag73]/[Tag74]/[Tag75]/[Tag76]/[Tag77]/[Tag78]/[Tag79]/[Tag80]/[Tag81]/[Tag82]/[Tag83]/[Tag84]/[Tag85]/[Tag86]/[Tag87]/[Tag88]/[Tag89]/[Tag90]/[Tag91]/[Tag92]/[Tag93]/[Tag94]/[Tag95]"
+      ],
+      "observed": {
+        "command": [
+          "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\java.exe",
+          "-cp",
+          "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-tvrewbhf\\classes",
+          "sample.Main",
+          "Tag0|Tag1|Tag2|Tag3|Tag4|Tag5|Tag6|Tag7|Tag8|Tag9|Tag10|Tag11|Tag12|Tag13|Tag14|Tag15|Tag16|Tag17|Tag18|Tag19|Tag20|Tag21|Tag22|Tag23|Tag24|Tag25|Tag26|Tag27|Tag28|Tag29|Tag30|Tag31|Tag32|Tag33|Tag34|Tag35|Tag36|Tag37|Tag38|Tag39|Tag40|Tag41|Tag42|Tag43|Tag44|Tag45|Tag46|Tag47|Tag48|Tag49|Tag50|Tag51|Tag52|Tag53|Tag54|Tag55|Tag56|Tag57|Tag58|Tag59|Tag60|Tag61|Tag62|Tag63|Tag64|Tag65|Tag66|Tag67|Tag68|Tag69|Tag70|Tag71|Tag72|Tag73|Tag74|Tag75|Tag76|Tag77|Tag78|Tag79|Tag80|Tag81|Tag82|Tag83|Tag84|Tag85|Tag86|Tag87|Tag88|Tag89|Tag90|Tag91|Tag92|Tag93|Tag94|Tag95",
+          "3af67ec31e2211820d876eb9b728cdfd61da9f64bcfd0be501daa4f6088a5567:[Tag0]/[Tag1]/[Tag2]/[Tag3]/[Tag4]/[Tag5]/[Tag6]/[Tag7]/[Tag8]/[Tag9]/[Tag10]/[Tag11]/[Tag12]/[Tag13]/[Tag14]/[Tag15]/[Tag16]/[Tag17]/[Tag18]/[Tag19]/[Tag20]/[Tag21]/[Tag22]/[Tag23]/[Tag24]/[Tag25]/[Tag26]/[Tag27]/[Tag28]/[Tag29]/[Tag30]/[Tag31]/[Tag32]/[Tag33]/[Tag34]/[Tag35]/[Tag36]/[Tag37]/[Tag38]/[Tag39]/[Tag40]/[Tag41]/[Tag42]/[Tag43]/[Tag44]/[Tag45]/[Tag46]/[Tag47]/[Tag48]/[Tag49]/[Tag50]/[Tag51]/[Tag52]/[Tag53]/[Tag54]/[Tag55]/[Tag56]/[Tag57]/[Tag58]/[Tag59]/[Tag60]/[Tag61]/[Tag62]/[Tag63]/[Tag64]/[Tag65]/[Tag66]/[Tag67]/[Tag68]/[Tag69]/[Tag70]/[Tag71]/[Tag72]/[Tag73]/[Tag74]/[Tag75]/[Tag76]/[Tag77]/[Tag78]/[Tag79]/[Tag80]/[Tag81]/[Tag82]/[Tag83]/[Tag84]/[Tag85]/[Tag86]/[Tag87]/[Tag88]/[Tag89]/[Tag90]/[Tag91]/[Tag92]/[Tag93]/[Tag94]/[Tag95]"
+        ],
+        "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-37kbocwo\\reference",
+        "timeout_seconds": 4,
+        "exit_code": 0,
+        "stdout": "REUSED rendered=0\ncache=3af67ec31e2211820d876eb9b728cdfd61da9f64bcfd0be501daa4f6088a5567:[Tag0]/[Tag1]/[Tag2]/[Tag3]/[Tag4]/[Tag5]/[Tag6]/[Tag7]/[Tag8]/[Tag9]/[Tag10]/[Tag11]/[Tag12]/[Tag13]/[Tag14]/[Tag15]/[Tag16]/[Tag17]/[Tag18]/[Tag19]/[Tag20]/[Tag21]/[Tag22]/[Tag23]/[Tag24]/[Tag25]/[Tag26]/[Tag27]/[Tag28]/[Tag29]/[Tag30]/[Tag31]/[Tag32]/[Tag33]/[Tag34]/[Tag35]/[Tag36]/[Tag37]/[Tag38]/[Tag39]/[Tag40]/[Tag41]/[Tag42]/[Tag43]/[Tag44]/[Tag45]/[Tag46]/[Tag47]/[Tag48]/[Tag49]/[Tag50]/[Tag51]/[Tag52]/[Tag53]/[Tag54]/[Tag55]/[Tag56]/[Tag57]/[Tag58]/[Tag59]/[Tag60]/[Tag61]/[Tag62]/[Tag63]/[Tag64]/[Tag65]/[Tag66]/[Tag67]/[Tag68]/[Tag69]/[Tag70]/[Tag71]/[Tag72]/[Tag73]/[Tag74]/[Tag75]/[Tag76]/[Tag77]/[Tag78]/[Tag79]/[Tag80]/[Tag81]/[Tag82]/[Tag83]/[Tag84]/[Tag85]/[Tag86]/[Tag87]/[Tag88]/[Tag89]/[Tag90]/[Tag91]/[Tag92]/[Tag93]/[Tag94]/[Tag95]\n",
+        "stderr": ""
+      },
+      "input_scale": 96,
+      "metric_kind": "operation counter emitted by the executed program"
+    }
+  ],
+  "compile": {
+    "command": [
+      "C:\\Program Files\\Java\\jdk-21.0.11\\bin\\javac.exe",
+      "--release",
+      "21",
+      "-encoding",
+      "UTF-8",
+      "-d",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-run-tvrewbhf\\classes",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-37kbocwo\\reference\\src\\sample\\Engine.java",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-37kbocwo\\reference\\src\\sample\\Main.java",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-37kbocwo\\reference\\src\\sample\\Request.java"
+    ],
+    "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-37kbocwo\\reference",
+    "timeout_seconds": 25,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "reference_patch": {
+    "command": [
+      "git",
+      "apply",
+      "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-review-ten-c56db4d4225b46d183054ff4e5e77ff9\\Java审查样例\\案例06_电子展签\\evaluator-only\\reference.patch"
+    ],
+    "cwd": "C:\\Users\\Hola\\AppData\\Local\\Temp\\java-case-reference-37kbocwo\\reference",
+    "timeout_seconds": 8,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}
